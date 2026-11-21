@@ -2,7 +2,6 @@
 with lib;
 let
   wgInterfaceName = "wg0";
-  wgUdpPort = 1194;
 
   cfg = config.modules.wireguard;
 in {
@@ -24,7 +23,6 @@ in {
     environment.systemPackages = with pkgs; [ wireguard-tools ];
 
     networking.firewall = {
-      allowedUDPPorts = [ wgUdpPort ];
       trustedInterfaces = [ "wg+" ];  # Trust all wireguard interfaces
       checkReversePath = false;
     };

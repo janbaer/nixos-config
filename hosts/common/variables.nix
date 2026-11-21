@@ -23,7 +23,6 @@
   ];
 
   # WireGuard configuration
-  wgEndpoint = "janbaer.home64.de:1194";
   wgAllowedIPs = [ "0.0.0.0/0" ];
   wgPublicKey = "";
   wgIPAddress = "";
