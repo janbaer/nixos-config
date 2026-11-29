@@ -16,7 +16,7 @@ rec (sox) → speech model → cleanup model → clipboard → Ctrl+V → clipbo
 | --- | --- |
 | `dictate.nix` | Home Manager module. Packages the script with `writeShellApplication` and exports the configuration as `DICTATE_*` variables. |
 | `dictate.sh` | The script. |
-| `hosts/common/variables.nix` | The `dictation` block: models, providers and hold delay. |
+| `hosts/common/variables.nix` | The `dictation` block: models, speech keyterms, providers and hold delay. |
 | `~/.config/dictate/vocabulary.txt` | Short-lived proper nouns for the cleanup prompt. Read at runtime. |
 
 The script is a separate file and not a Nix string, so shellcheck, syntax
@@ -33,6 +33,7 @@ installed wrapper (`cat $(command -v dictate)`).
 | Key | Meaning |
 | --- | --- |
 | `sttModel` | Speech model. |
+| `sttKeyterms` | Names sent to the speech model as `keyterms`. Only names it demonstrably mishears. Empty sends none. |
 | `cleanupModel` | Primary cleanup model. |
 | `cleanupFallbackModels` | Tried in order when the primary model returns an error. |
 | `cleanupProviders` | Preferred provider order, as OpenRouter slugs. Empty means no preference, sorted by throughput. |
@@ -80,8 +81,11 @@ Rules for the list:
 - The list also pulls the other way: a missing name is rewritten to the entry
   that sounds closest. "Fable 5.1 von Anthropic" arrived as "dem neuen Modell
   von Mistral" because Mistral was listed and Fable was not.
-- Speech-only models cannot learn names like "HowCanI" from the sound, because
-  it sounds exactly like "how can I". The cleanup model finds it from context.
+- The vocabulary file is not sent to the speech model. It holds
+  ordinary-sounding words (byte, Buzz, Caddy) that would bias the transcript.
+  `sttKeyterms` gets only names the speech model mishears on every dictation.
+  With them, Forgejo, HowCanI, Bun and n8n come out right in the raw
+  transcript. The cleanup still covers every name that is not in that list.
 - `cleanupPrompt` lists the observed wrong spellings of Forgejo and HowCanI,
   because some of them ("for JU") do not resemble the name at all. Keep
   ordinary phrases out of that list: with "for Geo" or "How Can I" in it, the
@@ -105,6 +109,7 @@ All of these lines are only written with `DICTATE_DEBUG=1`:
 | `===` | Time, configured models, audio duration and size. |
 | `vocab` | Terms read from the vocabulary file. |
 | `audio` | Path of the kept recording. |
+| `keyterms` | Terms sent to the speech model. |
 | `raw` | Transcript from the speech model. |
 | `model` | Cleanup model that actually answered. |
 | `cleaned` | Cleanup result. |

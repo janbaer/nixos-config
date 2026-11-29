@@ -54,7 +54,8 @@
   sshMatchBlocks = { };
 
   dictation = {
-    sttModel = "mistralai/voxtral-mini-transcribe";
+    sttModel = "mistralai/voxtral-mini-transcribe-3-0";
+    sttKeyterms = [ "Forgejo" "HowCanI" "Bun" "n8n" ];
     cleanupModel = "mistralai/mistral-small-2603";
 
     # Bedeutung und Begründung der Schlüssel: modules/home/desktop/dictate/README.md

@@ -16,8 +16,9 @@ DICTATE_TERMINAL_CLASSES="${DICTATE_TERMINAL_CLASSES:-com.mitchellh.ghostty}"
 DICTATE_AUDIO_FORMAT="${DICTATE_AUDIO_FORMAT:-ogg}"
 DICTATE_DEBUG="${DICTATE_DEBUG:-0}"
 # No defaults for what decides the result, so a missing value fails instead of
-# a stale copy being used. Empty lists are valid for the two list variables.
+# a stale copy being used. Empty lists are valid for the list variables.
 : "${DICTATE_SPEECH_MODEL:?set by dictate.nix}"
+: "${DICTATE_STT_KEYTERMS?set by dictate.nix}"
 : "${DICTATE_CLEANUP_MODEL:?set by dictate.nix}"
 : "${DICTATE_CLEANUP_FALLBACK_MODELS?set by dictate.nix}"
 : "${DICTATE_CLEANUP_PROVIDERS?set by dictate.nix}"
@@ -130,10 +131,21 @@ if [ -n "$rec_pid" ]; then
     notify "Dictate: could not read API key"
     exit 1
   }
+  # --form-string, so a term starting with @ or < is never read as a file.
+  keyterms=()
+  keyterms_log=""
+  while read -r term; do
+    if [ -n "$term" ]; then
+      keyterms+=(--form-string "keyterms[]=$term")
+      keyterms_log="${keyterms_log:+$keyterms_log, }$term"
+    fi
+  done <<<"$DICTATE_STT_KEYTERMS"
+  debug "keyterms: $keyterms_log"
   response="$(curl -sS --max-time 30 https://openrouter.ai/api/v1/audio/transcriptions \
     -H "Authorization: Bearer $key" \
     -F "file=@$recfile" \
-    -F "model=$DICTATE_SPEECH_MODEL" 2>&1)" || true
+    -F "model=$DICTATE_SPEECH_MODEL" \
+    "${keyterms[@]}" 2>&1)" || true
   text="$(jq -r '.text // empty' <<<"$response" 2>/dev/null)" || text=""
   if [ "$DICTATE_DEBUG" = 1 ]; then
     keepfile="$state-$(date +%Y%m%d-%H%M%S).$DICTATE_AUDIO_FORMAT"

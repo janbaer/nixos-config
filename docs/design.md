@@ -44,6 +44,18 @@ Tried in #36: Groq models for speech-to-text and cleanup through OpenRouter. Rev
 - Groq STT was no real gain over Voxtral. Cleanup gained little over Mistral, and `gpt-oss-20b` added a closing "Vielen Dank." that nobody said.
 - Do not repeat the trial without a direct Groq API call for STT, which means a new credential and script changes.
 
+## Dictation: Voxtral Mini Transcribe 3 with keyterms
+
+Speech-to-text uses `mistralai/voxtral-mini-transcribe-3-0` and sends `sttKeyterms` as `keyterms[]` (#56). Transcribe 3 was pinned once before in `dd64c45` (2026-10-28) and reverted in `1372b4a` (2026-10-30), because Mistral was overloaded at the time.
+
+- The same recording sent twice to Transcribe 3: without keyterms Forgejo, HowCanI, Bun and n8n were all wrong, with keyterms all four were right (2026-11-29).
+- `~/.config/dictate/vocabulary.txt` stays with the cleanup prompt. Its ordinary-sounding words (byte, Buzz, Caddy) would bias the transcript.
+- Transcribe 3 costs $0.0035/min instead of $0.003/min.
+- The mishearing line in `cleanupPrompt` stays until some days of use show whether it is still needed.
+- HowCanI stays in `sttKeyterms` although the speech model then also writes a spoken "how can I" as HowCanI (2026-11-29).
+
+Origin: #56 · Date: 2026-11-29
+
 ## WebDAV mounts in one module (`modules/nixos/webdav-mounts.nix`)
 
 Every WebDAV mount is an entry in the `mounts` list of one module, switched per host with `modules.webdav-mounts.<name>.enable`. The module owns autofs, davfs2, the `davfs2` group and the `davfs2-secrets` secret, and renders one map file from the enabled entries.

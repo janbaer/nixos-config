@@ -19,6 +19,7 @@ let
     runtimeInputs = with pkgs; [ sox curl jq wtype libnotify gopass coreutils util-linux wl-clipboard cliphist hyprland pipewire ];
     text = ''
       export DICTATE_SPEECH_MODEL=${escapeShellArg (require "sttModel")}
+      export DICTATE_STT_KEYTERMS=${escapeShellArg (concatStringsSep "\n" (require "sttKeyterms"))}
       export DICTATE_CLEANUP_MODEL=${escapeShellArg (require "cleanupModel")}
       export DICTATE_GOPASS_PATH=${escapeShellArg cfg.gopassPath}
       export DICTATE_STOP_DELAY=${escapeShellArg cfg.stopDelay}

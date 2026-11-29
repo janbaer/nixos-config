@@ -2,6 +2,11 @@
 
 This file describes all changes in the project.
 
+## 2026-11-29
+---
+
+- Dictation uses Voxtral Mini Transcribe 3 and sends the names it keeps mishearing (Forgejo, HowCanI, Bun, n8n) as keyterms, so they come out right in the raw transcript. The list is `sttKeyterms` in `hosts/common/variables.nix` (#56)
+
 ## 2026-11-23
 ---
 
