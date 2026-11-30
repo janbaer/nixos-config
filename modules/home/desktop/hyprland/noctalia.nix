@@ -3,6 +3,7 @@
   lib,
   pkgs,
   inputs,
+  system,
   hostname,
   ...
 }:
@@ -10,6 +11,8 @@ with lib;
 let
   cfg = config.modules.desktop.noctalia;
   inherit (import ./../../../../hosts/${hostname}/variables.nix) wallpaperDir;
+  moduleVersion = inputs.noctalia.packages.${system}.default.version;
+  packageVersion = config.programs.noctalia.package.version;
 
   # Left-click VPN toggle for the bar. v5's custom_button is static (glyph, label,
   # tooltip), so the live connection state comes from a small plugin widget that
@@ -179,6 +182,13 @@ in
   };
 
   config = mkIf cfg.enable {
+    assertions = [
+      {
+        assertion = moduleVersion == packageVersion;
+        message = "The noctalia flake input is at ${moduleVersion}, but the installed package is ${packageVersion}. Change the tag in flake.nix.";
+      }
+    ];
+
     programs.noctalia.enable = true;
 
     # Use the cached nixpkgs build instead of the flake's default package, which

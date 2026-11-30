@@ -7,7 +7,7 @@
 # Use it to decide when a package floated from unstable via an overlay has
 # been backported to stable and the overlay can be removed.
 #
-# Usage: ./nixos-check-pkg-channels.sh <package-name>
+# Usage: ./scripts/nixos-check-pkg-channels.sh <package-name>
 
 set -euo pipefail
 
@@ -19,7 +19,7 @@ NC='\033[0m' # No Color
 
 PKG="${1:?Usage: $0 <package-name>}"
 
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."
 
 # jq is needed to read flake.lock; fall back to a throwaway nix shell if absent.
 # Array form so the multi-word fallback word-splits correctly when invoked.

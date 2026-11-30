@@ -1,6 +1,13 @@
 # Jan's NixOS Config
 
-This repo contains the NixOS, nix-darwin, and Home Manager configuration for all my systems. [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/janbaer/nixos-config)
+This repo contains the NixOS and Home Manager configuration for all my systems. [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/janbaer/nixos-config)
+
+## Documentation
+
+- [`docs/project.md`](./docs/project.md) — hosts, tech stack, architecture, secrets tiers and constraints.
+- [`docs/design.md`](./docs/design.md) and [`docs/requirements.md`](./docs/requirements.md) — decisions that are not obvious from the code.
+- [`docs/runbooks/`](./docs/runbooks) — step-by-step procedures.
+- [`CHANGELOG.md`](./CHANGELOG.md) — breaking changes of each release.
 
 ## Initial Setup
 
@@ -18,28 +25,29 @@ I use [nh](https://github.com/viperML/nh) as a Nix helper for cleaner command ou
 nix shell nixpkgs#nh
 ```
 
-## Helper Scripts
+## Helper Commands
 
-Wrapper scripts in the repo root for everyday rebuild, inspection, and maintenance tasks.
+The dev shell (`direnv allow` or `nix develop`) provides these commands:
 
-**Build & apply**
+- `nhs` — `nh os switch .`, the day-to-day rebuild with a diff.
+- `nhb` — `nh os build .`, build and diff without a switch.
+- `nixos-show-lastchanges` — changes since the last rebuild.
+- `nixos-show-allchanges` — all changes between generations.
+- `nixos-collect-garbage [days]` — delete generations older than the given number of days (default 3).
+- `nix-build-hermes-desktop` — build the Hermes desktop client to `~/hermes-desktop`.
 
-- `./nixos-switch.sh` — `nixos-rebuild switch --flake .` plus a reboot check.
-- `./nixos-rebuild-verbose.sh` — verbose rebuild with trace and log capture in `/tmp`.
+Scripts with more logic live in `scripts/`:
 
-**Inspect generations**
+- `nixos-rebuild-verbose.sh` — verbose rebuild of the current host with trace and log capture in `/tmp`.
+- `nixos-list-generations.sh` — list all generations and their status.
+- `nixos-generation-diff.sh <g1> <g2>` — compare two generations.
+- `nixos-reboot-required.sh` — check whether a reboot is needed.
+- `nixos-check-pkg-channels.sh <package>` — compare a package's version across the stable channel tip, the locked `flake.lock` pin, and unstable. Use it to tell when a package floated from unstable via an overlay has been backported to stable and the overlay can be dropped.
 
-- `./nixos-show-lastchanges.sh` — changes since the last rebuild.
-- `./nixos-show-allchanges.sh` — all changes between generations.
-- `./nixos-rebuild-show-nextchanges.sh` — preview the next rebuild without applying.
-- `./nixos-list-generations.sh` — list all generations and their status.
-- `./nixos-generation-diff.sh <g1> <g2>` — compare two generations.
-- `./nixos-reboot-required.sh` — check whether a reboot is needed.
+Plain Nix commands that need no wrapper:
 
-**Maintenance**
-
-- `./nixos-collect-garbage.sh` — delete old generations.
-- `./nixos-check-pkg-channels.sh <package>` — compare a package's version across the stable channel tip, the locked `flake.lock` pin, and unstable. Use it to tell when a package floated from unstable via an overlay has been backported to stable and the overlay can be dropped.
+- `sudo nixos-rebuild switch --rollback` — revert to the previous generation.
+- `nix flake update` — update all flake inputs. Pinned inputs are noted in `flake.nix` and are bumped by hand.
 
 ## Encryption
 
@@ -114,7 +122,7 @@ The mounts still work normally from the terminal (e.g. `ls /mnt/music` triggers 
 
 Per-release breaking changes and how they were fixed live in [`CHANGELOG.md`](./CHANGELOG.md) — useful when rolling the same release out to the remaining hosts.
 
-> **Apply major migrations with `boot`, never `switch`.** Use `sudo nixos-rebuild boot --flake .#<host>` (or `nh os boot .`) + reboot — *not* the usual `nh os switch .`. `switch` activates the new generation live and restarts `display-manager` on the running session; if the new greeter is broken, that hard-hangs the machine you're on — black screen, frozen cursor, dead VT. `switch` also runs the new userspace against the *still-running old kernel* (26.05 jumped 6.12 → 6.18 and switched to dbus-broker, a "switch inhibitor"). `boot` defers everything to a clean reboot so kernel + D-Bus + display-manager come up together, and a broken generation is recoverable from the systemd-boot menu instead of wedging the live session. `nh os switch .` stays fine for incremental day-to-day rebuilds.
+Apply a major release migration with `boot` and a reboot, never with `switch`. The commands and the reason are in the Constraints section of [`docs/project.md`](./docs/project.md).
 
 ## AI-Skills
 

@@ -11,7 +11,7 @@ Declarative configuration for Jan's private NixOS machines, all for the user `ja
 - Nix flakes on the NixOS 26.05 release channel (`nixpkgs` and Home Manager `release-26.05`). There is no unstable input.
 - Home Manager is a NixOS module, not a standalone installation.
 - agenix for secrets.
-- Desktop: Hyprland with Noctalia. The `noctalia` flake tag must stay in step with `pkgs.noctalia`.
+- Desktop: Hyprland with Noctalia. The `noctalia` flake tag must stay in step with `pkgs.noctalia`; an assertion fails the evaluation when they differ.
 - Container runtime: Podman with `dockerCompat`, not Docker.
 
 ## Architecture
@@ -23,6 +23,7 @@ Declarative configuration for Jan's private NixOS machines, all for the user `ja
 - `modules/home/{shell,dev,desktop}/` contains the Home Manager modules, in the namespace `modules.<area>.<name>`.
 - Each module is disabled by default. A host turns it on in its `configuration.nix` or `home.nix`.
 - `dev-shells/` contains standalone flakes. They are not part of the host configurations.
+- `scripts/` contains the operational helper scripts. One-line helpers are dev shell commands in `flake.nix`.
 - Only the Claude configuration still lives outside this repo: `modules/home/dev/claude.nix` links `~/.claude/*` into `~/Projects/dotfiles/.claude`. Nothing clones that repo, so a new host needs it cloned by hand.
 
 ## Secrets

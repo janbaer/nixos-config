@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 # Compare differences between NixOS generations
-# Usage: ./generation-diff.sh [gen1] [gen2]
+# Usage: ./scripts/nixos-generation-diff.sh [gen1] [gen2]
 # If no arguments provided, compares current with previous generation
 
 set -euo pipefail

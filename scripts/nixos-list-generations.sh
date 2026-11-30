@@ -64,5 +64,5 @@ fi
 
 echo
 echo "=== Usage Tips ==="
-echo "• Compare generations: ./nix-generation-diff.sh <gen1> <gen2>"
+echo "• Compare generations: ./scripts/nixos-generation-diff.sh <gen1> <gen2>"
 echo "• Rollback: sudo nixos-rebuild switch --rollback"

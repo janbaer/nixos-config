@@ -16,15 +16,17 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     noctalia = {
-      # Only the home module is used; the package comes from nixpkgs. Keep the tag
-      # in step with pkgs.noctalia so the module matches the installed version.
-      # Check with: nix eval .#nixosConfigurations.<host>.pkgs.noctalia.version
+      # Only the home module is used; the package comes from nixpkgs. The tag must
+      # match pkgs.noctalia so the module fits the installed version; an assertion
+      # in modules/home/desktop/hyprland/noctalia.nix fails the evaluation otherwise.
       url = "github:noctalia-dev/noctalia/v5.0.1";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     # Deliberately not following our nixpkgs: the uv2nix wheels are hashed
     # against the pinned one and a different tree breaks the build.
-    hermes-agent.url = "github:NousResearch/hermes-agent";
+    # Pinned to a revision (2026-11-28) so that `nix flake update` does not move
+    # the client to an untested upstream state. Bump the revision by hand.
+    hermes-agent.url = "github:NousResearch/hermes-agent/d71a65744c569c1cd01a713692542a8d163e106b";
   };
 
   outputs =
@@ -73,8 +75,14 @@
         };
       pkgs = nixpkgs.legacyPackages."x86_64-linux";
 
-      nhs = pkgs.writeShellScriptBin "nhs" "nh os switch .";
-      nhb = pkgs.writeShellScriptBin "nhb" "nh os build .";
+      helpers = pkgs.lib.mapAttrsToList pkgs.writeShellScriptBin {
+        nhs = "nh os switch .";
+        nhb = "nh os build .";
+        nixos-show-lastchanges = "nix store diff-closures /run/*-system";
+        nixos-show-allchanges = "nix profile diff-closures --profile /nix/var/nix/profiles/system";
+        nixos-collect-garbage = ''sudo nix-collect-garbage --delete-older-than "''${1:-3}d"'';
+        nix-build-hermes-desktop = "nix build .#hermes-desktop --out-link ~/hermes-desktop";
+      };
     in
     {
       nixosConfigurations = {
@@ -86,7 +94,7 @@
       # The client only ever talks to the agent on agent.home.janbaer.de, so the
       # bundled one is 1.5 GB of closure and the two most expensive derivations
       # in the build for nothing. Stays out of the system generation on purpose:
-      # build with `nix build .#hermes-desktop --out-link ~/hermes-desktop`.
+      # build with `nix-build-hermes-desktop` from the dev shell.
       packages."x86_64-linux".hermes-desktop =
         inputs.hermes-agent.packages."x86_64-linux".desktop.override {
           hermesAgent = pkgs.writeShellScriptBin "hermes" ''
@@ -96,13 +104,14 @@
         };
 
       devShells."x86_64-linux".default = pkgs.mkShell {
-        packages = with pkgs; [
-          nh
-          nvd
-          nixfmt
-          nhs
-          nhb
-        ];
+        packages =
+          with pkgs;
+          [
+            nh
+            nvd
+            nixfmt
+          ]
+          ++ helpers;
       };
     };
 }

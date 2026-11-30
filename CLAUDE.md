@@ -46,67 +46,19 @@ Only `trivy` pins a source version. `fetchFromGitHub` keys its store path on the
 
 ## Common Commands
 
-### Build and Apply
+The dev shell (direnv, or `nix develop`) provides `nh`, `nvd`, `nixfmt` and the helper commands. `README.md` lists the helper commands, the scripts in `scripts/` and the agenix commands.
+
+### Build and Validate
 
 ```bash
-# Enter dev shell (provides nh, nvd, nixfmt)
-nix-shell
-
-# Quick rebuild with visual diff (alias in shell.nix)
-nhs                                   # nh os switch .
-
-# Standard rebuild
-./nixos-switch.sh                     # nixos-rebuild switch --flake .
-
 # Build one host without switching (for validation)
 nix build .#nixosConfigurations.jabasoft-tx.config.system.build.toplevel
 
 # Evaluate flake outputs (catch structural errors)
 nix flake check
 
-# Verbose rebuild with log capture in /tmp
-./nixos-rebuild-verbose.sh
-```
-
-### Inspect Generations
-
-```bash
-./nixos-show-lastchanges.sh           # Changes since last rebuild
-./nixos-show-allchanges.sh            # All changes between generations
-./nixos-rebuild-show-nextchanges.sh   # Preview without applying
-./nixos-list-generations.sh           # All generations + status
-./nixos-generation-diff.sh <g1> <g2> # Compare two generations
-./nixos-reboot-required.sh            # Check if reboot is needed
-```
-
-### Maintenance
-
-```bash
-./nixos-collect-garbage.sh            # Delete old generations
-./nixos-check-pkg-channels.sh [pkg]   # Compare a package's version: stable channel tip vs. flake.lock pin vs. unstable
-sudo nixos-rebuild switch --rollback  # Revert to previous generation
-nix flake update                      # Update all flake inputs
-
 # Format Nix files
 nixfmt **/*.nix
-
-# If flake update fails with "invalid object specified"
-rm -rf ~/.cache/nix/
-```
-
-### Secrets
-
-```bash
-nix shell github:ryantm/agenix        # Get agenix without installing
-
-agenix -e secrets/secret-name.age    # Edit encrypted file
-agenix --rekey                        # Re-encrypt after adding SSH keys
-
-# For home-manager secrets (require bridging key)
-agenix -i /run/agenix/agenix-home-key -e zsh-secrets.age
-
-# Get SSH public key from new machine
-ssh-keyscan -t ed25519 -p22022 $(hostname)
 ```
 
 ### Debugging Home Manager
@@ -150,7 +102,7 @@ Scopes: `nixos`, `shell`, `desktop`, `dev`, `backup`, `hosts`, `dictation`
   - What changed and why.
   - Affected hosts/modules.
   - Validation performed (build/check commands and key output).
-  - Screenshots only for visible UI changes (Hyprland/Waybar/Rofi).
+  - Screenshots only for visible UI changes (Hyprland/Noctalia/Rofi).
 
 ## Key Notes
 
@@ -159,4 +111,3 @@ Scopes: `nixos`, `shell`, `desktop`, `dev`, `backup`, `hosts`, `dictation`
 - **Garbage collection**: Auto-runs daily, deletes generations older than 7 days
 - **Nix-LD**: Enabled for unpatched dynamic binaries (needed for tools like Codeium)
 - **Host variables**: Extended from common; accessed with `import ./../../../hosts/${hostname}/variables.nix`
-- **Hyprland waybar scripts**: Live in `modules/home/desktop/hyprland/waybar/scripts/`

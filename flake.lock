@@ -61,6 +61,7 @@
       "original": {
         "owner": "NousResearch",
         "repo": "hermes-agent",
+        "rev": "d71a65744c569c1cd01a713692542a8d163e106b",
         "type": "github"
       }
     },

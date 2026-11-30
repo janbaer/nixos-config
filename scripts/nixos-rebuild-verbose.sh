@@ -4,7 +4,9 @@
 #
 set -e
 
-FLAKE=".#jabasoft-tx"
+cd "$(dirname "$0")/.."
+
+FLAKE="."
 LOGFILE="/tmp/nixos-rebuild-$(date +%Y%m%d-%H%M%S).log"
 
 echo "========================================"
