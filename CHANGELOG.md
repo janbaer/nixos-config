@@ -2,6 +2,12 @@
 
 This file describes all changes in the project.
 
+## 2026-11-30
+---
+
+- The helper scripts left the repo root, so that each command has one home: scripts with real logic are in `scripts/`, one-line helpers are dev shell commands, and `README.md` is the only list of them. `hermes-agent` is pinned to a revision and a noctalia tag that does not match `pkgs.noctalia` now fails the evaluation, instead of both depending on someone remembering (#58)
+  - Breaking: `./nixos-switch.sh` is gone, use `nhs` and run `scripts/nixos-reboot-required.sh` by hand. `nixos-show-lastchanges`, `nixos-show-allchanges`, `nixos-collect-garbage` and `nix-build-hermes-desktop` are dev shell commands without `.sh`; the other scripts need the `scripts/` prefix. `nix flake update` no longer moves `hermes-agent`: bump the revision in `flake.nix`
+
 ## 2026-11-29
 ---
 
