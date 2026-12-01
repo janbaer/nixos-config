@@ -74,6 +74,7 @@
           ];
         };
       pkgs = nixpkgs.legacyPackages."x86_64-linux";
+      benchPython = pkgs.python3.withPackages (ps: [ ps.jiwer ]);
 
       helpers = pkgs.lib.mapAttrsToList pkgs.writeShellScriptBin {
         nhs = "nh os switch .";
@@ -82,6 +83,7 @@
         nixos-show-allchanges = "nix profile diff-closures --profile /nix/var/nix/profiles/system";
         nixos-collect-garbage = ''sudo nix-collect-garbage --delete-older-than "''${1:-3}d"'';
         nix-build-hermes-desktop = "nix build .#hermes-desktop --out-link ~/hermes-desktop";
+        dictate-bench = ''exec ${benchPython}/bin/python3 "$(git rev-parse --show-toplevel)/modules/home/desktop/dictate/bench/dictate_bench.py" "$@"'';
       };
     in
     {
@@ -110,6 +112,11 @@
             nh
             nvd
             nixfmt
+            benchPython
+            sox
+            curl
+            jq
+            gopass
           ]
           ++ helpers;
       };

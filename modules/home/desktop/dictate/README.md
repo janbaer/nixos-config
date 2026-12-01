@@ -18,6 +18,7 @@ rec (sox) → speech model → cleanup model → clipboard → Ctrl+V → clipbo
 | `dictate.sh` | The script. |
 | `hosts/common/variables.nix` | The `dictation` block: models, speech keyterms, providers and hold delay. |
 | `~/.config/dictate/vocabulary.txt` | Short-lived proper nouns for the cleanup prompt. Read at runtime. |
+| `bench/` | Benchmark: reference texts, recordings, baseline. See [Benchmark](#benchmark). |
 
 The script is a separate file and not a Nix string, so shellcheck, syntax
 highlighting and `bash dictate.sh` work while editing. `writeShellApplication`
@@ -123,6 +124,57 @@ transcribed. Everything is in tmpfs and gone after logout, but while debug is
 on, a plaintext copy and the audio of every dictation exist. That is why it is
 off by default.
 
+## Benchmark
+
+`dictate-bench` (dev shell) replays recorded reference texts through
+`dictate.sh file <audio>`, the same transcription and cleanup requests as the
+hotkey, without paste, lock or pidfile. It scores the raw transcript and the
+pasted text (after the length guard) separately.
+
+```bash
+dictate-bench record [ids...]          # show each text, record it (--force redoes)
+dictate-bench run                      # 3 runs per text, compare with baseline.json
+dictate-bench run --cleanup-model google/gemini-2.5-flash-lite --only 05-howcani-bun
+dictate-bench run --show-config        # configuration identity only, no API calls
+dictate-bench run --update-baseline    # also write the result as the new baseline
+```
+
+| File in `bench/` | Content |
+| --- | --- |
+| `texts/<id>.txt` | Reference transcript. For the freely spoken texts, written after recording. |
+| `texts/<id>.terms` | Expected terms, one per line, matched case-sensitively as substrings. |
+| `texts/<id>.notes` | Bullet points to speak from, only for the freely spoken texts. |
+| `audio/<id>.ogg` | Recording, same sox settings as dictate. |
+| `vocabulary.txt` | Vocabulary for the run, instead of `~/.config/dictate/vocabulary.txt`. Only terms from the texts. |
+| `baseline.json` | The result runs are compared with. Changes only with `--update-baseline`. |
+| `results/` | One JSON per run, not committed. |
+
+- **Configuration.** Without overrides a run takes the models, keyterms,
+  providers and `cleanupPrompt` from the working tree of this repo for the
+  current host (`nix eval` via `builtins.getFlake`, about 5 s), not from the
+  installed wrapper. A changed prompt or `dictation` block is measured without
+  a rebuild. Only tracked files count, so `git add` a new file first.
+  `--stt-model`, `--cleanup-model` and `--vocab` override per run.
+- **Identity.** The result records the models, providers, keyterms and the
+  sha256 of the effective prompt including the vocabulary (`dictate.sh prompt`
+  prints it). When the identity differs from the baseline, the output lists
+  the fields first. The JSON also keeps the model that answered each cleanup and each
+  transcription. `stt_model` is `null` when the transcription response names
+  none.
+- **WER** is computed with jiwer after normalizing both sides: lowercase,
+  every punctuation and symbol character replaced by a space, whitespace
+  collapsed. So "LXC-Container" equals "LXC Container" and "1.3.4" becomes
+  "1 3 4". Number words against digits still count as errors. A text without
+  `.txt` gets no WER. An empty output counts as WER 1.
+- **Noise.** Each metric is reported as mean ± spread (max - min) over the
+  runs. A text counts as changed when the ranges (min to max) of the run and
+  of the baseline do not overlap, by more than 0.01. Two runs without a change
+  overlap and mark nothing. One term missed in every run (0.12 to 0.17 for 6 to
+  8 terms) is marked, and so is a run whose results all lie below the worst
+  baseline run, however wide the baseline range is.
+
+Tests: `python -m unittest` in `bench/`, from the dev shell.
+
 ## Design notes
 
 ### Start and stop
@@ -213,7 +265,8 @@ off by default.
 - **Fallback models.** Mistral serves `mistral-small-2603` from a shared
   upstream pool and returns 429 at times. The request sends `models` with the
   fallbacks, and OpenRouter tries the next model on an error.
-  `gemini-2.5-flash` corrected the test dictations correctly.
+  `gemini-2.5-flash` corrected the test dictations correctly until OpenRouter retired it
+  (404, December 2026). `gemini-2.5-flash-lite` replaced it as the fallback.
   `gemini-3.1-flash-lite` made "Hetzner und agenix" from "Hauk und Ei" instead
   of HowCanI, and `mistral-medium-3.1` also invented proper nouns from the
   vocabulary.

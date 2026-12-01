@@ -56,6 +56,17 @@ Speech-to-text uses `mistralai/voxtral-mini-transcribe-3-0` and sends `sttKeyter
 
 Origin: #56 · Date: 2026-11-29
 
+## Dictation: benchmark replays recordings through `dictate.sh file`
+
+`dictate-bench` (`modules/home/desktop/dictate/bench/`, #60) scores ten recorded texts, raw and after cleanup, and compares them with `baseline.json`.
+
+- It calls the real `dictate.sh` in file mode, so prompt, keyterm and vocabulary logic exist once. File mode returns before the lock, never pastes, notifies or removes its input. `dictate prompt` prints the effective prompt for the baseline hash.
+- A run reads models, keyterms and prompt from the working tree with `nix eval`, not from the installed wrapper. A prompt edit is measured without `nhs`. Only tracked files are seen, so a new file needs `git add` first.
+- The baseline stores the configuration it was measured with, the cleanup fallback included. After a change to that configuration, set it again with `--update-baseline`.
+- `bench/vocabulary.txt` holds only terms from the benchmark texts. Do not copy `~/.config/dictate/vocabulary.txt` into it: it carries names of people and companies that would stay in git history.
+
+Origin: #60 · Date: 2026-12-01
+
 ## WebDAV mounts in one module (`modules/nixos/webdav-mounts.nix`)
 
 Every WebDAV mount is an entry in the `mounts` list of one module, switched per host with `modules.webdav-mounts.<name>.enable`. The module owns autofs, davfs2, the `davfs2` group and the `davfs2-secrets` secret, and renders one map file from the enabled entries.

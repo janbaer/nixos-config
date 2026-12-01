@@ -59,7 +59,7 @@
     cleanupModel = "mistralai/mistral-small-2603";
 
     # Bedeutung und Begründung der Schlüssel: modules/home/desktop/dictate/README.md
-    cleanupFallbackModels = [ "google/gemini-2.5-flash" ];
+    cleanupFallbackModels = [ "google/gemini-2.5-flash-lite" ];
     cleanupProviders = [ "mistral" ];
     holdDelay = "1";
   };

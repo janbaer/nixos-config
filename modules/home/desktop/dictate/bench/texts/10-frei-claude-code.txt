@@ -1,0 +1,6 @@
+So verwende ich Claude Code im Alltag mit seinen Skills, Hooks und Sub-Agents.
+Forgejo Issues lege ich per Skill an und lasse sie dann mit einem weiteren Skill umsetzen. Was gut läuft, würde ich mal sagen, Claude wird immer besser, Claude kennt mich immer besser und ich kann ihm immer mehr Sachen anvertrauen.
+Die Code Reviews funktionieren inzwischen richtig gut, ich muss nicht mehr viel prüfen. Und dann kann ich eigentlich darauf vertrauen, dass es richtig gemerged wird. Das läuft richtig gut. Was nervt, sind so Kleinigkeiten wie Berechtigungen, werden abgefragt, die eigentlich gar nicht sein müssten.
+Und seit neuestem sagt Claude "Sie" zu mir. Obwohl wir uns eigentlich schon lange auf "Du" geeinigt haben. Außerdem hat der gitleaks-Hook einen Commit blockiert. Ich frage mich warum, weil da war kein Secret. Jedenfalls nicht, dass ich wüsste.
+Und was ich als nächstes machen will, ich will einen Diktat-Benchmark mit Voxtral und Mistral erstellen, um bei zukünftigen Änderungen diesen Benchmark ausführen zu können, um zu sehen, ob es in die richtige Richtung geht oder nicht.
+Das spart mir wahrscheinlich viel Zeit, weil ich nicht jedes Mal neue Texte einsprechen muss.

@@ -57,8 +57,65 @@ api_error() {
   jq -r '.error // empty | "\(.code) \(.metadata.raw // .message)"' <<<"$1" 2>/dev/null || printf '%s' "$1"
 }
 
+# Sets text and response.
+transcribe() {
+  # --form-string, so a term starting with @ or < is never read as a file.
+  keyterms=()
+  keyterms_log=""
+  while read -r term; do
+    if [ -n "$term" ]; then
+      keyterms+=(--form-string "keyterms[]=$term")
+      keyterms_log="${keyterms_log:+$keyterms_log, }$term"
+    fi
+  done <<<"$DICTATE_STT_KEYTERMS"
+  debug "keyterms: $keyterms_log"
+  response="$(curl -sS --max-time 30 https://openrouter.ai/api/v1/audio/transcriptions \
+    -H "Authorization: Bearer $key" \
+    -F "file=@$1" \
+    -F "model=$DICTATE_SPEECH_MODEL" \
+    "${keyterms[@]}" 2>&1)" || true
+  text="$(jq -r '.text // empty' <<<"$response" 2>/dev/null)" || text=""
+}
+
+# Sets cleaned, response, ratio and rejected, and text when the cleanup is accepted.
+clean_up() {
+  # An order, not `only`: OpenRouter applies it to every model in `models`, and
+  # `only` would make the fallback models unreachable.
+  # shellcheck disable=SC2016
+  body="$(jq -n --arg m "$DICTATE_CLEANUP_MODEL" --arg fb "$DICTATE_CLEANUP_FALLBACK_MODELS" \
+    --arg p "$DICTATE_CLEANUP_PROVIDERS" --arg sys "$DICTATE_CLEANUP_PROMPT" --arg u "$text" \
+    'def lines: split("\n") | map(select(length > 0));
+     {models:([$m] + ($fb | lines)),
+      temperature:0, reasoning:{enabled:false},
+      provider:(if ($p | lines) == [] then {sort:"throughput"} else {order:($p | lines)} end),
+      messages:[{role:"system",content:$sys},{role:"user",content:$u}]}')"
+  response="$(curl -sS --max-time 30 https://openrouter.ai/api/v1/chat/completions \
+    -H "Authorization: Bearer $key" -H "Content-Type: application/json" \
+    -d "$body" 2>&1)" || true
+  cleaned="$(jq -r '.choices[0].message.content // empty' <<<"$response" 2>/dev/null)" || cleaned=""
+  rejected=0
+  # A cleanup far off the raw length is the model answering the dictation
+  # instead of cleaning it. The raw transcript is pasted then.
+  if [ -n "$cleaned" ]; then
+    ratio=$((${#cleaned} * 100 / ${#text}))
+    if [ "$ratio" -lt 60 ] || [ "$ratio" -gt 160 ]; then
+      rejected=1
+    else
+      text="$cleaned"
+    fi
+  fi
+}
+
 mode="${1:-toggle}"
 case "$mode" in
+  file | prompt)
+    # The benchmark runs beside the hotkey and must not write its log.
+    DICTATE_DEBUG=0
+    if [ "$mode" = file ] && [ ! -f "${2:-}" ]; then
+      echo "dictate: no such audio file: ${2:-}" >&2
+      exit 1
+    fi
+    ;;
   hold-press)
     printf 'wait %s\n' "$$" >"$holdfile"
     sleep "$DICTATE_HOLD_DELAY"
@@ -80,7 +137,7 @@ case "$mode" in
     ;;
 esac
 
-vocabfile="${XDG_CONFIG_HOME:-$HOME/.config}/dictate/vocabulary.txt"
+vocabfile="${DICTATE_VOCAB_FILE:-${XDG_CONFIG_HOME:-$HOME/.config}/dictate/vocabulary.txt}"
 if [ -r "$vocabfile" ]; then
   vocab=""
   # The || catches a last line written without a trailing newline.
@@ -93,6 +150,42 @@ if [ -r "$vocabfile" ]; then
     debug "vocab   : $vocab"
   fi
 fi
+
+case "$mode" in
+  prompt)
+    printf '%s' "$DICTATE_CLEANUP_PROMPT"
+    exit 0
+    ;;
+  file)
+    key="$(gopass show -o "$DICTATE_GOPASS_PATH")" || {
+      echo "dictate: could not read API key" >&2
+      exit 1
+    }
+    transcribe "$2"
+    raw="$text"
+    stt_model="$(jq -r '.model // empty' <<<"$response" 2>/dev/null)" || stt_model=""
+    cleaned=""
+    rejected=0
+    model=""
+    error=""
+    if [ -z "$raw" ]; then
+      error="$(api_error "$response")"
+    else
+      clean_up
+      model="$(jq -r '.model // empty' <<<"$response" 2>/dev/null)" || model=""
+      if [ -z "$cleaned" ]; then
+        error="$(api_error "$response")"
+      fi
+    fi
+    # shellcheck disable=SC2016
+    jq -n --arg raw "$raw" --arg cleaned "$cleaned" --arg final "$text" --arg model "$model" \
+      --arg stt_model "$stt_model" --arg rejected "$rejected" --arg error "$error" \
+      '{raw:$raw, cleaned:$cleaned, final:$final, model:$model,
+        stt_model:(if $stt_model == "" then null else $stt_model end),
+        rejected:($rejected == "1"), error:(if $error == "" then null else $error end)}'
+    exit 0
+    ;;
+esac
 
 # Makes the start/stop decision atomic. Released as soon as the pidfile is
 # written or removed, never held across a wait.
@@ -139,22 +232,7 @@ if [ -n "$rec_pid" ]; then
     notify "Dictate: could not read API key"
     exit 1
   }
-  # --form-string, so a term starting with @ or < is never read as a file.
-  keyterms=()
-  keyterms_log=""
-  while read -r term; do
-    if [ -n "$term" ]; then
-      keyterms+=(--form-string "keyterms[]=$term")
-      keyterms_log="${keyterms_log:+$keyterms_log, }$term"
-    fi
-  done <<<"$DICTATE_STT_KEYTERMS"
-  debug "keyterms: $keyterms_log"
-  response="$(curl -sS --max-time 30 https://openrouter.ai/api/v1/audio/transcriptions \
-    -H "Authorization: Bearer $key" \
-    -F "file=@$recfile" \
-    -F "model=$DICTATE_SPEECH_MODEL" \
-    "${keyterms[@]}" 2>&1)" || true
-  text="$(jq -r '.text // empty' <<<"$response" 2>/dev/null)" || text=""
+  transcribe "$recfile"
   if [ "$DICTATE_DEBUG" = 1 ]; then
     keepfile="$state-$(date +%Y%m%d-%H%M%S).$DICTATE_AUDIO_FORMAT"
     mv -f "$recfile" "$keepfile" 2>/dev/null || rm -f "$recfile"
@@ -177,20 +255,7 @@ if [ -n "$rec_pid" ]; then
   fi
 
   notify "Cleaning up…"
-  # An order, not `only`: OpenRouter applies it to every model in `models`, and
-  # `only` would make the fallback models unreachable.
-  # shellcheck disable=SC2016
-  body="$(jq -n --arg m "$DICTATE_CLEANUP_MODEL" --arg fb "$DICTATE_CLEANUP_FALLBACK_MODELS" \
-    --arg p "$DICTATE_CLEANUP_PROVIDERS" --arg sys "$DICTATE_CLEANUP_PROMPT" --arg u "$text" \
-    'def lines: split("\n") | map(select(length > 0));
-     {models:([$m] + ($fb | lines)),
-      temperature:0, reasoning:{enabled:false},
-      provider:(if ($p | lines) == [] then {sort:"throughput"} else {order:($p | lines)} end),
-      messages:[{role:"system",content:$sys},{role:"user",content:$u}]}')"
-  response="$(curl -sS --max-time 30 https://openrouter.ai/api/v1/chat/completions \
-    -H "Authorization: Bearer $key" -H "Content-Type: application/json" \
-    -d "$body" 2>&1)" || true
-  cleaned="$(jq -r '.choices[0].message.content // empty' <<<"$response" 2>/dev/null)" || cleaned=""
+  clean_up
   if [ "$DICTATE_DEBUG" = 1 ]; then
     debug "model   : $(jq -r '.model // "?"' <<<"$response" 2>/dev/null || echo '?')"
   fi
@@ -199,17 +264,8 @@ if [ -n "$rec_pid" ]; then
     debug "error   : $(api_error "$response")"
     notify "Dictate: cleanup failed, pasted raw transcript" 5000
   fi
-  # A cleanup far off the raw length is the model answering the dictation
-  # instead of cleaning it. The raw transcript is pasted then.
-  if [ -n "$cleaned" ]; then
-    min_ratio=60
-    max_ratio=160
-    ratio=$((${#cleaned} * 100 / ${#text}))
-    if [ "$ratio" -ge "$min_ratio" ] && [ "$ratio" -le "$max_ratio" ]; then
-      text="$cleaned"
-    else
-      debug "rejected: cleanup returned ${ratio}% of the raw length"
-    fi
+  if [ "$rejected" = 1 ]; then
+    debug "rejected: cleanup returned ${ratio}% of the raw length"
   fi
   t_out="$(now)"
 
