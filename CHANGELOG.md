@@ -2,6 +2,11 @@
 
 This file describes all changes in the project.
 
+## 2026-12-01
+---
+
+- A dictation over 800 characters or three lines opens a preview window before it is pasted, because Claude Code collapses such a paste into a placeholder and the text could not be checked before it was sent. Enter pastes it, Escape copies it to the clipboard instead (#59)
+
 ## 2026-11-30
 ---
 
