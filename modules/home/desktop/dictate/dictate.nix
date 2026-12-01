@@ -16,7 +16,7 @@ let
 
   dictate = pkgs.writeShellApplication {
     name = "dictate";
-    runtimeInputs = with pkgs; [ sox curl jq wtype libnotify gopass coreutils util-linux wl-clipboard cliphist hyprland pipewire ];
+    runtimeInputs = with pkgs; [ sox curl jq wtype libnotify gopass coreutils util-linux wl-clipboard cliphist hyprland pipewire zenity ];
     text = ''
       export DICTATE_SPEECH_MODEL=${escapeShellArg (require "sttModel")}
       export DICTATE_STT_KEYTERMS=${escapeShellArg (concatStringsSep "\n" (require "sttKeyterms"))}

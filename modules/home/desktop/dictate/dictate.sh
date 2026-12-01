@@ -35,6 +35,14 @@ recfile="$state.$$.$DICTATE_AUDIO_FORMAT"
 
 notify() { notify-send -a Dictate -h string:x-canonical-private-synchronous:dictate -t "${2:-2500}" "$1" || true; }
 
+clipboard_only() {
+  if printf '%s' "$text" | wl-copy --type text/plain; then
+    notify "Dictate: $1, text in clipboard" 3000
+  else
+    notify "Dictate: $1, clipboard copy failed" 5000
+  fi
+}
+
 debug() {
   if [ "$DICTATE_DEBUG" = 1 ]; then
     printf '%s\n' "$1" >>"$logfile" || true
@@ -205,16 +213,40 @@ if [ -n "$rec_pid" ]; then
   fi
   t_out="$(now)"
 
+  previewed=0
+  if [ "${#text}" -gt 800 ] || [ "$(printf '%s' "$text" | wc -l)" -ge 3 ]; then
+    window="$(hyprctl activewindow -j 2>/dev/null)" || window=""
+    class="$(jq -r '.class // empty' <<<"$window" 2>/dev/null)" || class=""
+    address="$(jq -r '.address // empty' <<<"$window" 2>/dev/null)" || address=""
+    if ! printf '%s' "$text" | zenity --text-info --font="ComicShannsMono Nerd Font Mono 14" --width=700 --height=500 \
+      --title="Dictate" --ok-label="Einfügen" --cancel-label="Verwerfen"; then
+      clipboard_only "discarded"
+      exit 0
+    fi
+    previewed=1
+  fi
+
   previous="$(wl-paste --no-newline 2>/dev/null || true)"
   printf '%s' "$text" | wl-copy --type text/plain || true
 
-  class="$(hyprctl activewindow -j 2>/dev/null | jq -r '.class // empty')" || class=""
+  if [ "$previewed" = 0 ]; then
+    class="$(hyprctl activewindow -j 2>/dev/null | jq -r '.class // empty')" || class=""
+  fi
   # Comma-separated is accepted too, for ad-hoc overrides from a shell.
   mapfile -t terminals <<<"${DICTATE_TERMINAL_CLASSES//,/$'\n'}"
   shifted=0
   for t in "${terminals[@]}"; do
     if [ -n "$t" ] && [ "$class" = "$t" ]; then shifted=1; fi
   done
+
+  if [ "$previewed" = 1 ]; then
+    # The preview took the focus. hyprctl exits 0 even when the window is gone.
+    hyprctl dispatch "hl.dsp.focus({ window = \"address:$address\" })" >/dev/null 2>&1 || true
+    if [ -z "$address" ] || [ "$(hyprctl activewindow -j 2>/dev/null | jq -r '.address // empty')" != "$address" ]; then
+      clipboard_only "window gone"
+      exit 0
+    fi
+  fi
 
   if [ "$shifted" = 1 ]; then
     wtype -M ctrl -M shift -k v -m shift -m ctrl || true
