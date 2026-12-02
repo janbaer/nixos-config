@@ -67,6 +67,26 @@ Origin: #56 · Date: 2026-11-29
 
 Origin: #60 · Date: 2026-12-01
 
+## Dictation: STT model comparison on the benchmark
+
+Four candidates were run against the baseline (`mistralai/voxtral-mini-transcribe-3-0`) with 3 runs over the ten texts. Cleanup model, keyterms and prompt (sha256 `6de2f9ef`) were the same in every run. Mean over the ten texts; hits higher is better, WER lower is better.
+
+| STT model | Raw hits | Raw WER | Final hits | Final WER |
+| --- | --- | --- | --- | --- |
+| `mistralai/voxtral-mini-transcribe-3-0` (baseline) | 0.79 | 0.030 | 0.92 | 0.046 |
+| `openai/gpt-transcribe` | 0.83 | 0.034 | 0.94 | 0.042 |
+| `mistralai/voxtral-small-transcribe-3-0` | 0.77 | 0.037 | 0.94 | 0.048 |
+| `google/gemini-3.5-transcribe` | 0.80 | 0.042 | 0.86 | 0.051 |
+| `elevenlabs/scribe-v2` | 0.72 | 0.088 | 0.94 | 0.052 |
+
+- Voxtral mini stays. No candidate is clearly better: the differences in the final result are about 0.02 in hits and 0.005 in WER, which is inside the noise of ten texts. GPT Transcribe is the only one ahead on both final metrics.
+- Gemini loses most in the final stage (0.86 hits), mainly on 06-n8n-workflow and 08-zertifikat-rechnung. ElevenLabs has three times the raw WER of the others and relies on the cleanup.
+- The hardest texts for every model are 07-diktat-modelle and 09-frei-wochenplan.
+- To compare a later run, use the same table: run `dictate-bench run --stt-model <model>` and compare the means with `baseline.json`. Compare final and raw separately.
+- A run is only comparable when the prompt hash matches. Whether every model received `keyterms[]` is not verified, and the responses name no STT model (`stt: ?`).
+
+Date: 2026-12-02
+
 ## WebDAV mounts in one module (`modules/nixos/webdav-mounts.nix`)
 
 Every WebDAV mount is an entry in the `mounts` list of one module, switched per host with `modules.webdav-mounts.<name>.enable`. The module owns autofs, davfs2, the `davfs2` group and the `davfs2-secrets` secret, and renders one map file from the enabled entries.
