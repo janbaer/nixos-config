@@ -5,6 +5,9 @@ This file describes all changes in the project.
 ## 2026-12-01
 ---
 
+- A replayable benchmark for the dictation: `dictate-bench` (dev shell) runs ten recorded texts through `dictate.sh file`, scores expected terms and WER for the raw and the cleaned text and compares them with a committed baseline, so a prompt or model change is measured without dictating live. The cleanup fallback `google/gemini-2.5-flash` is now `google/gemini-2.5-flash-lite`, because OpenRouter retired the old one and a Mistral error pasted the raw transcript. Usage is in the dictate README (#62)
+  - The baseline stores the fallback and the prompt hash. After a change to either, regenerate it with `--update-baseline`
+
 - A dictation over 800 characters or three lines opens a preview window before it is pasted, because Claude Code collapses such a paste into a placeholder and the text could not be checked before it was sent. Enter pastes it, Escape copies it to the clipboard instead (#59)
 
 ## 2026-11-30
