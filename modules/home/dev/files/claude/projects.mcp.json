@@ -24,8 +24,8 @@
       }
     },
     "caldav-mcp": {
-      "command": "node",
-      "args": ["/home/jan/Projects/caldav-mcp/dist/index.js"],
+      "command": "npx",
+      "args": ["-y", "caldav-mcp@2.0.1"],
       "env": {
         "CALDAV_BASE_URL": "https://dav.mailbox.org/caldav/",
         "CALDAV_USERNAME": "${MAILBOX_ORG_USERNAME}",
@@ -33,8 +33,8 @@
       }
     },
     "carddav-mcp": {
-      "command": "node",
-      "args": ["/home/jan/Projects/carddav-mcp-mailbox/dist/index.js"],
+      "command": "npx",
+      "args": ["-y", "carddav-mcp@1.0.1"],
       "env": {
         "CARDDAV_BASE_URL": "https://dav.mailbox.org/carddav/",
         "CARDDAV_USERNAME": "${MAILBOX_ORG_USERNAME}",
