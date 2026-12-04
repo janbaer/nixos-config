@@ -51,7 +51,7 @@ let
       source "$f"
     done
     set +a
-    claude --model sonnet "$@"
+    claude --model opus "$@"
   '';
   openRouterClaude = pkgs.writeShellScriptBin "openRouterClaude" ''
     #!/usr/bin/env zsh
