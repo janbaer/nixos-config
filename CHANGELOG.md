@@ -2,6 +2,11 @@
 
 This file describes all changes in the project.
 
+## 2026-12-04
+---
+
+- `sshto <part of a name>` connects to the matching host from `~/.ssh/known_hosts`, so `sshto zb` is enough for `jabasoft-zb`. Several matches open an fzf picker, no match passes the argument to `ssh` unchanged. Only hosts already in `known_hosts` are found
+
 ## 2026-12-01
 ---
 

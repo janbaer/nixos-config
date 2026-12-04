@@ -36,6 +36,46 @@ in {
     sshpass         # Non-interactive ssh password auth
   ];
 
+  programs.zsh.initContent = ''
+    function sshto() {
+      if [[ $# -eq 0 || $1 == -* || $1 == *@* ]]; then
+        command ssh "$@"
+        return
+      fi
+
+      local query=$1 hosts exact
+      shift
+      hosts=$(awk '{
+        n = split($1, a, ",")
+        for (i = 1; i <= n; i++) {
+          h = a[i]
+          sub(/^\[/, "", h)
+          sub(/\]:[0-9]+$/, "", h)
+          if (h ~ /^[|@*?!]/ || h ~ /^[0-9.]+$/ || h ~ /:/) continue
+          print h
+        }
+      }' ~/.ssh/known_hosts | sort -u)
+
+      exact=$(grep -ixF -- "$query" <<< "$hosts")
+      if [[ -n $exact ]]; then
+        command ssh "$exact" "$@"
+        return
+      fi
+
+      local -a matches
+      matches=(''${(f)"$(grep -iF -- "$query" <<< "$hosts")"})
+      case ''${#matches} in
+        0) command ssh "$query" "$@" ;;
+        1) command ssh "''${matches[1]}" "$@" ;;
+        *)
+          local pick
+          pick=$(printf '%s\n' "''${matches[@]}" | fzf --prompt="sshto $query> " --select-1) || return
+          command ssh "$pick" "$@"
+          ;;
+      esac
+    }
+  '';
+
   programs.ssh = {
     enable = true;
     enableDefaultConfig = false;
