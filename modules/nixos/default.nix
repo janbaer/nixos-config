@@ -1,9 +1,4 @@
-{
-  config,
-  pkgs,
-  hostname,
-  ...
-}:
+{ hostname, ... }:
 let
   # Import the host-specific variables with defaults
   hostVariables = import (../../hosts/${hostname}/variables.nix);
@@ -14,6 +9,7 @@ in
   imports = [
     ./backup-to-nas.nix
     ./backup-to-local.nix
+    ./desktop.nix
     ./docker.nix
     ./localization.nix
     ./network-hosts.nix
@@ -49,9 +45,5 @@ in
   programs.nix-ld = {
     enable = true;
     libraries = [ ];
-  };
-
-  services.gnome = {
-    sushi.enable = true;
   };
 }

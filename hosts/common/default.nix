@@ -1,26 +1,25 @@
 # Common configuration for all hosts
-{ ... }: {
+{ pkgs, inputs, hostname, ... }: {
 
   boot.initrd.verbose = false; # Activate for verbose logging output (check with journalctl -b)
+  boot.loader.systemd-boot.enable = true;
+  boot.loader.efi.canTouchEfiVariables = true;
+
+  networking = {
+    hostName = hostname;
+    networkmanager.enable = true;
+    firewall.enable = true;
+  };
+
+  environment.systemPackages = with pkgs; [
+    git
+    neovim
+    ghostty
+    inputs.agenix.packages."${pkgs.stdenv.hostPlatform.system}".default
+  ];
 
   nixpkgs = {
-    # You can add overlays here
     overlays = [
-      # Add overlays your own flake exports (from overlays and pkgs dir):
-      # outputs.overlays.additions
-      # outputs.overlays.modifications
-      # outputs.overlays.stable-packages
-
-      # You can also add overlays exported from other flakes:
-      # neovim-nightly-overlay.overlays.default
-
-      # Or define it inline, for example:
-      # (final: prev: {
-      #   hi = final.hello.overrideAttrs (oldAttrs: {
-      #     patches = [ ./change-hello-to-hi.patch ];
-      #   });
-      # })
-
       # 26.05's mongodb-compass calls `wrapGAppsHook` from inside buildCommand,
       # where $output is not in scope — that variable only exists during
       # fixupPhase, which buildCommand replaces. The hook now guards against
@@ -38,11 +37,7 @@
         });
       })
     ];
-    # Configure your nixpkgs instance
-    config = {
-      # Disable if you don't want unfree packages
-      allowUnfree = true;
-    };
+    config.allowUnfree = true;
   };
 
   nix = {
