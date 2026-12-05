@@ -5,7 +5,7 @@ This file describes all changes in the project.
 ## 2026-12-05
 ---
 
-- The ghostty app is no longer in the system packages, Home Manager already installs it for the user; only its terminfo stays, so `xterm-ghostty` also works for root.
+- The ghostty app is no longer in the system packages, Home Manager already installs it for the user; only its terminfo stays, so `xterm-ghostty` also works for root (#64)
 
 - GDM and Hyprland moved from the host files into `modules.desktop`; audio, bluetooth and USB drive mounting into `modules.desktop.hardware`, which the VM leaves off. The explicit keymap is gone, since it matched the NixOS default. Bootloader, networking, firewall and the base packages moved to `hosts/common`. A new host now needs only its module toggles, hardware quirks and `stateVersion` (#63)
 
