@@ -38,16 +38,22 @@
       ...
     }@inputs:
     let
+      system = "x86_64-linux";
+      username = "jan";
+      userfullname = "Jan Baer";
+      hostArgs = hostname: {
+        inherit
+          system
+          inputs
+          username
+          userfullname
+          hostname
+          ;
+      };
       mkSystem =
-        pkgs: system: hostname: username: userfullname:
-        pkgs.lib.nixosSystem {
-          specialArgs = {
-            inherit system;
-            inherit inputs;
-            inherit username;
-            inherit userfullname;
-            inherit hostname;
-          };
+        hostname:
+        nixpkgs.lib.nixosSystem {
+          specialArgs = hostArgs hostname;
           modules = [
             ./hosts/${hostname}/configuration.nix
             agenix.nixosModules.default
@@ -57,13 +63,7 @@
                 backupFileExtension = "hm-bak";
                 useGlobalPkgs = true;
                 useUserPackages = true;
-                extraSpecialArgs = {
-                  inherit username;
-                  inherit userfullname;
-                  inherit hostname;
-                  inherit inputs;
-                  inherit system;
-                };
+                extraSpecialArgs = hostArgs hostname;
                 users.${username} = import ./hosts/${hostname}/home.nix;
                 sharedModules = [
                   agenix.homeManagerModules.age
@@ -73,7 +73,7 @@
             }
           ];
         };
-      pkgs = nixpkgs.legacyPackages."x86_64-linux";
+      pkgs = nixpkgs.legacyPackages.${system};
       benchPython = pkgs.python3.withPackages (ps: [ ps.jiwer ]);
 
       helpers = pkgs.lib.mapAttrsToList pkgs.writeShellScriptBin {
@@ -87,25 +87,25 @@
       };
     in
     {
-      nixosConfigurations = {
-        jabasoft-tx = mkSystem nixpkgs "x86_64-linux" "jabasoft-tx" "jan" "Jan Baer";
-        jabasoft-pc2 = mkSystem nixpkgs "x86_64-linux" "jabasoft-pc2" "jan" "Jan Baer";
-        jabasoft-nixos-vm-01 = mkSystem nixpkgs "x86_64-linux" "jabasoft-nixos-vm-01" "jan" "Jan Baer";
-      };
+      nixosConfigurations = nixpkgs.lib.genAttrs [
+        "jabasoft-tx"
+        "jabasoft-pc2"
+        "jabasoft-nixos-vm-01"
+      ] mkSystem;
 
       # The client only ever talks to the agent on agent.home.janbaer.de, so the
       # bundled one is 1.5 GB of closure and the two most expensive derivations
       # in the build for nothing. Stays out of the system generation on purpose:
       # build with `nix-build-hermes-desktop` from the dev shell.
-      packages."x86_64-linux".hermes-desktop =
-        inputs.hermes-agent.packages."x86_64-linux".desktop.override {
+      packages.${system}.hermes-desktop =
+        inputs.hermes-agent.packages.${system}.desktop.override {
           hermesAgent = pkgs.writeShellScriptBin "hermes" ''
             echo "This client is built for remote use against agent.home.janbaer.de." >&2
             exit 1
           '';
         };
 
-      devShells."x86_64-linux".default = pkgs.mkShell {
+      devShells.${system}.default = pkgs.mkShell {
         packages =
           with pkgs;
           [

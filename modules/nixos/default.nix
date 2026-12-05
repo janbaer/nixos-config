@@ -29,21 +29,4 @@ in
     ./zram.nix
   ]
   ++ (if useTuxedo then [ ./tuxedo-flake.nix ] else [ ]);
-
-  programs.zsh = {
-    enable = true;
-    enableCompletion = false; # Home Manager handles compinit — avoid double init (~90ms saved)
-    promptInit = ""; # p10k replaces the default prompt — skip prompt suse
-  };
-  environment.pathsToLink = [
-    "/share/zsh"
-  ];
-
-  # Run unpatched dynamic binaries on NixOS
-  # https://github.com/nix-community/nix-ld
-  # Helps to run Codeium: https://www.reddit.com/r/Codeium/comments/1cpnzra/for_anyone_on_nixos_if_codeium_doesnt_work/
-  programs.nix-ld = {
-    enable = true;
-    libraries = [ ];
-  };
 }
