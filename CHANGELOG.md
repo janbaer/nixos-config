@@ -2,6 +2,11 @@
 
 This file describes all changes in the project.
 
+## 2026-12-08
+---
+
+- The global pre-commit hook rejects staged lines that contain a redaction placeholder like `[REDACTED:API_KEY]`, because the `redact-secrets` Claude mod rewrites secret-looking values in tool output and such placeholders were already copied into a commit. `.claude/mods/CHANGELOG.md` is excepted, since it describes the mod. `--no-verify` skips the check
+
 ## 2026-12-05
 ---
 

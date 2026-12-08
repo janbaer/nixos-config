@@ -42,6 +42,11 @@
           case "$name" in
             pre-commit)
               ${gitleaksCmd} --pre-commit --staged || exit 1
+              if git diff --cached -U0 --no-color -- ':/' ':(top,exclude).claude/mods/CHANGELOG.md' \
+                | grep -E '^\+.*\[REDACTED:[A-Za-z_]+\]'; then
+                echo "pre-commit: staged lines contain a redaction placeholder" >&2
+                exit 1
+              fi
               ;;
             pre-push)
               refs="$(cat)"
