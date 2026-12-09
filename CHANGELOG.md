@@ -5,6 +5,7 @@ This file describes all changes in the project.
 ## 2026-12-09
 ---
 
+- The NAS and `BACKUP-HD` backups no longer copy `.ssh`, `.gnupg`, `.password-store`, `.config/wireguard` and `.config/.smb-*`, which landed there as plaintext private keys and credentials. Copies already on both targets stay until they are deleted by hand (#25)
 - The hourly local backup skips the run and logs why when `BACKUP-HD` is not mounted. Before, it created the target path in tmpfs and copied the home directory into RAM (#66)
 - `atuinLogin` no longer puts the atuin password and key on the command line, where `ps` showed them to every local user; `expect` answers the login prompts instead. `wg0-conf-jabasoft-tx.age` is now encrypted only for `jan` and `jabasoft-tx`, which takes effect after `agenix --rekey` (#37)
 
