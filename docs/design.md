@@ -95,3 +95,14 @@ Every WebDAV mount is an entry in the `mounts` list of one module, switched per 
 - **Credentials keyed by mount point.** In `secrets/davfs2-secrets.age` the line for a new mount starts with its mount point (`/home/jan/mnt/seafile`), not the URL, so a URL change in the module needs no secret edit. The line is added by hand with `agenix -e`.
 
 Satisfies: R1 · Origin: #51 · Date: 2026-11-02
+
+## Atuin login through `expect` (`modules/home/shell/atuin.nix`)
+
+`atuinLogin` no longer passes the password and the key in argv, where any local user can read them with `ps`. `expect` runs `atuin account login -u <user>` in a pty and answers both prompts.
+
+- **Not stdin.** atuin reads the key from stdin, but the password through `rpassword`, which reads `/dev/tty` only. Piping cannot answer it.
+- **Secrets as environment for `expect` only.** The secret file exports them, so `atuinLogin` sources it in a subshell around `expect`, and `atuin sync` runs outside it. `expect` copies them and removes them from its environment before it spawns atuin. `log_user 0` keeps the echoed key out of the output.
+- **Prompt order differs.** Hub login asks for the key first, legacy login for the password first. The `expect` block answers whichever comes.
+- **No TOTP.** An account with two-factor auth hits the 60 s timeout.
+
+Origin: #37 · Date: 2026-12-09

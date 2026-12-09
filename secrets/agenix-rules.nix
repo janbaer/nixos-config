@@ -32,7 +32,7 @@ in
   "yubico-u2f-keys.age".publicKeys = keys;
   "smb-jabasoft-ug-secrets.age".publicKeys = keys;
   "smb-jabasoft-zb-secrets.age".publicKeys = keys;
-  "wg0-conf-jabasoft-tx.age".publicKeys = keys;
+  "wg0-conf-jabasoft-tx.age".publicKeys = [ jan jabasoft-tx ];
   "google-authenticator.age".publicKeys = totp-keys;
 
   # Keys used by the home-manager

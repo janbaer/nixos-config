@@ -6,6 +6,7 @@ This file describes all changes in the project.
 ---
 
 - The hourly local backup skips the run and logs why when `BACKUP-HD` is not mounted. Before, it created the target path in tmpfs and copied the home directory into RAM (#66)
+- `atuinLogin` no longer puts the atuin password and key on the command line, where `ps` showed them to every local user; `expect` answers the login prompts instead. `wg0-conf-jabasoft-tx.age` is now encrypted only for `jan` and `jabasoft-tx`, which takes effect after `agenix --rekey` (#37)
 
 ## 2026-12-08
 ---
