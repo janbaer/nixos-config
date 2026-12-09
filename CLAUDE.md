@@ -46,7 +46,7 @@ Only `trivy` pins a source version. `fetchFromGitHub` keys its store path on the
 
 ## Common Commands
 
-The dev shell (direnv, or `nix develop`) provides `nh`, `nvd`, `nixfmt` and the helper commands. `README.md` lists the helper commands, the scripts in `scripts/` and the agenix commands.
+The dev shell (direnv, or `nix develop`) provides `nh`, `nvd`, `nixfmt` and the helper commands. `README.md` lists the helper commands and the scripts in `scripts/`. The agenix commands are in `docs/runbooks/runbook-rekeying-agenix-secrets.md`.
 
 ### Build and Validate
 

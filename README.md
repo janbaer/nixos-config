@@ -49,49 +49,6 @@ Plain Nix commands that need no wrapper:
 - `sudo nixos-rebuild switch --rollback` — revert to the previous generation.
 - `nix flake update` — update all flake inputs. Pinned inputs are noted in `flake.nix` and are bumped by hand.
 
-## Encryption
-
-This config uses [agenix](https://github.com/ryantm/agenix) to manage secrets.
-
-### Adding a New Machine
-
-1. Enable SSH on the new machine so it has a host key.
-2. Read its public key: `ssh-keyscan -t ed25519 -p22022 $(hostname)`
-3. Add the key to `./secrets/agenix-rules.nix`.
-4. Re-encrypt all secrets: `agenix --rekey`
-
-### Encrypting a Secret
-
-Use agenix to encrypt a file (it must already be listed in `agenix-rules.nix`):
-
-```bash
-agenix -e secret.age
-```
-
-To pipe content directly:
-
-```bash
-cat ~/.ssh/id_ed25519.pub | agenix -e secret.age
-```
-
-To run agenix without installing it:
-
-```bash
-nix shell github:ryantm/agenix
-```
-
-### Home Manager Secrets
-
-Some secrets use a dedicated `agenix-home-key` for Home Manager compatibility. To edit these, pass the key explicitly:
-
-```bash
-agenix -i /run/agenix/agenix-home-key -e zsh-secrets.age
-```
-
-See `agenix-rules.nix` to identify which secrets require this key.
-
-**References:** [NixOS Wiki — Agenix](https://nixos.wiki/wiki/Agenix) · [Jonas Carpay's guide](https://jonascarpay.com/posts/2021-07-27-agenix.html)
-
 ## First-Run Steps
 
 After applying the config to a new machine, complete these one-time tasks:
