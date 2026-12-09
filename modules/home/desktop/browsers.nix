@@ -17,6 +17,8 @@ in
       };
       chromium.enable = true;
     };
+
+    home.sessionVariables.CHROME_DEVTOOLS_BROWSER_ARG = "--executablePath=${config.home.profileDirectory}/bin/chromium";
   };
 }
 
