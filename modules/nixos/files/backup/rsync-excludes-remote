@@ -6,6 +6,7 @@
 - .cache/
 - .cargo/
 - .config/1Password/
+- .config/.smb-*
 - .config/chromium/
 - .config/BraveSoftware/
 - .config/Code - OSS/
@@ -15,8 +16,10 @@
 - .config/TabNine/activities.db
 - .config/TabNine/data.tabnine
 - .config/TabNine/defaults/trigger_tracker_key_default.prefs.json
+- .config/wireguard/
 - .davfs2/cache
 - .fzf/
+- .gnupg/
 - .java/
 - .kube/cache/
 - .local/
@@ -25,8 +28,10 @@
 - .mongodb/
 - .mozilla/
 - .oh-my-zsh
+- .password-store/
 - .putty
 - .rustup/
+- .ssh/
 - .swt/
 - .tmux
 - .vim/
