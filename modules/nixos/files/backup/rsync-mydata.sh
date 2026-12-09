@@ -23,7 +23,8 @@ function rsync_remote() {
 }
 
 function rsync_local() {
-  local target_dir="/run/media/jan/BACKUP-HD/${1}/"
+  local mount_dir="/run/media/jan/BACKUP-HD"
+  local target_dir="${mount_dir}/${1}/"
   local source_dir="$2"
   local exclude_from_file=$3
 
@@ -33,14 +34,27 @@ function rsync_local() {
   echo "exclude_from_file: $exclude_from_file"
   echo "*******************************"
 
-  mkdir -p $target_dir
+  (
+    if ! mountpoint -q "$mount_dir"; then
+      echo "$mount_dir is not mounted, skipping local backup of $source_dir"
+      exit 0
+    fi
 
-  echo "backup directory $source_dir to $target_dir"
-  echo "------------------------------------------"
+    cd "$mount_dir" || exit 1
+    if ! mountpoint -q .; then
+      echo "$mount_dir was unmounted during the check, aborting local backup of $source_dir"
+      exit 1
+    fi
 
-  rsync -avu --progress --delete            \
-        --exclude-from="$exclude_from_file" \
-        "${source_dir}" "${target_dir}"
+    mkdir -p "${1}"
+
+    echo "backup directory $source_dir to $target_dir"
+    echo "------------------------------------------"
+
+    rsync -avu --progress --delete            \
+          --exclude-from="$exclude_from_file" \
+          "${source_dir}" "${1}/"
+  )
 }
 
 function backup {

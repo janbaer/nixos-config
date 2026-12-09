@@ -2,6 +2,11 @@
 
 This file describes all changes in the project.
 
+## 2026-12-09
+---
+
+- The hourly local backup skips the run and logs why when `BACKUP-HD` is not mounted. Before, it created the target path in tmpfs and copied the home directory into RAM (#66)
+
 ## 2026-12-08
 ---
 

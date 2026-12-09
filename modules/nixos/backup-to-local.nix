@@ -29,7 +29,7 @@ in {
         ${rsyncMyData}/bin/rsync-mydata "USB" "${hostname}" "${username}" "/home/${username}/" "${rsyncExcludesLocalFile}"
         ${rsyncMyData}/bin/rsync-mydata "USB" "seafile" "${username}" "/home/${username}/mnt/seafile/My Library/" "${rsyncExcludesSeafileFile}"
       '';
-      path = with pkgs; [ rsync openssh ];
+      path = with pkgs; [ rsync openssh util-linux ];
       serviceConfig = {
         Type = "oneshot";
         User = username;
