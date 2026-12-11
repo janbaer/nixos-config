@@ -8,14 +8,6 @@ let
     ;
   cfg = config.modules.gpg;
 
-  keychain = pkgs.keychain.overrideAttrs {
-    version = "2.9.5";
-    src = pkgs.fetchurl {
-      url = "https://github.com/funtoo/keychain/archive/refs/tags/2.9.5.tar.gz";
-      hash = "sha256-yIPybbYWvByBul7zgyx62RLz6L0Lr2qv+YEWTFOKFBE=";
-    };
-  };
-
   gpgSshKeygrips = builtins.concatStringsSep " " gpgSshKeys;
 
   gpgUnlockAllKeys = pkgs.writeShellScriptBin "gpgUnlockAllKeys" ''

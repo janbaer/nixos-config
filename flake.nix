@@ -2,13 +2,13 @@
   description = "Jans NixOS configurations";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     # Obsidian only: Electron 43.8.3 breaks its renderer (webFrame error, black window).
     # Costs about 1 GiB: its glibc differs, so Electron's whole library tree exists twice.
     # Drop this input when nixpkgs ships a fixed Electron.
     nixpkgs-obsidian.url = "github:NixOS/nixpkgs/da6dc0e7b26060f2f71ce3ef7088fb56ee44fa36";
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     agenix = {
@@ -19,7 +19,7 @@
       # Only the home module is used; the package comes from nixpkgs. The tag must
       # match pkgs.noctalia so the module fits the installed version; an assertion
       # in modules/home/desktop/hyprland/noctalia.nix fails the evaluation otherwise.
-      url = "github:noctalia-dev/noctalia/v5.0.1";
+      url = "github:noctalia-dev/noctalia/v5.6.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     # Deliberately not following our nixpkgs: the uv2nix wheels are hashed

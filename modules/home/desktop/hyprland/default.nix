@@ -47,10 +47,6 @@ in
       mpris-proxy.enable = true;             # enable a proxy forwarding Bluetooth MIDI controls via MPRIS2 to control media players
     };
 
-    systemd.user.targets.hyprland-session.Unit.Wants = [
-      "xdg-desktop-autostart.target"
-    ];
-
     home.file = {
       ".config/swappy/config".source = ./swappy/config;
       ".config/hypr/scripts/keyhint.sh".source = ./scripts/keyhint.sh;

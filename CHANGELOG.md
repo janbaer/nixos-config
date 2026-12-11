@@ -5,6 +5,11 @@ This file describes all changes in the project.
 ## 2026-12-11
 ---
 
+- All hosts move to NixOS 26.11: `nixpkgs` and Home Manager follow `nixos-26.11` and `release-26.11`, the `noctalia` input to v5.6.0 to match `pkgs.noctalia`. `jabasoft-nixos-vm-01` is tested first (#71)
+  - Breaking: `boot.initrd.verbose` is gone with scripted stage 1 and was a no-op under the systemd initrd, so it is removed. `nix.settings.experimental-features` must be a list, and `home.pointerCursor.enable` must be set explicitly. Podman 6 uses only nftables and pasta, so test `podman` and the rootless socket after `nh os boot .` and a reboot. Boot instead of switch is the project rule for every release migration
+  - Breaking: Home Manager 26.11 makes a stop of `hyprland-session.target` stop `graphical-session.target` too, which ended every UWSM session right after login (GDM fell back to the greeter). Hyprland's Home Manager systemd integration is off now, UWSM alone owns the session, and `noctalia-idle-on-battery` and `hypr-refresh-rate` hang on `graphical-session.target`
+  - `keychain`, `tgpt` and `herdr` come from nixpkgs again, and the `mongodb-compass` overlay is dropped, because 26.11 ships the same fix. The `keychain` 2.9.5 pin no longer built on 26.11
+
 - The hourly NAS backup connects to `jabasoft-ug.home.janbaer.de` instead of the short name `jabasoft-ug`. It failed on host key verification since 2026-12-05, after the `known_hosts` entry for the short name was removed
 - The NAS and local backups count rsync exit code 24 (files vanished during the run) as success, so a busy home directory no longer marks the service failed or skips the Seafile backup. They also skip the regenerable `~/.claude` folders `cache`, `debug`, `file-history`, `plugins` and `session-env`
 

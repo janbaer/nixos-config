@@ -337,7 +337,7 @@ in
         # reached; without a delay a failed start burns through the rate limit.
         RestartSec = "5s";
       };
-      Install.WantedBy = [ "hyprland-session.target" ];
+      Install.WantedBy = [ "graphical-session.target" ];
     };
   };
 }

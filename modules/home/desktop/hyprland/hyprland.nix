@@ -13,9 +13,7 @@ let
 
   inherit (lib.generators) mkLuaInline;
 
-  # Applications previously launched via the hyprlang `exec-once` list. The
-  # systemd integration registers its own `hyprland.start` hook; `hl.on` is an
-  # event subscription, so this second hook coexists with it.
+  # Applications previously launched via the hyprlang `exec-once` list.
   # Launch the Noctalia shell from the compositor, as upstream documents for
   # Hyprland. Noctalia owns the bar, wallpaper and the clipboard watcher.
   startupCommands = [
@@ -36,10 +34,9 @@ in
     configType = "lua";
     package = pkgs.hyprland;
     plugins = [ ];
-    systemd = {
-      enable = true;
-      variables = [ "--all" ];
-    };
+    # UWSM owns graphical-session.target. Home Manager's hyprland-session.target
+    # propagates its stop to it since 26.11, which ends the session at login.
+    systemd.enable = false;
     xwayland.enable = true;
     settings = {
       # Per-host monitor layout. Each attrset renders as one `hl.monitor({...})`.
@@ -236,6 +233,7 @@ in
   };
 
   home.pointerCursor = {
+    enable = true;
     gtk.enable = true;
     # x11.enable = true;
     package = pkgs.bibata-cursors;

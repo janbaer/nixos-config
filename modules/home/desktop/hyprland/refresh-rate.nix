@@ -74,7 +74,7 @@ in
         # without a delay a failed start burns through systemd's rate limit.
         RestartSec = "5s";
       };
-      Install.WantedBy = [ "hyprland-session.target" ];
+      Install.WantedBy = [ "graphical-session.target" ];
     };
   };
 }

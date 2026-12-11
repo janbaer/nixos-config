@@ -8,10 +8,10 @@ Declarative configuration for Jan's private NixOS machines, all for the user `ja
 
 ## Tech stack
 
-- Nix flakes on the NixOS 26.05 release channel (`nixpkgs` and Home Manager `release-26.05`). There is no unstable input.
+- Nix flakes on the NixOS 26.11 release channel (`nixpkgs` and Home Manager `release-26.11`). There is no unstable input.
 - Home Manager is a NixOS module, not a standalone installation.
 - agenix for secrets.
-- Desktop: Hyprland with Noctalia. The `noctalia` flake tag must stay in step with `pkgs.noctalia`; an assertion fails the evaluation when they differ.
+- Desktop: Hyprland with Noctalia, started by UWSM. UWSM owns `graphical-session.target`; Home Manager's Hyprland systemd integration stays off, because since 26.11 its `hyprland-session.target` stops that target and ends the session. User services for the desktop hang on `graphical-session.target`. The `noctalia` flake tag must stay in step with `pkgs.noctalia`; an assertion fails the evaluation when they differ.
 - Container runtime: Podman with `dockerCompat`, not Docker.
 
 ## Architecture
