@@ -19,7 +19,7 @@ function rsync_remote() {
   rsync -avu --progress --delete                                  \
         --exclude-from="$exclude_from_file"                       \
         -e "ssh -i /home/$(whoami)/.ssh/id_ed25519-jabasoft-ug"   \
-        "${source_dir}" "${target_dir}"
+        "${source_dir}" "${target_dir}" || [ $? -eq 24 ]
 }
 
 function rsync_local() {
@@ -53,7 +53,7 @@ function rsync_local() {
 
     rsync -avu --progress --delete            \
           --exclude-from="$exclude_from_file" \
-          "${source_dir}" "${1}/"
+          "${source_dir}" "${1}/" || [ $? -eq 24 ]
   )
 }
 

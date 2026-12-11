@@ -6,6 +6,7 @@ This file describes all changes in the project.
 ---
 
 - The hourly NAS backup connects to `jabasoft-ug.home.janbaer.de` instead of the short name `jabasoft-ug`. It failed on host key verification since 2026-12-05, after the `known_hosts` entry for the short name was removed
+- The NAS and local backups count rsync exit code 24 (files vanished during the run) as success, so a busy home directory no longer marks the service failed or skips the Seafile backup. They also skip the regenerable `~/.claude` folders `cache`, `debug`, `file-history`, `plugins` and `session-env`
 
 ## 2026-12-09
 ---

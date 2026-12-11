@@ -4,6 +4,11 @@
 - .ansible
 - .cache/
 - .cargo/
+- .claude/cache/
+- .claude/debug/
+- .claude/file-history/
+- .claude/plugins/
+- .claude/session-env/
 - .config/.smb-*
 - .config/chromium
 - .config/BraveSoftware
