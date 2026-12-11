@@ -2,6 +2,11 @@
 
 This file describes all changes in the project.
 
+## 2026-12-11
+---
+
+- The hourly NAS backup connects to `jabasoft-ug.home.janbaer.de` instead of the short name `jabasoft-ug`. It failed on host key verification since 2026-12-05, after the `known_hosts` entry for the short name was removed
+
 ## 2026-12-09
 ---
 

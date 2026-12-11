@@ -27,7 +27,7 @@ in {
     systemd.services."rsync-to-nas" = {
       script = ''
         ${rsyncMyData}/bin/rsync-mydata \
-        "jabasoft-ug" \
+        "jabasoft-ug.home.janbaer.de" \
         "${hostname}" \
         "${username}" \
         "/home/${username}/" \
