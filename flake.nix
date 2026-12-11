@@ -24,10 +24,9 @@
     };
     # Deliberately not following our nixpkgs: the uv2nix wheels are hashed
     # against the pinned one and a different tree breaks the build.
-    # Pinned to the v0.23.6 tag (2026-12-01), the version the agent server runs,
-    # so that `nix flake update` does not move the client to an untested upstream
-    # state. Bump the revision by hand.
-    hermes-agent.url = "github:NousResearch/hermes-agent/da946250c0b2007b2a0b04efe51815849fa63ed3";
+    # Pinned to the v1.0.2 tag (750c82d8). Client and agent server run the same
+    # version. `nix flake update` does not move this input. Bump the revision by hand.
+    hermes-agent.url = "github:NousResearch/hermes-agent/750c82d8c6ea29fe0d431cd71d4baef86692eb64";
   };
 
   outputs =
