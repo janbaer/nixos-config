@@ -106,3 +106,26 @@ Satisfies: R1 · Origin: #51 · Date: 2026-11-02
 - **No TOTP.** An account with two-factor auth hits the 60 s timeout.
 
 Origin: #37 · Date: 2026-12-09
+
+## age post-quantum warning silenced (`modules/nixos/secrets.nix`)
+
+Since age 1.4.0 (NixOS 26.11) every decryption with a non-post-quantum key prints `the encrypted file could be decrypted by a future quantum computer`. All keys here are affected: the host keys (`ssh-ed25519`) for the system tier and the X25519 key `agenix-home` for the home tier. `secrets.nix` wraps age with `AGE_PQC_WARNINGS=SILENCE_I_KNOW_ITS_NOT_SAFE` and hands the wrapper to agenix on both tiers (`age.ageBin`, `home-manager.users.<user>.age.package`). The `agenix` CLI in the dev shell still warns.
+
+- **Why silence instead of migrate.** The risk is "harvest now, decrypt later": a copy of the `.age` files taken today can be decrypted once a quantum computer exists. The files live only in the private Forgejo repo and on the hosts, so the risk is small, while the migration touches every host. The warning repeated on every rebuild without anything to act on.
+- **Not a fix.** The secrets are exactly as exposed as before. See <https://age-encryption.org/pq-warning>.
+- **Deadline.** age plans `AGE_PQC_REQUIRED=ALLOW_ONLY_DECRYPT` as the future default. Decryption keeps working, but `agenix -e` and `agenix --rekey` to the old keys will fail. Migrate before that, or set `AGE_PQC_REQUIRED=ALLOW_INSECURE` deliberately.
+
+### Path to post-quantum keys
+
+PQ recipients are hybrid ML-KEM-768 + X25519 (`age1pq1…` public, `AGE-SECRET-KEY-PQ-1…` private), generated with `age-keygen` from age 1.4. SSH keys have no PQ variant, so the host keys cannot stay recipients.
+
+1. **Editor key.** Generate a PQ identity for Jan and keep it outside the repo. It replaces `jan` in `secrets/agenix-rules.nix`, and `agenix -i <file>` uses it for editing.
+2. **Home tier.** Generate a new PQ key, replace `agenix-home` in `agenix-rules.nix` with its public key, and store the private key as the new content of `agenix-home-key.age`.
+3. **System tier.** Generate one PQ identity per host, place it on the host by hand (e.g. `/var/lib/agenix/host-key.txt`, mode `0400`), and set `age.identityPaths` to it. Replace the host entries in `agenix-rules.nix` with the PQ public keys. A new host then needs this file before its first switch, like the dotfiles clone.
+4. **Rekey** with `agenix --rekey` and check each file with `age-inspect`, which reports whether it uses post-quantum encryption.
+5. **Rotate.** The old ciphertexts stay in the git history. Only secrets that are changed after the rekey are protected.
+6. **Drop the wrapper** in `secrets.nix` and this section.
+
+Not tested: agenix with `age1pq` recipients and plain age identity files in `age.identityPaths`.
+
+Date: 2026-12-12

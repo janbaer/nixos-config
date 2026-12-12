@@ -1,12 +1,20 @@
-{ config, lib, username, ... }:
+{ config, lib, pkgs, username, ... }:
 with lib;
 let
   cfg = config.modules.secrets;
+
+  # Silences the post-quantum warning of age >= 1.4, see docs/design.md.
+  ageQuiet = pkgs.writeShellScriptBin "age" ''
+    AGE_PQC_WARNINGS=SILENCE_I_KNOW_ITS_NOT_SAFE exec ${getExe pkgs.age} "$@"
+  '';
 in
 {
   options.modules.secrets.enable = mkEnableOption "System-level secrets management";
 
   config = mkIf cfg.enable {
+    age.ageBin = getExe ageQuiet;
+    home-manager.users.${username}.age.package = ageQuiet;
+
     # Decrypt the age key for home-manager to use
     # This key will be used for the en- and decryption
     # of all other secrets
