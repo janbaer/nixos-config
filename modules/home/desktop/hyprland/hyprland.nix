@@ -244,6 +244,10 @@ in
   gtk = {
     enable = true;
     gtk4.theme = null;
+    # gvfsd-recent stats every recent entry on each change; entries on an
+    # offline NAS share trigger the automount and hang in a loop.
+    gtk3.extraConfig.gtk-recent-files-enabled = false;
+    gtk4.extraConfig.gtk-recent-files-enabled = false;
     theme = {
       package = pkgs.gnome-themes-extra;
       name = "Adwaita-dark";
@@ -270,6 +274,9 @@ in
       gtk-theme = "Adwaita-dark";
       icon-theme = "Papirus-Dark";
       color-scheme = "prefer-dark";
+    };
+    "org/gnome/desktop/privacy" = {
+      remember-recent-files = false;
     };
   };
 }
