@@ -27,6 +27,17 @@ let
   startupHook = mkLuaInline ''
     function()
     ${lib.concatMapStrings (c: "  hl.exec_cmd([[${c}]])\n") startupCommands}end'';
+
+  # Firefox maps extension popouts as "Mozilla Firefox" and sets the real
+  # title later, so a static window rule never matches them.
+  bitwardenPopoutHook = mkLuaInline ''
+    function(w)
+      if w == nil or w.floating or w.class ~= "firefox" then return end
+      if not w.title:match("^Extension: %(Bitwarden Password Manager%)") then return end
+      hl.dispatch(hl.dsp.window.float({ action = "set", window = w }))
+      hl.dispatch(hl.dsp.window.resize({ x = 900, y = 700, window = w }))
+      hl.dispatch(hl.dsp.window.center({ window = w }))
+    end'';
 in
 {
   wayland.windowManager.hyprland = {
@@ -224,6 +235,12 @@ in
           _args = [
             "hyprland.start"
             startupHook
+          ];
+        }
+        {
+          _args = [
+            "window.title"
+            bitwardenPopoutHook
           ];
         }
       ];

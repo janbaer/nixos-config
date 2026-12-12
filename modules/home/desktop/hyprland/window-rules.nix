@@ -177,6 +177,13 @@
     ];
   }
   {
+    name = "firefox-no-maximize-rule";
+    match = {
+      class = "^(firefox)$";
+    };
+    suppress_event = "maximize";
+  }
+  {
     name = "thunder-bird-edit-rule";
     match = {
       title = "^(Edit Item)$";
