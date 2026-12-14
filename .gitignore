@@ -15,3 +15,4 @@ devenv.local.nix
 # Nix build results
 result
 result-*
+/.archify/architecture-nixos-config-20261214-184502
