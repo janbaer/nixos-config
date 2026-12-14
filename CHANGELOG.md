@@ -2,6 +2,16 @@
 
 This file describes all changes in the project.
 
+## 2026-12-14
+---
+
+- SSH logins to `jabasoft-pc2` and `jabasoft-tx` accept the FIDO2 PIN plus a touch on the YubiKey as the second factor instead of TOTP, which saves unlocking the phone on every login. TOTP stays as the fallback without the YubiKey (#75)
+  - Breaking: on hosts with `modules.sshTotp.enable`, `jan` may have exactly one authorized key besides the YubiKey entry, no `cert-authority` entry and no `keyFiles`, and `~/.ssh/authorized_keys` is ignored. Any second key would log in without TOTP or PIN, so the evaluation fails instead
+  - The `jabasoft-*` client block sets `IdentitiesOnly` with the GPG key and the YubiKey handle, so refused identities do not use up `MaxAuthTries` before the TOTP prompt. Creating, recovering and revoking the key is in `docs/runbooks/runbook-managing-the-yubikey-fido2-ssh-key.md`
+- agenix no longer prints the age post-quantum warning on every decryption, which flooded each rebuild. The risk is unchanged; `docs/design.md` records why it is accepted and how to move to `age1pq` keys
+- The Bitwarden passkey popout floats centered over Firefox instead of opening maximized, because Firefox sets its title only after the window is mapped
+- GTK recent files are off, because entries on an NAS share triggered the automount and failed `nhs` while the NAS was off. Existing `/mnt` entries in `~/.local/share/recently-used.xbel` have to be removed once by hand
+
 ## 2026-12-11
 ---
 
