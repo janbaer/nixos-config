@@ -5,16 +5,21 @@
 
 Decisions that are not obvious from the code. Project overview and constraints are in `project.md`. The gitleaks integration has its own page, `gitleaks-git-hooks.md`.
 
-## SSH: publickey plus TOTP (`modules/nixos/ssh-totp.nix`)
+## SSH: publickey plus TOTP or FIDO2 (`modules/nixos/ssh-totp.nix`)
 
-A host that sets `modules.sshTotp.enable` requires the SSH key and a TOTP code, but not the Unix password. Enabled on `jabasoft-tx` and `jabasoft-pc2`.
+A host that sets `modules.sshTotp.enable` requires the SSH key and, as second factor, a TOTP code or the YubiKey FIDO2 key with touch and PIN, but not the Unix password. Enabled on `jabasoft-tx` and `jabasoft-pc2`.
 
+- **FIDO2 as second public key.** `AuthenticationMethods "publickey,keyboard-interactive publickey,publickey"`. sshd refuses a key it has already accepted, so the second `publickey` step needs another key. `pam_u2f` cannot do this: it talks to a token on the server, not on the client. The resident `ed25519-sk` key (`ssh:jabasoft`) is authorized in `ssh-totp.nix` itself, so it never reaches a host without the restriction. Its `verify-required` option makes sshd demand the FIDO2 PIN in every signature; `-O verify-required` at generation only sets it on the client side, where a thief holding the YubiKey could build a handle without it. `AuthenticationMethods` names methods, not keys, so the FIDO2 key plus TOTP also passes, without the GPG key. Accepted: every path still needs two independent factors, and enforcing the GPG key would need a PAM check on `ExposeAuthInfo`.
+- **Exactly one key besides the YubiKey entry for `jan`.** `publickey,publickey` accepts any two authorized keys. Any further key, plain or an unmanaged sk key without `verify-required`, would replace TOTP or the PIN, so an assertion fails the evaluation then. It compares against the exact managed entry, not a key-type prefix, and `authorizedKeysInHomedir = false` keeps `~/.ssh/authorized_keys` out.
+- **Client side.** gpg-agent does not serve sk keys. agenix places the handle file at `~/.ssh/id_ed25519_sk`, and the `jabasoft-*` block lists it after the GPG public key with `IdentitiesOnly`. Without that, the client offers every identity again after the partial success, each refusal counts against `MaxAuthTries`, and the TOTP fallback gets fewer tries. Key handling: `runbooks/runbook-managing-the-yubikey-fido2-ssh-key.md`.
 - **Own module.** The toggle stays independent of `openssh.nix`, which is on for every host. For that, `KbdInteractiveAuthentication` is `lib.mkDefault false` in `openssh.nix` and plain `true` in `ssh-totp.nix`. Two plain definitions would conflict at evaluation.
 - **PAM rule defined directly.** `security.pam.services.sshd.googleAuthenticator.enable` evaluates to `true` but adds nothing to the stack: nixpkgs inserts the rule only if `unixAuth` is set, and key-only SSH sets it to `false`. Every login then ends in `pam_deny` as `Permission denied (keyboard-interactive)`. The module therefore sets `security.pam.services.sshd.rules.auth.google_authenticator` itself, ordered relative to `rules.auth.deny.order`. `control` must be `sufficient`. With `required` a correct code would still fall through to the final `deny`.
 - **U2F off for sshd.** `yubikey.nix` enables `pam.u2f` with `sufficient` for all PAM services. A Yubikey touch alone would pass SSH and skip the second factor. `security.pam.services.sshd.u2f.enable = false` closes that. Other services keep U2F.
 - **One shared secret.** `secrets/google-authenticator.age` decrypts on all hosts to `~/.google_authenticator`, so one authenticator entry works everywhere. Mode is `0600`, not `0400`: `pam_google_authenticator` writes to the file at login. A rebuild overwrites that state, which only narrows replay protection.
 - **Enrollment is manual.** `google-authenticator` is interactive. The package is in `systemPackages` for that. Backup codes belong outside the repo.
 - **Rollout.** Enable on a new host only while its console is within reach. Rollback is `sudo nixos-rebuild switch --rollback`.
+
+Satisfies: R2 · Origin: #74 · Date: 2026-12-14
 
 ## Claude identity on Forgejo (`modules/home/dev/claude.nix`)
 

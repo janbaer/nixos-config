@@ -3,6 +3,7 @@ with lib;
 let
   inherit
     (import ./../../hosts/${hostname}/variables.nix)
+    authorizedKeys
     sshMatchBlocks
     sshPort
     ;
@@ -24,12 +25,19 @@ in {
       path = "${config.home.homeDirectory}/.ssh/id_ed25519-jabasoft-ug";
       symlink = false;
     };
+    "id_ed25519_sk" = {
+      file = ./../../secrets/id_ed25519_sk.age;
+      path = "${config.home.homeDirectory}/.ssh/id_ed25519_sk";
+      symlink = false;
+    };
   };
 
   home.file = {
     ".ssh/id_ed25519.pub".text = builtins.readFile ./../../secrets/id_ed25519.pub;
     ".ssh/id_ed25519-hetzner-sb.pub".text = builtins.readFile ./../../secrets/id_ed25519-hetzner-sb.pub;
     ".ssh/id_ed25519-jabasoft-ug.pub".text = builtins.readFile ./../../secrets/id_ed25519-jabasoft-ug.pub;
+    ".ssh/id_ed25519_sk.pub".text = builtins.readFile ./../../secrets/id_ed25519_sk.pub;
+    ".ssh/id_gpg_jabasoft.pub".text = "${findFirst (hasInfix "openpgp:") (throw "ssh.nix: no openpgp: key in authorizedKeys") authorizedKeys}\n";
   };
 
   home.packages = with pkgs; [
@@ -99,8 +107,16 @@ in {
       "forgejo" = {
         Port = 2222;
       };
+      # IdentitiesOnly: after the first key's partial success the client offers every
+      # identity again, and each refused one counts against MaxAuthTries, which would
+      # cut the TOTP fallback short.
       "jabasoft-*" = {
         Port = sshPort;
+        IdentitiesOnly = true;
+        IdentityFile = [
+          "~/.ssh/id_gpg_jabasoft.pub"
+          "~/.ssh/id_ed25519_sk"
+        ];
       };
       "*" = {
         ForwardAgent = false;

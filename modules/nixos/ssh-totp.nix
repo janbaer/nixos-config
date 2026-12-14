@@ -8,6 +8,8 @@
 with lib;
 let
   cfg = config.modules.sshTotp;
+  yubikeyPub = fileContents ../../secrets/id_ed25519_sk.pub;
+  yubikeyKey = "verify-required ${yubikeyPub}";
 in
 {
   options.modules.sshTotp.enable = mkEnableOption "TOTP second factor for SSH login (publickey + TOTP)";
@@ -37,9 +39,32 @@ in
       };
     };
 
-    services.openssh.settings = {
-      KbdInteractiveAuthentication = true;
-      AuthenticationMethods = "publickey,keyboard-interactive";
+    users.users.${username}.openssh.authorizedKeys.keys = [ yubikeyKey ];
+
+    assertions =
+      let
+        inherit (config.users.users.${username}.openssh) authorizedKeys;
+      in
+      [
+        {
+          assertion = hasPrefix "sk-ssh-ed25519@openssh.com " yubikeyPub;
+          message = "modules.sshTotp: secrets/id_ed25519_sk.pub must be an sk-ssh-ed25519 key, because sshd ignores verify-required on any other key type and it would log in without TOTP.";
+        }
+        {
+          assertion =
+            length (remove yubikeyKey authorizedKeys.keys) == 1
+            && !any (key: hasInfix "cert-authority" (toLower key)) authorizedKeys.keys
+            && authorizedKeys.keyFiles == [ ];
+          message = "modules.sshTotp: ${username} must have exactly one authorized key besides the YubiKey key, no cert-authority entry and no keyFiles, otherwise AuthenticationMethods `publickey,publickey` lets two other keys log in without TOTP or the YubiKey PIN.";
+        }
+      ];
+
+    services.openssh = {
+      authorizedKeysInHomedir = false;
+      settings = {
+        KbdInteractiveAuthentication = true;
+        AuthenticationMethods = "publickey,keyboard-interactive publickey,publickey";
+      };
     };
   };
 }

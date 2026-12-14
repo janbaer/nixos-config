@@ -41,5 +41,6 @@ in
   "id_ed25519.age".publicKeys = home-keys;
   "id_ed25519-hetzner-sb.age".publicKeys = home-keys;
   "id_ed25519-jabasoft-ug.age".publicKeys = home-keys;
+  "id_ed25519_sk.age".publicKeys = home-keys;
   "zsh-secrets.age".publicKeys = home-keys;
 }
