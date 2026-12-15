@@ -10,6 +10,7 @@ in
       hosts = {
         "192.168.20.12" = [ "forgejo" ];
         "192.168.20.14" = [ "jabasoft-debian-vm-01.home.janbaer.de" ];
+        "192.168.20.15" = [ "jabasoft-sbx-vm-01.home.janbaer.de" ];
       };
     };
   };

@@ -118,6 +118,12 @@ in {
           "~/.ssh/id_ed25519_sk"
         ];
       };
+      # Throwaway VM without a DNS entry, gets a new host key on every rebuild.
+      "jabasoft-sbx-vm-01" = {
+        HostName = "192.168.20.15";
+        StrictHostKeyChecking = "no";
+        UserKnownHostsFile = "/dev/null";
+      };
       "*" = {
         ForwardAgent = false;
         AddKeysToAgent = "no";
