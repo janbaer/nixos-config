@@ -15,12 +15,12 @@
       }
     },
     "imap-mcp": {
-      "command": "node",
-      "args": ["/home/jan/Projects/imap-mini-mcp/dist/index.js"],
+      "command": "npx",
+      "args": ["-y", "imap-mcp@5.0.2", "--access", "no-send"],
       "env": {
         "IMAP_HOST": "imap.mailbox.org",
-        "IMAP_USER": "${MAILBOX_ORG_USERNAME}",
-        "IMAP_PASS": "${MAILBOX_ORG_IMAP_PASSWORD}"
+        "IMAP_USERNAME": "${MAILBOX_ORG_USERNAME}",
+        "IMAP_PASSWORD": "${MAILBOX_ORG_IMAP_PASSWORD}"
       }
     },
     "caldav-mcp": {
