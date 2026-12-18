@@ -1,0 +1,96 @@
+import unittest
+
+from luau_script import DICTATE, REQUIRE, run
+
+SHIM = """
+local store = {}
+local watchers = {}
+local streams = {}
+local text
+local arcs = {}
+local noctalia = {
+  pluginDir = function() return "" end,
+  setUpdateInterval = function() end,
+  runStream = function(command, callback) table.insert(streams, { command = command, feed = callback }) end,
+  state = {
+    get = function(key) return store[key] end,
+    set = function(key, value)
+      store[key] = value
+      if watchers[key] then watchers[key](value) end
+    end,
+    watch = function(key, callback) watchers[key] = callback end,
+  },
+}
+local layer = { render = function() end }
+local ui = setmetatable({
+  label = function(props) text = props.text end,
+  image = function(props)
+    local number = string.match(props.path, "arc%%-left%%-(%%d)")
+    if number then arcs[tonumber(number)] = props.opacity end
+  end,
+}, { __index = function() return function() return {} end end })
+
+%s
+local function show()
+%s
+end
+
+-- Noctalia ends the script and its streams with the layer.
+local function hide()
+  watchers = {}
+  streams = {}
+end
+
+local function publish(state) noctalia.state.set("state", state) end
+local function hear(level)
+  for _, stream in streams do stream.feed(string.rep(level .. ";", 16)) end
+end
+local function look()
+  update()
+  local lit = 0
+  for _, opacity in arcs do
+    if opacity > 0.15 then lit += 1 end
+  end
+  print(text .. "|" .. lit .. "|" .. #streams)
+end
+"""
+
+PREPARING = "Ich bereite die Antwort vor …"
+SPEAKING = "Ich spreche …"
+
+
+def card(steps):
+    shim = SHIM % (REQUIRE, (DICTATE / "speech.luau").read_text())
+    return [tuple(line.split("|")) for line in run(shim + 'publish("speech:5") show()\n' + steps).splitlines()]
+
+
+class SpeechCard(unittest.TestCase):
+    def test_silence_is_preparing_with_dark_arcs(self):
+        self.assertEqual(card("hear(0) look()"), [(PREPARING, "0", "1")])
+
+    def test_arcs_light_up_with_the_volume(self):
+        looks = card("hear(20) look() hear(50) look() hear(100) look()")
+        self.assertEqual(looks, [(SPEAKING, lit, "1") for lit in "123"])
+
+    def test_pause_stays_speaking(self):
+        looks = card("hear(100) for _ = 1, 200 do hear(0) end look()")
+        self.assertEqual([look[0] for look in looks], [SPEAKING])
+
+    def test_cut_off_last_line_is_drawn(self):
+        looks = card('hear(100) streams[1].feed("50;3") look() streams[1].feed("") look()')
+        self.assertEqual([look[0] for look in looks], [SPEAKING, SPEAKING])
+
+    def test_several_bars_start_one_capture(self):
+        self.assertEqual(card('publish("speech:5") look()'), [(PREPARING, "0", "1")])
+
+    def test_reopened_card_goes_on_speaking(self):
+        steps = 'hear(100) publish("10") hide() publish("speech:5") show() look() hear(100) look()'
+        self.assertEqual(card(steps), [(SPEAKING, "0", "1"), (SPEAKING, "3", "1")])
+
+    def test_next_answer_is_prepared_with_dark_arcs(self):
+        steps = 'hear(100) look() publish("speech:6") look() streams[1].feed("100;") look()'
+        self.assertEqual(card(steps), [(SPEAKING, "3", "1"), (PREPARING, "0", "2"), (PREPARING, "0", "2")])
+
+
+if __name__ == "__main__":
+    unittest.main()

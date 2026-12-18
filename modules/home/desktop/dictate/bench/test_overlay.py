@@ -1,9 +1,6 @@
-import subprocess
-import tempfile
 import unittest
-from pathlib import Path
 
-DICTATE = Path(__file__).resolve().parent.parent
+from luau_script import DICTATE, REQUIRE, run
 
 SHIM = """
 local published = "%s"
@@ -25,12 +22,8 @@ local ui = setmetatable({}, { __index = function() return function() return {} e
 
 def streams(*states):
     changes = "".join(f'onChange("{state}")\n' for state in states[1:])
-    with tempfile.NamedTemporaryFile("w", suffix=".luau") as script:
-        script.write(SHIM % states[0] + (DICTATE / "overlay.luau").read_text())
-        script.write(f'\n{changes}print(table.concat(streams, "\\n"))\n')
-        script.flush()
-        run = subprocess.run(["luau", script.name], capture_output=True, text=True, check=True)
-    return run.stdout.split("\n")[:-1]
+    script = SHIM % states[0] + REQUIRE + (DICTATE / "overlay.luau").read_text()
+    return run(f'{script}\n{changes}print(table.concat(streams, "\\n"))\n').split("\n")[:-1]
 
 
 class Overlay(unittest.TestCase):

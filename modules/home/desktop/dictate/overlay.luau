@@ -1,23 +1,16 @@
-local bars = 16
-local maxLevel = 100
-local idleBar = 4
-local tallestBar = 44
+local shared = require("./levels.luau")
 
 -- From the centre outwards.
 local near = { 0x67, 0xe8, 0xf9 }
 local far = { 0xa7, 0x8b, 0xfa }
 
-local levels = table.create(bars, 0)
+local levels = shared.silence()
 local strength = 0
 -- The pid of the recording, "processing" or "idle".
 local current
 
 local function shade(position, alpha)
-  local rgb = {}
-  for i = 1, 3 do
-    rgb[i] = math.floor(near[i] + (far[i] - near[i]) * position + 0.5)
-  end
-  return string.format("#%02x%02x%02x%02x", rgb[1], rgb[2], rgb[3], math.floor(math.clamp(alpha, 0, 1) * 255))
+  return shared.shade(near, far, position, alpha)
 end
 
 local function ring(size, position, strength, child)
@@ -39,18 +32,10 @@ local function rings(glyph)
 end
 
 local function wave()
-  local children = {}
-  for offset = 1 - bars, bars - 1 do
-    local distance = math.abs(offset)
-    local position = distance / (bars - 1)
-    table.insert(children, ui.box({
-      width = 5,
-      height = idleBar + (tallestBar - idleBar) * levels[distance + 1] / maxLevel,
-      radius = 2.5,
-      fill = shade(position, 1 - 0.6 * position),
-    }))
-  end
-  return ui.row({ height = tallestBar, gap = 4, align = "center", justify = "center" }, children)
+  return shared.wave(levels, 5, 44, function(position)
+    local distance = math.abs(position)
+    return shade(distance, 1 - 0.6 * distance)
+  end)
 end
 
 local function render()
@@ -81,15 +66,9 @@ local function listen(pid)
     if current ~= pid then
       return
     end
-    local index = 0
-    local loudest = 0
-    for value in string.gmatch(line, "%d+") do
-      index += 1
-      levels[index] = tonumber(value)
-      loudest = math.max(loudest, levels[index])
-    end
-    -- Rises at once and fades slowly, so the rings do not flicker between words.
-    strength = math.max(loudest / maxLevel, strength * 0.9)
+    local loudest
+    levels, loudest = shared.parse(line)
+    strength = shared.follow(strength, loudest)
     render()
   end)
 end
@@ -101,7 +80,7 @@ local function onState(state)
   end
   current = state
   if tonumber(state) then
-    levels = table.create(bars, 0)
+    levels = shared.silence()
     strength = 0
     listen(state)
   end
@@ -114,9 +93,7 @@ function update()
   end
   local time = os.clock()
   strength = 0.45 + 0.35 * math.sin(time * 4)
-  for index = 1, bars do
-    levels[index] = 12 + 10 * math.sin(time * 5 - index * 0.5)
-  end
+  levels = shared.decoration(time)
   render()
 end
 

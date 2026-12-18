@@ -19,7 +19,9 @@ rec (sox) → speech model → cleanup model → clipboard → Ctrl+V → clipbo
 | `dictate.sh` | The script. |
 | `status.luau` | The bar widget. See [Status widget](#status-widget). |
 | `overlay.luau` | The overlay with the voice waveform. See [Overlay](#overlay). |
-| `noctalia-plugin.nix` | The Noctalia plugin with both, and the `cava` setup for the microphone level. |
+| `speech.luau`, `speech/` | The card shown while Claude reads an answer aloud, and its images. See [Speech card](#speech-card). |
+| `levels.luau` | What both cards share: reading the levels and drawing the waveform. |
+| `noctalia-plugin.nix` | The Noctalia plugin with all three, and the `cava` setup for the levels of the microphone and the output. |
 | `hosts/common/variables.nix` | The `dictation` block: models, speech keyterms, providers and hold delay. |
 | `~/.config/dictate/vocabulary.txt` | Short-lived proper nouns for the cleanup prompt. Read at runtime. |
 | `bench/` | Benchmark: reference texts, recordings, baseline. See [Benchmark](#benchmark). |
@@ -249,11 +251,33 @@ it and it never takes the focus, so the text still lands in the right window.
 
 - The waveform is the real microphone level, from a second capture with `cava`.
   A flat line during a recording means that nothing reaches the microphone.
-- If it is too high or too low, change `sensitivity` in `noctalia-plugin.nix`.
-  The value was set with the recordings in `bench/audio`.
+- If it is too high or too low, change `sensitivity` of `mic-levels` in
+  `noctalia-plugin.nix`. The value was set with the recordings in `bench/audio`.
 - The animation during the processing is decoration, the microphone is closed.
 - The blur behind the card is a Hyprland layer rule in
-  `../hyprland/hyprland.nix`.
+  `../hyprland/hyprland.nix`. It covers both cards.
+
+### Speech card
+
+While the Claude Code mod `speak` reads an answer aloud, the widget shows a card
+in the same place. The mod does not know about it: the widget reads
+`claude-speak.pid`, which `speak.sh` writes at the start and removes at the end.
+A pid whose command line does not contain `speak.sh` is stale and ignored.
+
+| State | Condition | Display |
+| --- | --- | --- |
+| preparing | No sound yet, the speech is still fetched. | Dark arcs, gentle waveform as decoration |
+| speaking | From the first sound to the end of this speech, pauses included. | Waveform of the output, arcs light up with the volume |
+
+- A dictation that records or is processed shows its own card instead. The bar
+  widget does not react to the speech.
+- The waveform measures the default output, so music moves it too and ends
+  "preparing" at once. The volume and mute of the output do not change it.
+- If the waveform and the arcs move too much or too little, change `sensitivity`
+  of `output-levels` in `noctalia-plugin.nix`. The value was set with the
+  recordings in `bench/audio`, normalised to -1 dBFS.
+- It is a layer of its own, because a size set at runtime would stay for the
+  dictation card.
 
 ### Recording
 
