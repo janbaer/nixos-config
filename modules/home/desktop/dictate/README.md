@@ -18,6 +18,8 @@ rec (sox) → speech model → cleanup model → clipboard → Ctrl+V → clipbo
 | `dictate.nix` | Home Manager module. Packages the script with `writeShellApplication` and exports the configuration as `DICTATE_*` variables. |
 | `dictate.sh` | The script. |
 | `status.luau` | The bar widget. See [Status widget](#status-widget). |
+| `overlay.luau` | The overlay with the voice waveform. See [Overlay](#overlay). |
+| `noctalia-plugin.nix` | The Noctalia plugin with both, and the `cava` setup for the microphone level. |
 | `hosts/common/variables.nix` | The `dictation` block: models, speech keyterms, providers and hold delay. |
 | `~/.config/dictate/vocabulary.txt` | Short-lived proper nouns for the cleanup prompt. Read at runtime. |
 | `bench/` | Benchmark: reference texts, recordings, baseline. See [Benchmark](#benchmark). |
@@ -176,7 +178,7 @@ dictate-bench run --update-baseline    # also write the result as the new baseli
   baseline run, however wide the baseline range is.
 
 Tests: `python -m unittest` in `bench/`, from the dev shell. They cover the
-status widget too, with the marker line taken from `dictate.sh`.
+overlay and the status widget too, with the marker line taken from `dictate.sh`.
 
 ## Design notes
 
@@ -221,7 +223,7 @@ status widget too, with the marker line taken from `dictate.sh`.
 ### Status widget
 
 `status.luau` is the widget of the plugin `jan/dictation-status`, which
-`../hyprland/noctalia.nix` configures. It reads the state every 500 ms. The
+`../hyprland/noctalia.nix` enables. It reads the state every 500 ms. The
 script never calls `noctalia`, so no exit path has to report idle, and a
 Noctalia restart shows the right state at once. Recording wins over processing,
 whichever dictation it belongs to.
@@ -238,6 +240,20 @@ whichever dictation it belongs to.
 - The marker contains the start time of the process (field 22 of
   `/proc/<pid>/stat`). After `kill -9` the marker stays behind, and the pid
   alone could belong to another process by now.
+
+### Overlay
+
+While a dictation records or is processed, the widget shows a card at the
+bottom of the focused output, also above fullscreen windows. Clicks go through
+it and it never takes the focus, so the text still lands in the right window.
+
+- The waveform is the real microphone level, from a second capture with `cava`.
+  A flat line during a recording means that nothing reaches the microphone.
+- If it is too high or too low, change `sensitivity` in `noctalia-plugin.nix`.
+  The value was set with the recordings in `bench/audio`.
+- The animation during the processing is decoration, the microphone is closed.
+- The blur behind the card is a Hyprland layer rule in
+  `../hyprland/hyprland.nix`.
 
 ### Recording
 

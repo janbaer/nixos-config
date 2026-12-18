@@ -6,6 +6,7 @@ This file describes all changes in the project.
 ---
 
 - The Noctalia bar shows whether dictation is idle, recording (with running seconds) or processing, because the "Recording" notification disappeared after 2.5 seconds and nothing showed that the microphone was still open. The widget replaces the notifications "Recording", "Transcribing…" and "Cleaning up…", error notifications stay. It follows `modules.desktop.dictate.enable` (#76)
+- While dictating, a card at the bottom of the focused screen shows a waveform of the real microphone level, also above fullscreen windows that cover the bar. A flat line means that the microphone hears nothing
 
 ## 2026-12-14
 ---

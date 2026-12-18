@@ -88,20 +88,9 @@ let
   };
 
   dictationPluginId = "jan/dictation-status";
-  dictationPlugin = {
-    "dictation-status/plugin.toml" = pkgs.writeText "plugin.toml" ''
-      id = "${dictationPluginId}"
-      name = "Dictation status"
-      version = "1.0.0"
-      plugin_api = 3
-      author = "jan"
-      description = "Shows whether dictation is idle, recording or processing."
-
-      [[widget]]
-      id = "status"
-      entry = "status.luau"
-    '';
-    "dictation-status/status.luau" = ../dictate/status.luau;
+  dictationPlugin = import ../dictate/noctalia-plugin.nix {
+    inherit lib pkgs;
+    id = dictationPluginId;
   };
 
   # A path plugin source: Noctalia scans <dir>/<plugin>/plugin.toml and treats the

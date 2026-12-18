@@ -230,6 +230,16 @@ in
 
       window_rule = import ./window-rules.nix;
 
+      # ignore_alpha keeps the corners outside the rounded card unblurred.
+      layer_rule = [
+        {
+          name = "dictation-overlay-rule";
+          match.namespace = "^noctalia-plugin:jan/dictation-status:overlay$";
+          blur = true;
+          ignore_alpha = 0.3;
+        }
+      ];
+
       on = [
         {
           _args = [

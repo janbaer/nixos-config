@@ -38,7 +38,7 @@ local function recordingSeconds()
   if started == nil then
     return nil
   end
-  return math.max(0, math.floor(uptime - started / 100))
+  return math.max(0, math.floor(uptime - started / 100)), pid
 end
 
 local function isProcessing()
@@ -56,14 +56,22 @@ end
 
 function update()
   -- The pidfile first: dictate.sh writes the marker before it removes it.
-  local seconds = recordingSeconds()
+  local seconds, pid = recordingSeconds()
   local state = if seconds then "recording" elseif isProcessing() then "processing" else "idle"
   barWidget.setText(if seconds then seconds .. "s" else "")
-  if state ~= shown then
-    shown = state
+  -- The pid, because a quick restart between two polls is a new recording.
+  local published = pid or state
+  if published ~= shown then
+    shown = published
     barWidget.setGlyph(looks[state].glyph)
     barWidget.setGlyphColor(looks[state].color)
     barWidget.setTooltip(looks[state].tooltip)
+    noctalia.state.set("state", published)
+    if state == "idle" then
+      noctalia.layer.hide("overlay")
+    else
+      noctalia.layer.show("overlay")
+    end
   end
 end
 
