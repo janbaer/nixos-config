@@ -279,6 +279,18 @@ A pid whose command line does not contain `speak.sh` is stale and ignored.
 - It is a layer of its own, because a size set at runtime would stay for the
   dictation card.
 
+`speak.sh` also writes `claude-speak.voice`: one line with the gender and the name
+of the voice, such as `male Charon`. It exists before the pidfile, is replaced
+atomically and is removed with it. `speech.luau` reads it on every frame and
+shows the matching figure and "Charon spricht …".
+
+- A change within one speech, as in council mode, changes only the figure and the
+  name. The card stays "speaking" and starts no second level capture.
+- Without a valid line the last voice of this speech stays. A speech that never
+  had one shows the female figure and "Ich spreche …".
+- `figure-male.png` has the size of `figure.png`. Keep the two equal, or the
+  figure changes its size with the voice.
+
 ### Recording
 
 - **48 kHz**, although the speech models resample to 16 kHz. sox captures in

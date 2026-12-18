@@ -8,7 +8,11 @@ local watchers = {}
 local streams = {}
 local text
 local arcs = {}
+local figure
+local voice
 local noctalia = {
+  getenv = function() return "/run" end,
+  readFile = function(path) return if path == "/run/claude-speak.voice" then voice else nil end,
   pluginDir = function() return "" end,
   setUpdateInterval = function() end,
   runStream = function(command, callback) table.insert(streams, { command = command, feed = callback }) end,
@@ -27,6 +31,7 @@ local ui = setmetatable({
   image = function(props)
     local number = string.match(props.path, "arc%%-left%%-(%%d)")
     if number then arcs[tonumber(number)] = props.opacity end
+    if props.visible then figure = string.match(props.path, "figure.*") end
   end,
 }, { __index = function() return function() return {} end end })
 
@@ -53,10 +58,16 @@ local function look()
   end
   print(text .. "|" .. lit .. "|" .. #streams)
 end
+local function see()
+  update()
+  print(figure .. "|" .. text .. "|" .. #streams)
+end
 """
 
 PREPARING = "Ich bereite die Antwort vor …"
 SPEAKING = "Ich spreche …"
+FEMALE = "figure.png"
+MALE = "figure-male.png"
 
 
 def card(steps):
@@ -90,6 +101,32 @@ class SpeechCard(unittest.TestCase):
     def test_next_answer_is_prepared_with_dark_arcs(self):
         steps = 'hear(100) look() publish("speech:6") look() streams[1].feed("100;") look()'
         self.assertEqual(card(steps), [(SPEAKING, "3", "1"), (PREPARING, "0", "2"), (PREPARING, "0", "2")])
+
+
+class Voice(unittest.TestCase):
+    def test_first_frame_shows_the_voice(self):
+        for voice, figure in (("female Kore", FEMALE), ("male Charon", MALE)):
+            steps = f'voice = "{voice}\\n" hide() show() print(figure .. "|" .. text)'
+            self.assertEqual(card(steps), [(figure, PREPARING)])
+
+    def test_without_a_voice_the_card_stays_female(self):
+        for voice in ("nil", '""', '"male"', '"robot Kore\\n"'):
+            looks = card(f"voice = {voice} see() hear(100) see()")
+            self.assertEqual(looks, [(FEMALE, PREPARING, "1"), (FEMALE, SPEAKING, "1")])
+
+    def test_voice_changes_within_one_speech(self):
+        steps = 'voice = "female Kore\\n" hear(100) see() voice = "male Charon\\n" see() voice = "male Puck\\n" see()'
+        looks = [(FEMALE, "Kore spricht …", "1"), (MALE, "Charon spricht …", "1"), (MALE, "Puck spricht …", "1")]
+        self.assertEqual(card(steps), looks)
+
+    def test_voice_stays_when_the_file_disappears(self):
+        looks = card('voice = "male Charon\\n" hear(100) see() voice = nil see() voice = "" see()')
+        self.assertEqual(looks, [(MALE, "Charon spricht …", "1")] * 3)
+
+    def test_next_answer_starts_without_the_old_voice(self):
+        steps = 'voice = "male Charon\\n" hear(100) see() voice = nil publish("speech:6") see() streams[2].feed("100;") see()'
+        looks = [(MALE, "Charon spricht …", "1"), (FEMALE, PREPARING, "2"), (FEMALE, SPEAKING, "2")]
+        self.assertEqual(card(steps), looks)
 
 
 if __name__ == "__main__":

@@ -5,11 +5,25 @@ local darkArc = 0.15
 local left = { 0x22, 0xd3, 0xee }
 local right = { 0xa8, 0x55, 0xf7 }
 
+local voiceFile = (noctalia.getenv("XDG_RUNTIME_DIR") or "/tmp") .. "/claude-speak.voice"
+local figures = { female = "speech/figure.png", male = "speech/figure-male.png" }
+
 local levels = shared.silence()
 local strength = 0
 -- The pid of the speech.
 local current
 local speaking = false
+local gender = "female"
+local name
+
+-- Keeps the last voice when there is none, because the file disappears shortly
+-- before the card.
+local function readVoice()
+  local first, second = string.match(noctalia.readFile(voiceFile) or "", "^(%a+) (%S+)")
+  if figures[first] then
+    gender, name = first, second
+  end
+end
 
 -- A row cannot overlap its children, so the arcs move towards the figure.
 local function arc(side, number, height)
@@ -24,12 +38,18 @@ local function arc(side, number, height)
   })
 end
 
+-- Both are always there, because a new path stays blank until it is loaded.
+local function portrait(shown, scale)
+  return ui.image({ path = figures[shown], width = 136, height = 150, scale = scale, visible = shown == gender })
+end
+
 local function figure(scale)
   return ui.row({ height = 150, align = "center", justify = "center" }, {
     arc("left", 3, 112),
     arc("left", 2, 95),
     arc("left", 1, 82),
-    ui.image({ path = "speech/figure.png", width = 136, height = 150, scale = scale }),
+    portrait("female", scale),
+    portrait("male", scale),
     arc("right", 1, 82),
     arc("right", 2, 95),
     arc("right", 3, 112),
@@ -56,7 +76,10 @@ local function render(breath, float)
     figure(breath),
     ui.row({ height = 42, align = "center" }, {
       ui.label({
-        text = if speaking then "Ich spreche …" else "Ich bereite die Antwort vor …",
+        text = if not speaking
+          then "Ich bereite die Antwort vor …"
+          elseif name then name .. " spricht …"
+          else "Ich spreche …",
         fontSize = 18,
         color = "on_surface",
       }),
@@ -94,11 +117,13 @@ local function onState(state)
   -- dictation finds out here that it was already heard.
   speaking = noctalia.state.get("spoken") == pid
   strength = 0
+  gender, name = "female", nil
   listen(pid)
 end
 
 function update()
   local time = os.clock()
+  readVoice()
   if speaking then
     render(1, 3 * math.sin(time * 2))
     return

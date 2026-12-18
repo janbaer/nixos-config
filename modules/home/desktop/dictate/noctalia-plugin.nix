@@ -46,7 +46,7 @@ in
   "dictation-status/plugin.toml" = pkgs.writeText "plugin.toml" ''
     id = "${id}"
     name = "Dictation status"
-    version = "1.2.0"
+    version = "1.3.0"
     plugin_api = 52
     author = "jan"
     description = "Shows whether dictation is idle, recording or processing, and when Claude reads aloud."
