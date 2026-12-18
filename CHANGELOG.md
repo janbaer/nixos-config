@@ -9,6 +9,7 @@ This file describes all changes in the project.
 - While dictating, a card at the bottom of the focused screen shows a waveform of the real microphone level, also above fullscreen windows that cover the bar. A flat line means that the microphone hears nothing
 - While Claude reads an answer aloud, a card at the bottom of the focused screen shows whether the speech is still being prepared or already playing, with a live waveform of the default output. Nothing outside the pane of the `speak` mod showed that before. Music moves the waveform too, and a dictation shows its own card instead (#79)
 - The speech card shows whose voice reads the answer: a male or female figure and the name, such as "Charon spricht …", so it is clear who speaks when several voices share one answer. Both follow `claude-speak.voice` of the `speak` mod, also within one speech. Without that file the card stays as before (#81)
+- Starting a dictation stops Claude reading aloud. Before, the voice went on behind the dictation card and ended up in the recording. The speech does not resume afterwards
 
 ## 2026-12-14
 ---

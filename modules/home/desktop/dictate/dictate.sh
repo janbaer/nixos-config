@@ -331,6 +331,13 @@ if [ -n "$rec_pid" ]; then
   t_end="$(now)"
   debug "timing  : stop=$((t_stt - t_key))ms stt=$((t_cleanup - t_stt))ms cleanup=$((t_out - t_cleanup))ms out=$((t_end - t_out))ms total=$((t_end - t_key))ms"
 else
+  # Stops the mod `speak`, or the microphone records its voice. The process
+  # group, because mpv is a child of speak.sh.
+  speech="$(cat "${XDG_RUNTIME_DIR:-/tmp}/claude-speak.pid" 2>/dev/null || true)"
+  if [ -n "$speech" ] && [[ "$(tr '\0' ' ' 2>/dev/null <"/proc/$speech/cmdline")" == *speak.sh* ]]; then
+    kill -TERM -- "-$speech" 2>/dev/null || true
+  fi
+
   rm -f "$pidfile" "$recfile"
   # 48 kHz and ALSA keep the audio lost at SIGINT shorter than
   # DICTATE_STOP_DELAY; trim caps a forgotten recording. See README.md.

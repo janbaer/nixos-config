@@ -271,6 +271,9 @@ A pid whose command line does not contain `speak.sh` is stale and ignored.
 
 - A dictation that records or is processed shows its own card instead. The bar
   widget does not react to the speech.
+- Starting a dictation ends the speech for good, so the microphone does not
+  record it. `dictate.sh` sends SIGTERM to the process group in
+  `claude-speak.pid`.
 - The waveform measures the default output, so music moves it too and ends
   "preparing" at once. The volume and mute of the output do not change it.
 - If the waveform and the arcs move too much or too little, change `sensitivity`
