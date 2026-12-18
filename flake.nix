@@ -117,6 +117,7 @@
             curl
             jq
             gopass
+            luau
           ]
           ++ helpers;
       };

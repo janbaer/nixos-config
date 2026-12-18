@@ -10,6 +10,7 @@
 with lib;
 let
   cfg = config.modules.desktop.noctalia;
+  dictateEnabled = config.modules.desktop.dictate.enable;
   inherit (import ./../../../../hosts/${hostname}/variables.nix) wallpaperDir;
   moduleVersion = inputs.noctalia.packages.${system}.default.version;
   packageVersion = config.programs.noctalia.package.version;
@@ -29,10 +30,8 @@ let
     fi
   '';
 
-  # A path plugin source: Noctalia scans <dir>/<plugin>/plugin.toml and treats the
-  # directory as read-only. Swaps the icon shield <-> shield-lock and tints it
-  # while connected.
-  vpnPlugin = pkgs.linkFarm "noctalia-plugins" {
+  # Swaps the icon shield <-> shield-lock and tints it while connected.
+  vpnPlugin = {
     "vpn-toggle/plugin.toml" = pkgs.writeText "plugin.toml" ''
       id = "${vpnPluginId}"
       name = "VPN toggle"
@@ -87,6 +86,29 @@ let
       end
     '';
   };
+
+  dictationPluginId = "jan/dictation-status";
+  dictationPlugin = {
+    "dictation-status/plugin.toml" = pkgs.writeText "plugin.toml" ''
+      id = "${dictationPluginId}"
+      name = "Dictation status"
+      version = "1.0.0"
+      plugin_api = 3
+      author = "jan"
+      description = "Shows whether dictation is idle, recording or processing."
+
+      [[widget]]
+      id = "status"
+      entry = "status.luau"
+    '';
+    "dictation-status/status.luau" = ../dictate/status.luau;
+  };
+
+  # A path plugin source: Noctalia scans <dir>/<plugin>/plugin.toml and treats the
+  # directory as read-only.
+  pluginDir = pkgs.linkFarm "noctalia-plugins" (
+    optionalAttrs cfg.vpnToggle.enable vpnPlugin // optionalAttrs dictateEnabled dictationPlugin
+  );
 
   # Idle behaviours have no notion of the power source, so the timeouts cannot be
   # made AC-conditional declaratively. The way in is caffeine: while it holds its
@@ -236,6 +258,7 @@ in
           "notifications"
         ]
         ++ optional cfg.vpnToggle.enable "vpn"
+        ++ optional dictateEnabled "dictation"
         ++ optional cfg.wifi.enable "network"
         ++ [
           "bluetooth"
@@ -267,16 +290,19 @@ in
       }
       // optionalAttrs cfg.vpnToggle.enable {
         vpn.type = "${vpnPluginId}:status";
+      }
+      // optionalAttrs dictateEnabled {
+        dictation.type = "${dictationPluginId}:status";
       };
     }
-    // optionalAttrs cfg.vpnToggle.enable {
+    // optionalAttrs (cfg.vpnToggle.enable || dictateEnabled) {
       plugins = {
-        enabled = [ vpnPluginId ];
+        enabled = optional cfg.vpnToggle.enable vpnPluginId ++ optional dictateEnabled dictationPluginId;
         source = [
           {
             name = "nixos-config";
             kind = "path";
-            location = "${vpnPlugin}";
+            location = "${pluginDir}";
             enabled = true;
           }
         ];

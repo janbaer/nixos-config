@@ -4,7 +4,8 @@ Push-to-toggle voice dictation. `SUPER + CTRL + D` starts a recording, the same
 key stops it. Holding `End` for `holdDelay` seconds starts one too, and
 releasing it stops it. The recording goes to a speech model on OpenRouter, the
 transcript goes through a cleanup model, and the result is pasted into the
-focused window.
+focused window. A widget in the Noctalia bar shows the state, see
+[Status widget](#status-widget).
 
 ```
 rec (sox) → speech model → cleanup model → clipboard → Ctrl+V → clipboard restored
@@ -16,6 +17,7 @@ rec (sox) → speech model → cleanup model → clipboard → Ctrl+V → clipbo
 | --- | --- |
 | `dictate.nix` | Home Manager module. Packages the script with `writeShellApplication` and exports the configuration as `DICTATE_*` variables. |
 | `dictate.sh` | The script. |
+| `status.luau` | The bar widget. See [Status widget](#status-widget). |
 | `hosts/common/variables.nix` | The `dictation` block: models, speech keyterms, providers and hold delay. |
 | `~/.config/dictate/vocabulary.txt` | Short-lived proper nouns for the cleanup prompt. Read at runtime. |
 | `bench/` | Benchmark: reference texts, recordings, baseline. See [Benchmark](#benchmark). |
@@ -173,7 +175,8 @@ dictate-bench run --update-baseline    # also write the result as the new baseli
   8 terms) is marked, and so is a run whose results all lie below the worst
   baseline run, however wide the baseline range is.
 
-Tests: `python -m unittest` in `bench/`, from the dev shell.
+Tests: `python -m unittest` in `bench/`, from the dev shell. They cover the
+status widget too, with the marker line taken from `dictate.sh`.
 
 ## Design notes
 
@@ -215,6 +218,27 @@ Tests: `python -m unittest` in `bench/`, from the dev shell.
 - `rec` is a child of the start invocation, so the stop invocation cannot use
   `wait`. `tail --pid` blocks until it exits.
 
+### Status widget
+
+`status.luau` is the widget of the plugin `jan/dictation-status`, which
+`../hyprland/noctalia.nix` configures. It reads the state every 500 ms. The
+script never calls `noctalia`, so no exit path has to report idle, and a
+Noctalia restart shows the right state at once. Recording wins over processing,
+whichever dictation it belongs to.
+
+| State | Condition | Display |
+| --- | --- | --- |
+| recording | The pid in `dictate.pid` is a live `rec`. | Red microphone with seconds |
+| processing | A `dictate.<pid>.busy` belongs to a live process. | Loader icon |
+| idle | Neither. | Grey microphone |
+
+- Each stop invocation has its own marker, because two dictations can be
+  processed at once. It is written before the pidfile is removed, so the widget
+  never shows idle in between, and exists until the text is pasted or discarded.
+- The marker contains the start time of the process (field 22 of
+  `/proc/<pid>/stat`). After `kill -9` the marker stays behind, and the pid
+  alone could belong to another process by now.
+
 ### Recording
 
 - **48 kHz**, although the speech models resample to 16 kHz. sox captures in
@@ -233,13 +257,14 @@ Tests: `python -m unittest` in `bench/`, from the dev shell.
   at about 35 MB per hour, and one recording ran for nine hours. What was
   recorded is discarded: sending it needs a watchdog and pastes into whatever
   window has focus by then.
-- **The "Recording" popup waits for PipeWire.** It used to appear when `rec`
-  was launched, which is before it captures, and the first words were lost.
-  The script now waits until the PipeWire node `alsa_capture.sox` is
-  `running`, 99 to 133 ms after launch. It matches the node name, because a
-  video call that holds the microphone would otherwise satisfy the check at
-  once. The file size is not a usable signal (it depends on ogg compression),
-  and `/proc/asound` stays "closed" because PipeWire owns the device.
+- **"Recording did not start" comes from PipeWire.** The script waits until the
+  PipeWire node `alsa_capture.sox` is `running`, 99 to 133 ms after launch, and
+  shows the notification when that does not happen. It matches the node name,
+  because a video call that holds the microphone would otherwise satisfy the
+  check at once. The file size is not a usable signal (it depends on ogg
+  compression), and `/proc/asound` stays "closed" because PipeWire owns the
+  device. The status widget does not wait for this, it turns red as soon as
+  `rec` runs.
 
 ### Transcription
 

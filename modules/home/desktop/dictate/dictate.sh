@@ -32,6 +32,7 @@ holdfile="$state.hold"
 # Named after this invocation's pid, so a stop press can only ever touch the
 # recording it started.
 recfile="$state.$$.$DICTATE_AUDIO_FORMAT"
+busyfile="$state.$$.busy"
 
 notify() { notify-send -a Dictate -h string:x-canonical-private-synchronous:dictate -t "${2:-2500}" "$1" || true; }
 
@@ -216,6 +217,10 @@ esac
 
 if [ -n "$rec_pid" ]; then
   t_key="$(now)"
+  # Read by the Noctalia widget. Written before the pidfile goes, so the widget
+  # never sees idle in between.
+  trap 'rm -f "$busyfile"' EXIT
+  cut -d' ' -f22 "/proc/$$/stat" >"$busyfile" || true
   rm -f "$pidfile"
   flock -u 9
   sleep "$DICTATE_STOP_DELAY"
@@ -224,7 +229,6 @@ if [ -n "$rec_pid" ]; then
   # rec is a child of the start invocation, so `wait` cannot be used here.
   tail --pid="$rec_pid" -f /dev/null 2>/dev/null || true
 
-  notify "Transcribing…"
   t_stt="$(now)"
   debug "=== $(date -Is) speech=$DICTATE_SPEECH_MODEL clean=$DICTATE_CLEANUP_MODEL fmt=$DICTATE_AUDIO_FORMAT audio=$(soxi -D "$recfile" 2>/dev/null || echo '?')s bytes=$(stat -c%s "$recfile" 2>/dev/null || echo '?')"
   key="$(gopass show -o "$DICTATE_GOPASS_PATH")" || {
@@ -254,7 +258,6 @@ if [ -n "$rec_pid" ]; then
     exit 0
   fi
 
-  notify "Cleaning up…"
   clean_up
   if [ "$DICTATE_DEBUG" = 1 ]; then
     debug "model   : $(jq -r '.model // "?"' <<<"$response" 2>/dev/null || echo '?')"
@@ -338,25 +341,14 @@ else
   fi
   flock -u 9
 
-  # Announce the recording only once PipeWire reports our capture stream as
-  # running. Before that, spoken words are lost.
-  ready=0
+  # A running rec does not mean it captures. Only PipeWire knows that.
   for _ in $(seq 1 100); do
     # A stop press during the wait removes the pidfile and takes over.
     [ -f "$pidfile" ] || exit 0
     if pw-dump 2>/dev/null | jq -e '.[] | select(.info.props."node.name" == "alsa_capture.sox" and .info.state == "running")' >/dev/null 2>&1; then
-      ready=1
-      break
+      exit 0
     fi
     sleep 0.03
   done
-  if [ "$ready" = 1 ]; then
-    if [ "$mode" = hold-press ]; then
-      notify "🎙 Recording — release to stop"
-    else
-      notify "🎙 Recording — press again to stop"
-    fi
-  else
-    notify "Dictate: recording did not start"
-  fi
+  notify "Dictate: recording did not start"
 fi
