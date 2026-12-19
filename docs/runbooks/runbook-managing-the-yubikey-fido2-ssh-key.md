@@ -2,11 +2,11 @@
 title: Managing the YubiKey FIDO2 SSH key
 state: draft
 created: 2026-12-14
-updated: 2026-12-14
+updated: 2026-12-19
 reviewed: 2026-12-14
 ---
 
-> **Status:** Draft — 2026-12-14
+> **Status:** Draft — 2026-12-19
 >
 > **Open:**
 >
@@ -137,7 +137,10 @@ Only resident keys are stored on the YubiKey. A non-resident key has nothing to 
    Expected: only the credential from step 1 is left under `ssh:`. Remove the old public key from every `authorized_keys` it is still in.
 
 ## If it does not work
-- **ssh asks for TOTP although the YubiKey is plugged in:** the handle file is missing or has another name. `ssh -v` shows which identity files were tried.
+- **ssh asks for the PIN, then for TOTP without waiting for a touch:** the FIDO2 PIN was wrong, for example the one of another YubiKey. ssh asks only once and reports it as `signing failed for ED25519-SK ... incorrect passphrase supplied to decrypt private key`, directly above the TOTP prompt. Cancel and log in again with the right PIN.
+  - After three wrong PINs in a row the YubiKey refuses the right one too, until it is unplugged and plugged in again.
+  - `ykman fido access verify-pin` checks the PIN without a login, and a correct one resets the retry counter. After 8 wrong PINs FIDO2 is locked, and only a reset helps, which deletes all FIDO2 credentials on the YubiKey.
+- **ssh asks for TOTP without asking for the PIN first:** the handle file is missing or has another name. `ssh -v` shows which identity files were tried.
 - **YubiKey lost:** see "Revoking a lost YubiKey".
 
 ## Related
