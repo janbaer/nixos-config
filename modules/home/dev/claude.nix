@@ -8,6 +8,7 @@ with lib;
 let
   inherit (config.lib.file) mkOutOfStoreSymlink;
   cfg = config.modules.dev.claude;
+  claudeSettings = "${config.home.homeDirectory}/.claude/claude-settings.json";
 
   claudeInstall = pkgs.writeShellScriptBin "claudeInstall" ''
     #!/usr/bin/env bash
@@ -51,7 +52,7 @@ let
       source "$f"
     done
     set +a
-    claude --model opus "$@"
+    claude --settings "${claudeSettings}" "$@"
   '';
   openRouterClaude = pkgs.writeShellScriptBin "openRouterClaude" ''
     #!/usr/bin/env zsh
@@ -70,7 +71,7 @@ let
       set +a
     fi
 
-    claude "$@"
+    claude --settings "${claudeSettings}" "$@"
   '';
   claudeSessions = pkgs.writeShellApplication {
     name = "claude-sessions";
@@ -100,7 +101,7 @@ in
 
     home.shellAliases = {
       c = "claudeRun";
-      clp = "claude -p --mcp-config '{\"mcpServers\":{\"context7\":{\"command\":\"npx\",\"args\":[\"@context7/mcp-server\"]}}}'";
+      clp = "claude --settings ${claudeSettings} -p --mcp-config '{\"mcpServers\":{\"context7\":{\"command\":\"npx\",\"args\":[\"@context7/mcp-server\"]}}}'";
       orc = "openRouterClaude";
     };
 
@@ -142,12 +143,14 @@ in
         source = mkOutOfStoreSymlink "${config.home.homeDirectory}/Projects/dotfiles/.claude/skills";
         force = true;
       };
-
+      ".claude/claude-settings.json" = {
+        source = mkOutOfStoreSymlink "${config.home.homeDirectory}/Projects/nixos-config/modules/home/dev/files/claude/claude-settings.json";
+        force = true;
+      };
       ".config/claude-sessions/config.yaml" = {
         source = mkOutOfStoreSymlink "${config.home.homeDirectory}/Projects/nixos-config/modules/home/dev/files/claude/claude-sessions.yaml";
         force = true;
       };
-
       # Projektweite MCP-Server für alles unter ~/Projects. Benutzername und
       # Passwörter stehen dort nur als Platzhalter und werden von claudeRun
       # aus gopass in die Umgebung gelegt.
@@ -156,13 +159,6 @@ in
         force = true;
       };
     };
-
-    # settings.json bewusst nicht über home.file: mkOutOfStoreSymlink verlinkt
-    # über zwei Symlinks im read-only Store, und Claude Code scheitert beim
-    # atomaren Schreiben dort mit EROFS. Ein direkter Link bleibt beschreibbar.
-    home.activation.claudeSettingsLink = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
-      run ln -sfn "${config.home.homeDirectory}/Projects/dotfiles/.claude/user-settings.json" "${config.home.homeDirectory}/.claude/settings.json"
-    '';
 
     home.sessionPath = [
       "$HOME/.local/bin"

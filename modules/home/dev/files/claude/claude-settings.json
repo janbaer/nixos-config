@@ -1,0 +1,184 @@
+{
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  },
+  "permissions": {
+    "allow": [
+      "Bash(~/Projects/dotfiles/bin/english-mistake.sh:*)",
+      "Bash(/home/jan/Projects/dotfiles/bin/english-mistake.sh:*)",
+      "mcp__forgejo-mcp__list_repo_issues",
+      "mcp__forgejo-mcp__get_issue_by_index",
+      "mcp__forgejo-mcp__list_issue_comments",
+      "mcp__forgejo-mcp__list_repo_pull_requests",
+      "mcp__forgejo-mcp__get_pull_request_by_index",
+      "mcp__forgejo-mcp__get_pull_request_diff",
+      "mcp__forgejo-mcp__list_pull_reviews",
+      "mcp__forgejo-mcp__list_pull_review_comments",
+      "mcp__forgejo-mcp__create_issue",
+      "mcp__forgejo-mcp__add_issue_labels",
+      "mcp__forgejo-mcp__update_issue",
+      "mcp__forgejo-mcp__create_issue_comment",
+      "mcp__forgejo-mcp__create_pull_request",
+      "mcp__forgejo-mcp__update_pull_request",
+      "mcp__forgejo-mcp__create_pull_review",
+      "mcp__forgejo-mcp__merge_pull_request",
+      "mcp__forgejo-mcp__create_repo",
+      "Bash(git remote get-url origin)",
+      "Bash(git remote show origin:*)",
+      "Bash(git branch --show-current)",
+      "Bash(git status:*)",
+      "Bash(git fetch:*)",
+      "Bash(git log:*)",
+      "Bash(git diff:*)",
+      "Bash(git show:*)",
+      "Bash(git rev-parse:*)",
+      "Bash(git switch:*)",
+      "Bash(git checkout:*)",
+      "Bash(git pull:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git push:*)",
+      "Bash(git rebase:*)",
+      "Bash(git reset --hard origin/*)",
+      "Bash(git branch -D:*)",
+      "Bash(sleep:*)",
+      "Bash(bun run scripts/bump-version.ts:*)"
+    ],
+    "deny": [
+      "Bash(gopass:*)"
+    ],
+    "additionalDirectories": [
+      "~/Projects/dotfiles"
+    ],
+    "defaultMode": "auto"
+  },
+  "skillOverrides": {
+    "code-review-excellence": "name-only",
+    "jb-cheatsheet-import": "user-invocable-only",
+    "clarity": "name-only",
+    "jb-fitness-coach": "user-invocable-only",
+    "ponytail": "name-only",
+    "ponytail-review": "name-only",
+    "read-knowledgebase": "name-only",
+    "anthropic-skills:ai-image-prompt-generator": "off",
+    "anthropic-skills:grill-me": "off",
+    "anthropic-skills:handoff": "off",
+    "anthropic-skills:humanizer": "off",
+    "anthropic-skills:obsidian": "off",
+    "anthropic-skills:ponytail": "off",
+    "anthropic-skills:vermenschlichen": "off",
+    "anthropic-skills:vermenschlichen-jan": "off",
+    "anthropic-skills:wait-what": "off",
+    "anthropic-skills:writing-clearly-and-concisely": "off"
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/.claude/hooks/hostname-context.sh",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/.claude/hooks/no-ai-attribution.sh",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "~/Projects/dotfiles/.claude/statusline-command.sh"
+  },
+  "enabledPlugins": {
+    "typescript-lsp@claude-plugins-official": true,
+    "redact-secrets@jan-mods": true,
+    "ideas-pane@jan-mods": true,
+    "next-steps@claude-code-mods": true,
+    "filetree@claude-code-filetree": false,
+    "cache-meter@jan-mods": true,
+    "speak@jan-mods": true,
+    "model-router@jan-mods": true,
+    "cc-plugin-you-should-know@builtin": true,
+    "fortschritt@claude-mods-deutsch": true,
+    "project-guard@jan-mods": true,
+    "agents-info@jan-mods": true,
+    "inventar@jan-mods": true
+  },
+  "extraKnownMarketplaces": {
+    "jan-mods": {
+      "source": {
+        "source": "directory",
+        "path": "~/Projects/dotfiles/.claude/mods"
+      },
+      "autoUpdate": true
+    },
+    "claude-code-mods": {
+      "source": {
+        "source": "github",
+        "repo": "hamzafer/claude-code-mods"
+      }
+    },
+    "claude-code-filetree": {
+      "source": {
+        "source": "github",
+        "repo": "data-goblin/claude-code-filetree"
+      }
+    },
+    "claude-mods-deutsch": {
+      "source": {
+        "source": "github",
+        "repo": "boonpflug/claude-mods-deutsch"
+      }
+    }
+  },
+  "model": "opus",
+  "outputStyle": "Concise",
+  "tui": "fullscreen",
+  "editorMode": "vim",
+  "agentPushNotifEnabled": true,
+  "autoMode": {
+    "allow": [
+      "$defaults",
+      "Bash(./provision.sh:*)",
+      "Bash(./execute.sh:*)",
+      "Bash(ansible-lint:*)",
+      "Bash(ansible-inventory:*)"
+    ],
+    "soft_deny": [
+      "$defaults",
+      "Bash(./provision.sh -t apt-upgrade:*)",
+      "Bash(./provision.sh -t reboot:*)",
+      "Bash(ansible-vault encrypt:*)"
+    ],
+    "environment": [
+      "$defaults",
+      "**Primary use of Claude Code**: software development, NixOS and Ansible home-lab administration, personal automation",
+      "**Trusted repo**: every repository under `~/Projects` whose remote is `forgejo:jan/*` on the self-hosted Forgejo",
+      "**Source control**: self-hosted Forgejo, remotes `git@forgejo:jan/*` and `ssh://forgejo/jan/*`",
+      "**Repository visibility**: repositories on the Forgejo host are assumed private",
+      "**Internal sharing / snippet hosting**: None configured — treat public paste/gist services as outside the trust boundary",
+      "**Secrets management**: Gopass and agenix; in `ansible-homelab` also Ansible Vault, password fetched from Gopass via `bin/vault-pass.sh`",
+      "**CI/CD deploy targets**: Forgejo Actions on the self-hosted Forgejo; no external deploy target beyond the home-lab hosts themselves",
+      "**Trusted internal domains**: `*.home.janbaer.de` (managed hosts, e.g. `jabasoft-zb.home.janbaer.de`, `jabasoft-zb-02.home.janbaer.de`, `jabasoft-pve-03.home.janbaer.de`, `jabasoft-ug.home.janbaer.de`, `jabasoft-nixos-lxc-01.home.janbaer.de`, `jabasoft-nixos-lxc-11.home.janbaer.de`); `forgejo.home.janbaer.de` (Forgejo + forgejo-mcp sidecar, private registry mirror target); `ntfy.home.janbaer.de`, `n8n.home.janbaer.de`, `paperless.home.janbaer.de`, `s3.home.janbaer.de`",
+      "**Key internal services**: Forgejo at `forgejo.home.janbaer.de` (git hosting + private container registry + forgejo-mcp sidecar at `/mcp`); Gopass (`homelab/ansible/vault-password`) for the Ansible Vault password",
+      "**Internal package registry**: `forgejo.home.janbaer.de` private container registry",
+      "**Sensitive data locations & audiences**: in `ansible-homelab`: `services/*/vault.yml`, `group_vars/*/vault.yml`, `host_vars/*/vault.yml` (ansible-vault-encrypted secrets, keys prefixed `vault_`); `.envrc` (env file flagged by sensitive-path scan); rendered `.env` files under `<data_root>/<name>/` on hosts (mode 0600) — audience: Jan only",
+      "**Sensitive remote targets**: any namespace, host, or container whose name carries `prod` or `production` as a whole word or name segment; note this homelab's Proxmox guest hosts (`jabasoft-zb-02`, `jabasoft-pve-03`) are patched-but-not-auto-rebooted, treat as operationally sensitive even without a `prod` label",
+      "**Protected IaC scopes**: IAM, RBAC, networking, quota, and node-pool resources; anything whose name or tag carries `prod` or `production` as a whole word or name segment",
+      "**Routine access**: SSH as user `jan` to `jabasoft-*` hosts (port 22022, per `~/.ssh/config`); in `ansible-homelab` also `bin/service-edit-vault.sh`, `bin/vault-pass.sh`, `bin/mirror-forgejo-mcp.sh`"
+    ]
+  }
+}
