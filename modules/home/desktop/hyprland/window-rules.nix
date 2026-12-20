@@ -31,18 +31,6 @@
     float = true;
   }
   {
-    name = "dictate-preview-rule";
-    match = {
-      title = "^(Dictate)$";
-    };
-    float = true;
-    center = true;
-    size = [
-      900
-      700
-    ];
-  }
-  {
     name = "1password-rule";
     match = {
       title = "^(1Password)$";

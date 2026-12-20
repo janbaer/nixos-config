@@ -16,7 +16,7 @@ let
 
   dictate = pkgs.writeShellApplication {
     name = "dictate";
-    runtimeInputs = with pkgs; [ sox curl jq wtype libnotify gopass coreutils util-linux wl-clipboard cliphist hyprland pipewire zenity ];
+    runtimeInputs = with pkgs; [ sox curl jq wtype libnotify gopass coreutils util-linux wl-clipboard cliphist hyprland pipewire ];
     text = ''
       export DICTATE_SPEECH_MODEL=${escapeShellArg (require "sttModel")}
       export DICTATE_STT_KEYTERMS=${escapeShellArg (concatStringsSep "\n" (require "sttKeyterms"))}
@@ -25,11 +25,14 @@ let
       export DICTATE_STOP_DELAY=${escapeShellArg cfg.stopDelay}
       export DICTATE_RESTORE_DELAY=${escapeShellArg cfg.restoreDelay}
       export DICTATE_MAX_SECONDS=${escapeShellArg cfg.maxSeconds}
+      export DICTATE_PAUSE_SECONDS=${escapeShellArg cfg.pauseSeconds}
+      export DICTATE_SILENCE_THRESHOLD=${escapeShellArg cfg.silenceThreshold}
       export DICTATE_HOLD_DELAY=${escapeShellArg (require "holdDelay")}
       export DICTATE_TERMINAL_CLASSES=${escapeShellArg (concatStringsSep "\n" cfg.terminalClasses)}
       export DICTATE_CLEANUP_FALLBACK_MODELS=${escapeShellArg (concatStringsSep "\n" (require "cleanupFallbackModels"))}
       export DICTATE_CLEANUP_PROVIDERS=${escapeShellArg (concatStringsSep "\n" (require "cleanupProviders"))}
       export DICTATE_CLEANUP_PROMPT=${escapeShellArg cfg.cleanupPrompt}
+      export DICTATE_CONTEXT_PROMPT=${escapeShellArg cfg.contextPrompt}
     '' + builtins.readFile ./dictate.sh;
   };
 in {
@@ -55,10 +58,27 @@ in {
       type = types.str;
       default = "600";
       description = ''
-        Hard cap on a single recording, in seconds. Only reached when the stop
-        press is forgotten — rec then ends itself instead of filling tmpfs, and
-        the next press starts a fresh recording. What was recorded is dropped,
-        not transcribed.
+        Hard cap on a whole recording, in seconds. Only reached when the stop
+        press is forgotten. A toggle recording then ends as after a stop press,
+        a hold recording is dropped.
+      '';
+    };
+
+    pauseSeconds = mkOption {
+      type = types.str;
+      default = "5";
+      description = ''
+        Length of a speech pause, in seconds, after which the text spoken so
+        far is pasted while the recording goes on. Toggle mode only.
+      '';
+    };
+
+    silenceThreshold = mkOption {
+      type = types.str;
+      default = "0.3";
+      description = ''
+        Level in percent below which audio counts as silence. Depends on the
+        microphone of the host, see README.md.
       '';
     };
 
@@ -93,6 +113,18 @@ in {
       description = ''
         System prompt for the cleanup model. Short-lived names go into
         ~/.config/dictate/vocabulary.txt instead, see README.md.
+      '';
+    };
+
+    contextPrompt = mkOption {
+      type = types.str;
+      default = ''
+      The text between the triple quotes was spoken and pasted directly before the user message and can no longer be changed. Use it only as context: to spell names the same way and to decide how the user message continues. When it stops in the middle of a sentence, the user message is the rest of that sentence, so do not start it with a capital letter unless the word requires one. Never repeat, correct or answer the text between the triple quotes.
+      Output only the corrected text of the user message.
+      '';
+      description = ''
+        Added to the system prompt behind the text so far, from the second
+        segment of a dictation on.
       '';
     };
   };

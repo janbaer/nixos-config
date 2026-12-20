@@ -12,6 +12,8 @@ DICTATE_STOP_DELAY="${DICTATE_STOP_DELAY:-0.8}"
 DICTATE_RESTORE_DELAY="${DICTATE_RESTORE_DELAY:-0.5}"
 DICTATE_HOLD_DELAY="${DICTATE_HOLD_DELAY:-2}"
 DICTATE_MAX_SECONDS="${DICTATE_MAX_SECONDS:-600}"
+DICTATE_PAUSE_SECONDS="${DICTATE_PAUSE_SECONDS:-5}"
+DICTATE_SILENCE_THRESHOLD="${DICTATE_SILENCE_THRESHOLD:-0.3}"
 DICTATE_TERMINAL_CLASSES="${DICTATE_TERMINAL_CLASSES:-com.mitchellh.ghostty}"
 DICTATE_AUDIO_FORMAT="${DICTATE_AUDIO_FORMAT:-ogg}"
 DICTATE_DEBUG="${DICTATE_DEBUG:-0}"
@@ -29,20 +31,10 @@ pidfile="$state.pid"
 lockfile="$state.lock"
 logfile="$state.log"
 holdfile="$state.hold"
-# Named after this invocation's pid, so a stop press can only ever touch the
-# recording it started.
-recfile="$state.$$.$DICTATE_AUDIO_FORMAT"
 busyfile="$state.$$.busy"
+context=""
 
 notify() { notify-send -a Dictate -h string:x-canonical-private-synchronous:dictate -t "${2:-2500}" "$1" || true; }
-
-clipboard_only() {
-  if printf '%s' "$text" | wl-copy --type text/plain; then
-    notify "Dictate: $1, text in clipboard" 3000
-  else
-    notify "Dictate: $1, clipboard copy failed" 5000
-  fi
-}
 
 debug() {
   if [ "$DICTATE_DEBUG" = 1 ]; then
@@ -80,11 +72,15 @@ transcribe() {
 
 # Sets cleaned, response, ratio and rejected, and text when the cleanup is accepted.
 clean_up() {
+  system="$DICTATE_CLEANUP_PROMPT"
+  if [ -n "$context" ]; then
+    system="$(printf '%s\n"""\n%s\n"""\n%s' "$system" "$context" "$DICTATE_CONTEXT_PROMPT")"
+  fi
   # An order, not `only`: OpenRouter applies it to every model in `models`, and
   # `only` would make the fallback models unreachable.
   # shellcheck disable=SC2016
   body="$(jq -n --arg m "$DICTATE_CLEANUP_MODEL" --arg fb "$DICTATE_CLEANUP_FALLBACK_MODELS" \
-    --arg p "$DICTATE_CLEANUP_PROVIDERS" --arg sys "$DICTATE_CLEANUP_PROMPT" --arg u "$text" \
+    --arg p "$DICTATE_CLEANUP_PROVIDERS" --arg sys "$system" --arg u "$text" \
     'def lines: split("\n") | map(select(length > 0));
      {models:([$m] + ($fb | lines)),
       temperature:0, reasoning:{enabled:false},
@@ -188,21 +184,18 @@ case "$mode" in
     ;;
 esac
 
+# Not checked above, because the file and prompt modes do not need it.
+: "${DICTATE_CONTEXT_PROMPT:?set by dictate.nix}"
+
 # Makes the start/stop decision atomic. Released as soon as the pidfile is
 # written or removed, never held across a wait.
 exec 9>"$lockfile"
 flock 9
 
-rec_pid=""
-if [ -f "$pidfile" ]; then
-  candidate=""
-  candidate_file=""
-  { read -r candidate || true; read -r candidate_file || true; } <"$pidfile"
-  # A stale pid may belong to an unrelated process by now.
-  if [ -n "$candidate" ] && [ "$(cat "/proc/$candidate/comm" 2>/dev/null || true)" = rec ]; then
-    rec_pid="$candidate"
-    recfile="${candidate_file:-$state.$DICTATE_AUDIO_FORMAT}"
-  fi
+rec_pid="$(cat "$pidfile" 2>/dev/null)" || rec_pid=""
+# A stale pid may belong to an unrelated process by now.
+if [ "$(cat "/proc/$rec_pid/comm" 2>/dev/null)" != rec ]; then
+  rec_pid=""
 fi
 
 case "$mode" in
@@ -215,47 +208,85 @@ case "$mode" in
   hold-release) [ -n "$rec_pid" ] && [ "$rec_pid" = "$hold_pid" ] || exit 0 ;;
 esac
 
+# A stop press only ends the recording. The start invocation delivers the text.
 if [ -n "$rec_pid" ]; then
-  t_key="$(now)"
-  # Read by the Noctalia widget. Written before the pidfile goes, so the widget
-  # never sees idle in between.
-  trap 'rm -f "$busyfile"' EXIT
-  cut -d' ' -f22 "/proc/$$/stat" >"$busyfile" || true
   rm -f "$pidfile"
   flock -u 9
   sleep "$DICTATE_STOP_DELAY"
   # SIGINT, not SIGTERM: sox only closes the file properly on a clean shutdown.
   kill -INT "$rec_pid" 2>/dev/null || true
-  # rec is a child of the start invocation, so `wait` cannot be used here.
-  tail --pid="$rec_pid" -f /dev/null 2>/dev/null || true
+  exit 0
+fi
 
+own_pidfile() { [ "$(cat "$pidfile" 2>/dev/null)" = "$rec_pid" ]; }
+
+# A marker whose start time does not match was left behind by kill -9.
+alive() {
+  pid="${1%.busy}"
+  pid="${pid##*.}"
+  [ -s "$1" ] && [ "$(cut -d' ' -f22 "/proc/$pid/stat" 2>/dev/null)" = "$(cat "$1" 2>/dev/null)" ]
+}
+
+earlier_done() {
+  for marker in "${earlier[@]}"; do
+    if alive "$marker"; then return 1; fi
+  done
+}
+
+# An earlier dictation that was still running at the start pasted into the same
+# window, so this text continues its line.
+follows_earlier() {
+  last="$(cat "$state.pasted" 2>/dev/null)" || return 1
+  for marker in "${earlier[@]}"; do
+    if [ "$last" = "$marker $address" ]; then return 0; fi
+  done
+  return 1
+}
+
+focused() {
+  [ -n "$address" ] && [ "$(hyprctl activewindow -j 2>/dev/null | jq -r '.address // empty')" = "$address" ]
+}
+
+# Hyprland merges the modifiers of all keyboards, so a SUPER still held from
+# the bind that changed the focus turns the paste shortcut into another one.
+modifier_held() {
+  [ "$(hyprctl repl 'for _, key in ipairs({ "Super_L", "Super_R", "Control_L", "Control_R", "Shift_L", "Shift_R", "Alt_L", "Alt_R" }) do if hl.is_key_down(key) then return true end end return false' 2>/dev/null)" = true ]
+}
+
+# Appends the text of a finished segment to pending. A failure is reported and
+# costs only this segment.
+process_segment() {
+  duration="$(soxi -D "$1" 2>/dev/null)" || duration="?"
+  if [ "$duration" = 0.000000 ]; then
+    return
+  fi
   t_stt="$(now)"
-  debug "=== $(date -Is) speech=$DICTATE_SPEECH_MODEL clean=$DICTATE_CLEANUP_MODEL fmt=$DICTATE_AUDIO_FORMAT audio=$(soxi -D "$recfile" 2>/dev/null || echo '?')s bytes=$(stat -c%s "$recfile" 2>/dev/null || echo '?')"
-  key="$(gopass show -o "$DICTATE_GOPASS_PATH")" || {
-    rm -f "$recfile"
-    notify "Dictate: could not read API key"
-    exit 1
-  }
-  transcribe "$recfile"
+  debug "=== $(date -Is) speech=$DICTATE_SPEECH_MODEL clean=$DICTATE_CLEANUP_MODEL fmt=$DICTATE_AUDIO_FORMAT segment=$n audio=${duration}s bytes=$(stat -c%s "$1" 2>/dev/null || echo '?')"
+  if [ -z "$key" ]; then
+    key="$(gopass show -o "$DICTATE_GOPASS_PATH")" || {
+      key=""
+      reported=1
+      notify "Dictate: could not read API key"
+      return
+    }
+  fi
+  transcribe "$1"
   if [ "$DICTATE_DEBUG" = 1 ]; then
-    keepfile="$state-$(date +%Y%m%d-%H%M%S).$DICTATE_AUDIO_FORMAT"
-    mv -f "$recfile" "$keepfile" 2>/dev/null || rm -f "$recfile"
+    keepfile="$state-$(date +%Y%m%d-%H%M%S)-$n.$DICTATE_AUDIO_FORMAT"
+    mv -f "$1" "$keepfile" 2>/dev/null || true
     debug "audio   : $keepfile"
-  else
-    rm -f "$recfile"
   fi
   t_cleanup="$(now)"
   debug "raw     : $text"
 
-  if [ -z "$text" ]; then
+  if [[ "$text" != *[![:space:]]* ]]; then
     error="$(api_error "$response")"
     if [ -n "$error" ]; then
       debug "error   : $error"
+      reported=1
       notify "Dictate: transcription failed" 5000
-    else
-      notify "Dictate: no transcription"
     fi
-    exit 0
+    return
   fi
 
   clean_up
@@ -270,44 +301,32 @@ if [ -n "$rec_pid" ]; then
   if [ "$rejected" = 1 ]; then
     debug "rejected: cleanup returned ${ratio}% of the raw length"
   fi
-  t_out="$(now)"
+  reported=1
+  context="${context:+$context }$text"
+  pending="${pending:+$pending }$text"
+  t_end="$(now)"
+  debug "timing  : stt=$((t_cleanup - t_stt))ms cleanup=$((t_end - t_cleanup))ms total=$((t_end - t_stt))ms"
+}
 
-  previewed=0
-  if [ "${#text}" -gt 800 ] || [ "$(printf '%s' "$text" | wc -l)" -ge 3 ]; then
-    window="$(hyprctl activewindow -j 2>/dev/null)" || window=""
-    class="$(jq -r '.class // empty' <<<"$window" 2>/dev/null)" || class=""
-    address="$(jq -r '.address // empty' <<<"$window" 2>/dev/null)" || address=""
-    if ! printf '%s' "$text" | zenity --text-info --font="ComicShannsMono Nerd Font Mono 14" --width=700 --height=500 \
-      --title="Dictate" --ok-label="Einfügen" --cancel-label="Verwerfen"; then
-      clipboard_only "discarded"
-      exit 0
-    fi
-    previewed=1
-  fi
-
+# Pastes pending into the focused window and restores the clipboard. Leaves
+# pending alone when the focus changed or a modifier was pressed while the
+# clipboard was prepared.
+paste() {
+  if [ -z "$pasted" ] && follows_earlier; then pasted=1; fi
+  text="${pasted:+ }$pending"
   previous="$(wl-paste --no-newline 2>/dev/null || true)"
   printf '%s' "$text" | wl-copy --type text/plain || true
 
-  if [ "$previewed" = 0 ]; then
-    class="$(hyprctl activewindow -j 2>/dev/null | jq -r '.class // empty')" || class=""
-  fi
   # Comma-separated is accepted too, for ad-hoc overrides from a shell.
   mapfile -t terminals <<<"${DICTATE_TERMINAL_CLASSES//,/$'\n'}"
   shifted=0
   for t in "${terminals[@]}"; do
     if [ -n "$t" ] && [ "$class" = "$t" ]; then shifted=1; fi
   done
-
-  if [ "$previewed" = 1 ]; then
-    # The preview took the focus. hyprctl exits 0 even when the window is gone.
-    hyprctl dispatch "hl.dsp.focus({ window = \"address:$address\" })" >/dev/null 2>&1 || true
-    if [ -z "$address" ] || [ "$(hyprctl activewindow -j 2>/dev/null | jq -r '.address // empty')" != "$address" ]; then
-      clipboard_only "window gone"
-      exit 0
-    fi
-  fi
-
-  if [ "$shifted" = 1 ]; then
+  sent=1
+  if ! focused || modifier_held; then
+    sent=0
+  elif [ "$shifted" = 1 ]; then
     wtype -M ctrl -M shift -k v -m shift -m ctrl || true
   else
     wtype -M ctrl -k v -m ctrl || true
@@ -327,35 +346,123 @@ if [ -n "$rec_pid" ]; then
   else
     wl-copy --clear || true
   fi
+  if [ "$sent" = 0 ]; then return; fi
+  debug "pasted  : ${#text} characters"
+  printf '%s\n' "$busyfile $address" >"$state.pasted" || true
+  pasted=1
+  pending=""
+}
 
-  t_end="$(now)"
-  debug "timing  : stop=$((t_stt - t_key))ms stt=$((t_cleanup - t_stt))ms cleanup=$((t_out - t_cleanup))ms out=$((t_end - t_out))ms total=$((t_end - t_key))ms"
-else
-  # Stops the mod `speak`, or the microphone records its voice. The process
-  # group, because mpv is a child of speak.sh.
-  speech="$(cat "${XDG_RUNTIME_DIR:-/tmp}/claude-speak.pid" 2>/dev/null || true)"
-  if [ -n "$speech" ] && [[ "$(tr '\0' ' ' 2>/dev/null <"/proc/$speech/cmdline")" == *speak.sh* ]]; then
-    kill -TERM -- "-$speech" 2>/dev/null || true
+# Dictations that still have text to deliver. This one pastes after them.
+earlier=()
+for marker in "$state".*.busy; do
+  if alive "$marker"; then earlier+=("$marker"); fi
+done
+trap 'kill -INT "$rec_pid" 2>/dev/null || true; rm -f "$state.$$."*' EXIT
+# Read by the Noctalia widget, where a recording wins over it. Written before
+# the recording starts, so the widget never sees idle after the stop press.
+cut -d' ' -f22 "/proc/$$/stat" >"$busyfile" || true
+
+# Stops the mod `speak`, or the microphone records its voice. The process
+# group, because mpv is a child of speak.sh.
+speech="$(cat "${XDG_RUNTIME_DIR:-/tmp}/claude-speak.pid" 2>/dev/null || true)"
+if [ -n "$speech" ] && [[ "$(tr '\0' ' ' 2>/dev/null <"/proc/$speech/cmdline")" == *speak.sh* ]]; then
+  kill -TERM -- "-$speech" 2>/dev/null || true
+fi
+
+rm -f "$pidfile"
+# A hold recording is a single segment, because a paste during the hold loses
+# the key release. sox replaces %3n with the number of the segment.
+recfile="$state.$$.001.$DICTATE_AUDIO_FORMAT"
+split=()
+if [ "$mode" != hold-press ]; then
+  recfile="$state.$$.%3n.$DICTATE_AUDIO_FORMAT"
+  split=(silence 1 0.05t "$DICTATE_SILENCE_THRESHOLD%" 1 "${DICTATE_PAUSE_SECONDS}t" "$DICTATE_SILENCE_THRESHOLD%" : newfile : restart)
+fi
+# 48 kHz and ALSA keep the audio lost at SIGINT shorter than
+# DICTATE_STOP_DELAY. See README.md.
+AUDIODRIVER=alsa rec -q -c 1 -r 48000 "$recfile" "${split[@]}" &
+rec_pid=$!
+printf '%s\n' "$rec_pid" >"$pidfile"
+if [ "$mode" = hold-press ]; then
+  printf 'rec %s\n' "$rec_pid" >"$holdfile"
+fi
+flock -u 9
+# Caps a forgotten recording. A process of its own, because the loop below
+# blocks during a request.
+{ timeout "$DICTATE_MAX_SECONDS" tail --pid="$rec_pid" -f /dev/null || kill -INT "$rec_pid"; } 2>/dev/null &
+
+window="$(hyprctl activewindow -j 2>/dev/null)" || window=""
+address="$(jq -r '.address // empty' <<<"$window" 2>/dev/null)" || address=""
+class="$(jq -r '.class // empty' <<<"$window" 2>/dev/null)" || class=""
+
+key=""
+pending=""
+pasted=""
+reported=0
+
+# A running rec does not mean it captures. Only PipeWire knows that.
+capturing=0
+for _ in $(seq 1 100); do
+  # A stop press during the wait removes the pidfile.
+  if ! own_pidfile || pw-dump 2>/dev/null | jq -e '.[] | select(.info.props."node.name" == "alsa_capture.sox" and .info.state == "running")' >/dev/null 2>&1; then
+    capturing=1
+    break
   fi
-
-  rm -f "$pidfile" "$recfile"
-  # 48 kHz and ALSA keep the audio lost at SIGINT shorter than
-  # DICTATE_STOP_DELAY; trim caps a forgotten recording. See README.md.
-  AUDIODRIVER=alsa rec -q -c 1 -r 48000 "$recfile" trim 0 "$DICTATE_MAX_SECONDS" &
-  printf '%s\n%s\n' "$!" "$recfile" >"$pidfile"
-  if [ "$mode" = hold-press ]; then
-    printf 'rec %s\n' "$!" >"$holdfile"
-  fi
-  flock -u 9
-
-  # A running rec does not mean it captures. Only PipeWire knows that.
-  for _ in $(seq 1 100); do
-    # A stop press during the wait removes the pidfile and takes over.
-    [ -f "$pidfile" ] || exit 0
-    if pw-dump 2>/dev/null | jq -e '.[] | select(.info.props."node.name" == "alsa_capture.sox" and .info.state == "running")' >/dev/null 2>&1; then
-      exit 0
-    fi
-    sleep 0.03
-  done
+  sleep 0.03
+done
+if [ "$capturing" = 0 ]; then
+  reported=1
   notify "Dictate: recording did not start"
+fi
+
+# Waiting with the builtin `read` on a pipe that stays empty, because a sleep
+# process per round costs CPU for the whole recording.
+exec {idle}<> <(:)
+n=1
+held=0
+while :; do
+  # Checked before the files, so the last segment is complete when it is read.
+  recording=1
+  kill -0 "$rec_pid" 2>/dev/null || recording=0
+  # Nobody released the key, so the recording ran into DICTATE_MAX_SECONDS.
+  if [ "$recording" = 0 ] && [ "$mode" = hold-press ] && own_pidfile; then
+    exit 0
+  fi
+  printf -v segment '%s.%03d.%s' "$state.$$" "$n" "$DICTATE_AUDIO_FORMAT"
+  printf -v next '%s.%03d.%s' "$state.$$" "$((n + 1))" "$DICTATE_AUDIO_FORMAT"
+  complete=0
+  if [ -f "$segment" ] && { [ "$recording" = 0 ] || [ -f "$next" ]; }; then
+    process_segment "$segment"
+    rm -f "$segment"
+    n=$((n + 1))
+  elif [ "$recording" = 0 ]; then
+    complete=1
+  fi
+
+  delay=0.1
+  if [ -n "$pending" ] && earlier_done; then
+    if ! focused; then
+      if [ "$complete" = 1 ]; then break; fi
+      # hyprctl is expensive, and this can last for the whole recording.
+      delay=0.5
+    elif modifier_held; then
+      held=$((held + complete))
+      if [ "$held" -gt 50 ]; then break; fi
+    else
+      paste
+    fi
+  fi
+  if [ "$complete" = 1 ] && [ -z "$pending" ]; then break; fi
+  read -rt "$delay" -u "$idle" || true
+done
+
+if [ -n "$pending" ]; then
+  if printf '%s' "$pending" | wl-copy --type text/plain; then
+    notify "Dictate: not pasted, text in clipboard" 3000
+  else
+    notify "Dictate: not pasted, clipboard copy failed" 5000
+  fi
+elif [ "$reported" = 0 ]; then
+  notify "Dictate: no transcription"
 fi

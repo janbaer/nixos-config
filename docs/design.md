@@ -92,6 +92,16 @@ Four candidates were run against the baseline (`mistralai/voxtral-mini-transcrib
 
 Date: 2026-12-02
 
+## Dictation: a toggle recording at `maxSeconds` is delivered, not dropped
+
+A toggle recording that reaches `maxSeconds` ends as after a stop press and its last segment is pasted. Before, a forgotten recording was dropped, because delivering it would have pasted into whatever window had the focus by then.
+
+- The overlay card shows that a dictation is active, so a recording is hardly forgotten any more, and segments only go into the window the dictation started in. With another window focused, the rest goes to the clipboard.
+- Until the cap, speech in the room is transcribed and pasted. An additional end after a long silence was left out on purpose.
+- A hold recording at the cap is still dropped. It only gets there when the key release was lost.
+
+Satisfies: R5 · Origin: #83 · Date: 2026-12-20
+
 ## WebDAV mounts in one module (`modules/nixos/webdav-mounts.nix`)
 
 Every WebDAV mount is an entry in the `mounts` list of one module, switched per host with `modules.webdav-mounts.<name>.enable`. The module owns autofs, davfs2, the `davfs2` group and the `davfs2-secrets` secret, and renders one map file from the enabled entries.

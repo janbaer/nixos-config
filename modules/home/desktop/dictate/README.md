@@ -4,12 +4,16 @@ Push-to-toggle voice dictation. `SUPER + CTRL + D` starts a recording, the same
 key stops it. Holding `End` for `holdDelay` seconds starts one too, and
 releasing it stops it. The recording goes to a speech model on OpenRouter, the
 transcript goes through a cleanup model, and the result is pasted into the
-focused window. A widget in the Noctalia bar shows the state, see
-[Status widget](#status-widget).
+window the dictation started in. A widget in the Noctalia bar shows the state,
+see [Status widget](#status-widget).
 
 ```
 rec (sox) → speech model → cleanup model → clipboard → Ctrl+V → clipboard restored
 ```
+
+With `SUPER + CTRL + D`, every pause of `pauseSeconds` sends the text spoken so
+far through this chain while the recording goes on, see [Segments](#segments).
+With `End` the text is pasted once, after the release.
 
 ## Files
 
@@ -56,14 +60,17 @@ cleanup model was used for days without anyone noticing.
 | --- | --- | --- |
 | `gopassPath` | `cloud/openrouter/stt` | gopass entry with the OpenRouter API key. |
 | `stopDelay` | `0.8` | Seconds to keep recording after the stop press, so the last word is captured. |
-| `maxSeconds` | `600` | Hard cap for one recording. |
+| `maxSeconds` | `600` | Hard cap for one whole recording. |
+| `pauseSeconds` | `5` | Length of a speech pause that ends a segment. |
+| `silenceThreshold` | `0.3` | Level in percent below which audio is silence. See [Segments](#segments). |
 | `terminalClasses` | `com.mitchellh.ghostty` | Window classes that paste with Ctrl+Shift+V. |
 | `restoreDelay` | `0.5` | Seconds to wait after the paste before the old clipboard is restored. |
 | `cleanupPrompt` | see module | System prompt for the cleanup model. |
+| `contextPrompt` | see module | Added behind the text so far, from the second segment on. |
 
-`DICTATE_AUDIO_FORMAT` (default `ogg`) is not an option. Both invocations must
-agree on it, so set it in the session environment. nixpkgs' sox cannot write
-mp3 or opus, so the alternatives are `wav` and `flac`.
+`DICTATE_AUDIO_FORMAT` (default `ogg`) is not an option, set it in the session
+environment. nixpkgs' sox cannot write mp3 or opus, so the alternatives are
+`wav` and `flac`.
 
 ### Vocabulary
 
@@ -101,7 +108,7 @@ Rules for the list:
 ## Debugging
 
 `DICTATE_DEBUG=1` writes every stage to `$XDG_RUNTIME_DIR/dictate.log` and
-keeps each recording next to it. The key binding is started by Hyprland, so
+keeps the audio of each segment next to it. The key binding is started by Hyprland, so
 the variable must be in Hyprland's environment, not in a shell:
 
 ```bash
@@ -109,20 +116,22 @@ hyprctl eval 'hl.env("DICTATE_DEBUG", "1")'   # on, until logout
 hyprctl eval 'hl.env("DICTATE_DEBUG", "0")'   # off
 ```
 
-All of these lines are only written with `DICTATE_DEBUG=1`:
+All of these lines are only written with `DICTATE_DEBUG=1`, from `===` to
+`timing` once per segment:
 
 | Line | Content |
 | --- | --- |
-| `===` | Time, configured models, audio duration and size. |
 | `vocab` | Terms read from the vocabulary file. |
-| `audio` | Path of the kept recording. |
+| `===` | Time, configured models, number, duration and size of the segment. |
+| `audio` | Path of the kept segment. |
 | `keyterms` | Terms sent to the speech model. |
 | `raw` | Transcript from the speech model. |
 | `model` | Cleanup model that actually answered. |
 | `cleaned` | Cleanup result. |
 | `error` | API error when the transcription or the cleanup failed. |
 | `rejected` | The length guard discarded the cleanup. |
-| `timing` | Stop delay, transcription, cleanup, paste, total. |
+| `timing` | Transcription, cleanup, total. |
+| `pasted` | Length of the pasted text. Segments that had to wait are pasted together. |
 
 With the kept recording, "a word is missing" becomes answerable: the transcript
 alone cannot show whether a word was never captured or captured and not
@@ -181,25 +190,28 @@ dictate-bench run --update-baseline    # also write the result as the new baseli
 
 Tests: `python -m unittest` in `bench/`, from the dev shell. They cover the
 overlay and the status widget too, with the marker line taken from `dictate.sh`.
+The dictation itself runs with real sox on synthetic audio. sox must not be
+started under the name `rec` there: it then opens the microphone, whatever its
+input is.
 
 ## Design notes
 
 ### Start and stop
 
-- Two key presses are two separate processes. The state is a pidfile with two
-  lines: the pid of `rec` and the file it writes.
+- Two key presses are two separate processes. The start press records,
+  transcribes and pastes until all text is delivered. The stop press only ends
+  the recording. With both of them pasting, the order and the clipboard would
+  break. They share a pidfile with the pid of `rec`.
 - A `flock` makes the start/stop decision atomic. Without it, two fast presses
   can both find no pidfile and start two recorders, and one of them runs until
   logout. The lock is released right after the pidfile changes and is never
   held across a wait, so a press during transcription starts a new recording
-  at once.
-- The recording file contains the pid of the invocation that started it. With
-  one shared name, a press during the upload truncated the file about to be
-  sent, and the stop branch deleted the new recording under a running `rec`.
+  at once. Its text is pasted after that of every dictation started earlier.
+- The segment files contain the pid of the invocation that started the
+  recording. With one shared name, a press during the upload truncated the file
+  about to be sent.
 - A pid from a stale pidfile can belong to another process by now. Only a live
   process named `rec` counts as a recording, `kill -0` is not enough.
-- A pidfile from an older version has no second line. The script then falls
-  back to the old fixed file name.
 - The stop branch removes the pidfile before the stop delay, so another press
   during transcription starts a new recording.
 - The hold key calls `dictate hold-press` and `dictate hold-release`. A press
@@ -219,8 +231,53 @@ overlay and the status widget too, with the marker line taken from `dictate.sh`.
   Compose sequence.
 - `rec` gets SIGINT, not SIGTERM. sox only writes the final header on a clean
   shutdown, and the API rejects a file without it.
-- `rec` is a child of the start invocation, so the stop invocation cannot use
-  `wait`. `tail --pid` blocks until it exits.
+
+### Segments
+
+- sox splits the live stream itself, with `silence ... : newfile : restart`.
+  It stays one process with one pid, so nothing is lost between two segments. A
+  segment is complete when the next file exists or `rec` has ended.
+- **`silenceThreshold`.** Measured on `jabasoft-pc2`: background 0.02 %, speech
+  2 to 9 %, soft word endings about 0.5 %, keyboard up to 0.6 %. At 0.2 % typing
+  became a segment of its own, at 0.3 % it did not. sox drops what lies below
+  the threshold around a pause and before a stop, so a value that is too high
+  cuts soft word endings, and with one that is too low the noise of the room
+  prevents the split. Another microphone needs its own value.
+- **No `-l` for the `silence` effect**, although it would keep the soft end of a
+  word. sox then adds up all silence since the last split and cuts in the middle
+  of speech once the short gaps between the words reach `pauseSeconds`.
+- A pause or a stop during one leaves a file without audio. It is skipped, and
+  so is an empty transcript. Only a dictation without any text shows "no
+  transcription".
+- A failed segment does not end the recording, and its notification is the same
+  as for a whole dictation.
+- **Start window.** Segments are only pasted while the window with the
+  `hyprctl` address from the start has the focus. Until then they are collected.
+  If it does not have the focus after the stop either, the rest goes to the
+  clipboard with a notification.
+- **Held modifiers.** Hyprland merges the modifiers of all keyboards, so a
+  `SUPER` still held after changing the window would turn Ctrl+V into another
+  shortcut. The script asks `hl.is_key_down` and waits for the release, at most
+  5 s after the recording has ended.
+- **Context.** The cleanup of a segment gets the text so far in the system
+  prompt, followed by `contextPrompt`, so it can continue a sentence. The length
+  guard still compares only the new segment. `dictate prompt` prints the prompt
+  without the context, because the benchmark hashes it.
+
+Limitations:
+
+- Pasted text is never corrected afterwards, so a full stop set before a pause
+  stays.
+- Typing in the target window during a dictation, or switching the tmux pane or
+  the tab in it, puts the next segment where the cursor is.
+- Claude Code collapses a single paste over 800 characters or three lines to a
+  placeholder.
+- The bar shows "recording" and not "processing" while a segment is processed
+  during the recording. Segments are processed one after the other, so a slow
+  one delays all later ones by up to a minute.
+- The speech model may invent text for noise. Only an empty transcript is sure
+  to paste nothing.
+- The benchmark does not measure the cleanup with context.
 
 ### Status widget
 
@@ -236,9 +293,9 @@ whichever dictation it belongs to.
 | processing | A `dictate.<pid>.busy` belongs to a live process. | Loader icon |
 | idle | Neither. | Grey microphone |
 
-- Each stop invocation has its own marker, because two dictations can be
-  processed at once. It is written before the pidfile is removed, so the widget
-  never shows idle in between, and exists until the text is pasted or discarded.
+- Each dictation has its own marker, because two can be processed at once. It is
+  written before the recording starts, so the widget never shows idle after the
+  stop press, and exists until the text is delivered.
 - The marker contains the start time of the process (field 22 of
   `/proc/<pid>/stat`). After `kill -9` the marker stays behind, and the pid
   alone could belong to another process by now.
@@ -308,10 +365,11 @@ shows the matching figure and "Charon spricht …".
 - **Ogg Vorbis** because the upload is the largest part of the wait on a home
   uplink. 8 s of German speech are 258 KB as 16 kHz WAV and 42 KB as ogg, with
   an identical transcript. `rec` encodes during the recording.
-- **`trim 0 $DICTATE_MAX_SECONDS`** caps a forgotten recording. tmpfs is RAM,
-  at about 35 MB per hour, and one recording ran for nine hours. What was
-  recorded is discarded: sending it needs a watchdog and pastes into whatever
-  window has focus by then.
+- **`maxSeconds`** caps a forgotten recording. tmpfs is RAM, at about 35 MB per
+  hour, and one recording ran for nine hours. A process of its own sends the
+  SIGINT, because sox would count a `trim` per segment and the script waits
+  during a request. A toggle recording is then delivered as after a stop press,
+  a hold recording is dropped.
 - **"Recording did not start" comes from PipeWire.** The script waits until the
   PipeWire node `alsa_capture.sox` is `running`, 99 to 133 ms after launch, and
   shows the notification when that does not happen. It matches the node name,
@@ -326,8 +384,8 @@ shows the matching figure and "Charon spricht …".
 - The API key comes from gopass on each run, not from agenix. Dictation is
   interactive, so the gopass agent is unlocked, and the key never exists as a
   file. A locked agent shows a notification instead of ending silently.
-- All requests use `--max-time 30`. The pidfile is already gone at this point,
-  so a hanging request would hold the clipboard while a new recording starts.
+- All requests use `--max-time 30`, because a hanging request holds back all
+  later text, also that of the next dictation.
 - No language parameter. The model detects the language per recording, and
   German and English work equally well without one.
 
@@ -379,7 +437,7 @@ shows the matching figure and "Charon spricht …".
   dropped characters in longer transcripts, because wtype maps characters onto
   a limited set of virtual keycodes, and two adjacent characters with the same
   keycode lose one. German text with umlauts was the worst case.
-- Terminals use Ctrl+Shift+V. The script reads the class of the focused window
+- Terminals use Ctrl+Shift+V. The script reads the class of the start window
   from `hyprctl` and compares it with `terminalClasses`.
 - cliphist records the transcript in the clipboard history. The script removes
   that entry again, but only if the newest entry is still the transcript.
