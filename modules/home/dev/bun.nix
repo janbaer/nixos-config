@@ -8,10 +8,10 @@ let
   cfg = config.modules.dev.bun;
 
   bunOverride = pkgs.bun.overrideAttrs (oldAttrs: rec {
-    version = "1.4.5";
+    version = "1.5.0";
     src = builtins.fetchurl {
       url = "https://github.com/oven-sh/bun/releases/download/bun-v${version}/bun-linux-x64.zip";
-      sha256 = "sha256:1sv66qnb056jih5002kfs3byzwklxi641wpraaaa95c9a8xrnmcl";
+      sha256 = "sha256:13ivad1jr0ms3np8kj3rn61w6l9qfnppf68zyh5xvhqj63a710m8";
     };
   });
 in
