@@ -24,7 +24,10 @@
     };
     desktop = {
       browsers.enable = true;
-      dictate.enable = true;
+      dictate = {
+        enable = true;
+        silenceThreshold = "0.8";
+      };
       hermes-desktop.enable = true;
       hyprland.enable = true;
       hyprland.batteryRefreshRate.enable = true; # 2.8K@120 is the biggest drain on battery
