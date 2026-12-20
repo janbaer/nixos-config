@@ -66,7 +66,7 @@ in {
 
     pauseSeconds = mkOption {
       type = types.str;
-      default = "5";
+      default = "3";
       description = ''
         Length of a speech pause, in seconds, after which the text spoken so
         far is pasted while the recording goes on. Toggle mode only.
@@ -79,6 +79,26 @@ in {
       description = ''
         Level in percent below which audio counts as silence. Depends on the
         microphone of the host, see README.md.
+      '';
+    };
+
+    quietLevel = mkOption {
+      type = types.ints.between 0 99;
+      default = 5;
+      description = ''
+        Level of the waveform on the overlay card, from 0 to 100, up to which
+        the card takes the microphone for quiet and counts down the pause. Only
+        valid for one micSensitivity. Choose it together with silenceThreshold,
+        see README.md.
+      '';
+    };
+
+    micSensitivity = mkOption {
+      type = types.ints.positive;
+      default = 1000;
+      description = ''
+        Sensitivity of the waveform on the overlay card, in percent. Another
+        value needs another quietLevel.
       '';
     };
 

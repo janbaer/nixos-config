@@ -4,7 +4,7 @@ import subprocess
 import tempfile
 import unittest
 
-from luau_script import DICTATE, run
+from luau_script import DICTATE, lua, run
 
 SHIM = """
 local files = {%s}
@@ -31,11 +31,6 @@ local barWidget = {
   setTooltip = function(tooltip) bar.tooltip = tooltip end,
 }
 """
-
-
-# Luau rejects the \u0000 of JSON, and /proc/<pid>/cmdline is full of them.
-def lua(text):
-    return json.dumps(text).replace("\\u0000", "\\x00")
 
 
 def widget(run_files, proc_files, extra="", result="bar.overlay"):

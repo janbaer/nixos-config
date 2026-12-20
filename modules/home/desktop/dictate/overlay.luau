@@ -1,4 +1,6 @@
 local shared = require("./levels.luau")
+local pause = require("./pause.luau")
+local settings = require("./settings.luau")
 
 -- From the centre outwards.
 local near = { 0x67, 0xe8, 0xf9 }
@@ -8,6 +10,10 @@ local levels = shared.silence()
 local strength = 0
 -- The pid of the recording, "processing" or "idle".
 local current
+-- What pause.parse found out about the recording.
+local dictation
+local silence
+local nextCheck = 0
 
 local function shade(position, alpha)
   return shared.shade(near, far, position, alpha)
@@ -38,8 +44,43 @@ local function wave()
   end)
 end
 
+-- As high as the waveform, so the card does not jump.
+local function slot(child)
+  return ui.row({ height = 44, align = "center", justify = "center" }, { child })
+end
+
+local function bar(progress)
+  return slot(ui.progress({
+    width = 300,
+    height = 8,
+    radius = 4,
+    progress = progress,
+    fill = shade(0, 1),
+    track = "on_surface/0.15",
+  }))
+end
+
+local function content()
+  if tonumber(current) == nil then
+    return "Ich bereite den Text auf …", wave()
+  end
+  local seconds = dictation and dictation.seconds
+  local view, left = pause.view(silence, seconds, os.clock())
+  if view == "bar" then
+    return string.format("Pause, noch %d s …", math.ceil(left)), bar(left / seconds)
+  elseif view == "message" then
+    return "Ich bereite den Text auf …", slot(ui.label({
+      text = "Du kannst weitersprechen.",
+      fontSize = 16,
+      color = "on_surface",
+    }))
+  end
+  return "Ich höre dir zu …", wave()
+end
+
 local function render()
   local recording = tonumber(current) ~= nil
+  local text, below = content()
   layer.render(ui.column({
     flexGrow = 1,
     gap = 10,
@@ -53,12 +94,21 @@ local function render()
   }, {
     rings(if recording then "microphone" else "sparkles"),
     ui.label({
-      text = if recording then "Ich höre dir zu …" else "Ich bereite den Text auf …",
+      text = text,
       fontSize = 18,
       color = "on_surface",
     }),
-    wave(),
+    below,
   }))
+end
+
+local function checkSplit(now)
+  nextCheck = now + 0.2
+  -- Again until it is there, because `rec` may not have been started yet.
+  dictation = dictation or pause.parse(noctalia.readFile("/proc/" .. current .. "/cmdline") or "")
+  if dictation and dictation.seconds then
+    pause.count(silence, pause.highest(noctalia.listDir(dictation.dir) or {}, dictation.pid), now)
+  end
 end
 
 local function listen(pid)
@@ -69,7 +119,13 @@ local function listen(pid)
     local loudest
     levels, loudest = shared.parse(line)
     strength = shared.follow(strength, loudest)
-    render()
+    local now = os.clock()
+    local loud = loudest > settings.quietLevel / shared.maxLevel
+    -- Speech right after a split must not count as noise from before it.
+    if loud and silence.quietSince then
+      checkSplit(now)
+    end
+    pause.hear(silence, loud, now)
   end)
 end
 
@@ -82,16 +138,25 @@ local function onState(state)
   if tonumber(state) then
     levels = shared.silence()
     strength = 0
+    dictation = nil
+    silence = pause.new(os.clock())
+    checkSplit(os.clock())
     listen(state)
   end
   render()
 end
 
 function update()
-  if current ~= "processing" then
+  local time = os.clock()
+  if tonumber(current) then
+    if time >= nextCheck then
+      checkSplit(time)
+    end
+    render()
+    return
+  elseif current ~= "processing" then
     return
   end
-  local time = os.clock()
   strength = 0.45 + 0.35 * math.sin(time * 4)
   levels = shared.decoration(time)
   render()
@@ -99,4 +164,4 @@ end
 
 onState(noctalia.state.get("state"))
 noctalia.state.watch("state", onState)
-noctalia.setUpdateInterval(50)
+noctalia.setUpdateInterval(33)

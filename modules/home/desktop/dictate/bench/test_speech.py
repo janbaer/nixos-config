@@ -1,6 +1,6 @@
 import unittest
 
-from luau_script import DICTATE, REQUIRE, run
+from luau_script import DICTATE, require, run
 
 SHIM = """
 local store = {}
@@ -71,7 +71,7 @@ MALE = "figure-male.png"
 
 
 def card(steps):
-    shim = SHIM % (REQUIRE, (DICTATE / "speech.luau").read_text())
+    shim = SHIM % (require(), (DICTATE / "speech.luau").read_text())
     return [tuple(line.split("|")) for line in run(shim + 'publish("speech:5") show()\n' + steps).splitlines()]
 
 

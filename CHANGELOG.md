@@ -5,7 +5,8 @@ This file describes all changes in the project.
 ## 2026-12-20
 ---
 
-- A dictation with `SUPER + CTRL + D` pastes the text spoken so far at every pause of five seconds while the recording goes on, because nothing was visible until the whole dictation had been processed. Segments go only into the window the dictation started in; while another one has the focus they wait, and at stop the rest lands in the clipboard. `pauseSeconds` and `silenceThreshold` adjust the split per host (#83)
+- During a toggle dictation the card shows a bar with the seconds a pause must still last, and a message when the text is being processed, because nothing showed whether a silence had been noticed. The bar is an estimate from the waveform level; `quietLevel` adjusts it per host and has to fit `silenceThreshold` and the new option `micSensitivity` (#84)
+- A dictation with `SUPER + CTRL + D` pastes the text spoken so far at every pause of three seconds while the recording goes on, because nothing was visible until the whole dictation had been processed. Segments go only into the window the dictation started in; while another one has the focus they wait, and at stop the rest lands in the clipboard. `pauseSeconds` and `silenceThreshold` adjust the split per host (#83)
   - The preview window for long texts is gone, since the text in it could not be edited. Claude Code therefore collapses a single paste over 800 characters or three lines to a placeholder again
   - `maxSeconds` now ends a forgotten recording like a stop press and delivers the rest instead of dropping it. A hold recording is still dropped
 

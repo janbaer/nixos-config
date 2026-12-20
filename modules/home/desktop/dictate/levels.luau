@@ -1,8 +1,7 @@
 local bars = 16
-local maxLevel = 100
 local idleBar = 4
 
-local shared = {}
+local shared = { maxLevel = 100 }
 
 function shared.silence()
   return table.create(bars, 0)
@@ -16,7 +15,7 @@ function shared.parse(line)
   local loudest = 0
   for value in string.gmatch(line, "%d+") do
     index += 1
-    levels[index] = tonumber(value) / maxLevel
+    levels[index] = tonumber(value) / shared.maxLevel
     loudest = math.max(loudest, levels[index])
   end
   return levels, loudest

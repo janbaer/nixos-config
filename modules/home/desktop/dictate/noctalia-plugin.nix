@@ -2,6 +2,8 @@
   lib,
   pkgs,
   id,
+  quietLevel,
+  micSensitivity,
 }:
 let
   # `bars` and `ascii_max_range` must match levels.luau.
@@ -46,7 +48,7 @@ in
   "dictation-status/plugin.toml" = pkgs.writeText "plugin.toml" ''
     id = "${id}"
     name = "Dictation status"
-    version = "1.3.0"
+    version = "1.4.0"
     plugin_api = 52
     author = "jan"
     description = "Shows whether dictation is idle, recording or processing, and when Claude reads aloud."
@@ -80,11 +82,15 @@ in
   "dictation-status/status.luau" = ./status.luau;
   "dictation-status/overlay.luau" = ./overlay.luau;
   "dictation-status/levels.luau" = ./levels.luau;
+  "dictation-status/pause.luau" = ./pause.luau;
+  "dictation-status/settings.luau" = pkgs.writeText "settings.luau" ''
+    return { quietLevel = ${toString quietLevel} }
+  '';
   "dictation-status/speech.luau" = ./speech.luau;
   "dictation-status/speech" = ./speech;
   "dictation-status/mic-levels" = levels {
     source = "auto_input";
-    sensitivity = 1000;
+    sensitivity = micSensitivity;
   };
   # Speech at the default output is louder than at the microphone.
   "dictation-status/output-levels" = levels {

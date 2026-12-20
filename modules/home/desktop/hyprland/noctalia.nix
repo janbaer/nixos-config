@@ -91,6 +91,7 @@ let
   dictationPlugin = import ../dictate/noctalia-plugin.nix {
     inherit lib pkgs;
     id = dictationPluginId;
+    inherit (config.modules.desktop.dictate) quietLevel micSensitivity;
   };
 
   # A path plugin source: Noctalia scans <dir>/<plugin>/plugin.toml and treats the

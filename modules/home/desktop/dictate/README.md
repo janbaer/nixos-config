@@ -23,9 +23,10 @@ With `End` the text is pasted once, after the release.
 | `dictate.sh` | The script. |
 | `status.luau` | The bar widget. See [Status widget](#status-widget). |
 | `overlay.luau` | The overlay with the voice waveform. See [Overlay](#overlay). |
+| `pause.luau` | When the overlay shows the pause bar or the message after a split. See [Pause bar](#pause-bar). |
 | `speech.luau`, `speech/` | The card shown while Claude reads an answer aloud, and its images. See [Speech card](#speech-card). |
 | `levels.luau` | What both cards share: reading the levels and drawing the waveform. |
-| `noctalia-plugin.nix` | The Noctalia plugin with all three, and the `cava` setup for the levels of the microphone and the output. |
+| `noctalia-plugin.nix` | The Noctalia plugin with all three, the `cava` setup for the levels of the microphone and the output, and the generated `settings.luau` with `quietLevel`. |
 | `hosts/common/variables.nix` | The `dictation` block: models, speech keyterms, providers and hold delay. |
 | `~/.config/dictate/vocabulary.txt` | Short-lived proper nouns for the cleanup prompt. Read at runtime. |
 | `bench/` | Benchmark: reference texts, recordings, baseline. See [Benchmark](#benchmark). |
@@ -61,8 +62,10 @@ cleanup model was used for days without anyone noticing.
 | `gopassPath` | `cloud/openrouter/stt` | gopass entry with the OpenRouter API key. |
 | `stopDelay` | `0.8` | Seconds to keep recording after the stop press, so the last word is captured. |
 | `maxSeconds` | `600` | Hard cap for one whole recording. |
-| `pauseSeconds` | `5` | Length of a speech pause that ends a segment. |
+| `pauseSeconds` | `3` | Length of a speech pause that ends a segment. |
 | `silenceThreshold` | `0.3` | Level in percent below which audio is silence. See [Segments](#segments). |
+| `quietLevel` | `5` | Waveform level (0 to 100) up to which the card counts a pause. See [Pause bar](#pause-bar). |
+| `micSensitivity` | `1000` | Sensitivity of the waveform on the dictation card, in percent. See [Pause bar](#pause-bar). |
 | `terminalClasses` | `com.mitchellh.ghostty` | Window classes that paste with Ctrl+Shift+V. |
 | `restoreDelay` | `0.5` | Seconds to wait after the paste before the old clipboard is restored. |
 | `cleanupPrompt` | see module | System prompt for the cleanup model. |
@@ -189,7 +192,8 @@ dictate-bench run --update-baseline    # also write the result as the new baseli
   baseline run, however wide the baseline range is.
 
 Tests: `python -m unittest` in `bench/`, from the dev shell. They cover the
-overlay and the status widget too, with the marker line taken from `dictate.sh`.
+overlay and the status widget too, with the marker line taken from `dictate.sh`
+and the command line and segment files of `rec` from a real run of it.
 The dictation itself runs with real sox on synthetic audio. sox must not be
 started under the name `rec` there: it then opens the microphone, whatever its
 input is.
@@ -242,7 +246,8 @@ input is.
   became a segment of its own, at 0.3 % it did not. sox drops what lies below
   the threshold around a pause and before a stop, so a value that is too high
   cuts soft word endings, and with one that is too low the noise of the room
-  prevents the split. Another microphone needs its own value.
+  prevents the split. Another microphone needs its own value, and then also its
+  own `quietLevel`, see [Pause bar](#pause-bar).
 - **No `-l` for the `silence` effect**, although it would keep the soft end of a
   word. sox then adds up all silence since the last split and cuts in the middle
   of speech once the short gaps between the words reach `pauseSeconds`.
@@ -308,11 +313,50 @@ it and it never takes the focus, so the text still lands in the right window.
 
 - The waveform is the real microphone level, from a second capture with `cava`.
   A flat line during a recording means that nothing reaches the microphone.
-- If it is too high or too low, change `sensitivity` of `mic-levels` in
-  `noctalia-plugin.nix`. The value was set with the recordings in `bench/audio`.
+- If it is too high or too low, change `micSensitivity`, see
+  [Pause bar](#pause-bar). The default was set with the recordings in
+  `bench/audio`.
 - The animation during the processing is decoration, the microphone is closed.
 - The blur behind the card is a Hyprland layer rule in
   `../hyprland/hyprland.nix`. It covers both cards.
+
+### Pause bar
+
+In toggle mode the card shows what a pause does. Hold mode has neither the bar
+nor the message.
+
+| Display | Condition |
+| --- | --- |
+| Bar with the seconds left | Quiet for about 1.5 s after speech. Ends with new speech, or 2 s after it ran empty without a split. |
+| "Ich bereite den Text auf …", "Du kannst weitersprechen." | sox started a new segment file. For 2 s or until new speech. |
+| Waveform | Otherwise, also in a pause before the first speech or directly after a split. |
+
+- **The bar is an estimate, the message is not.** The bar counts the time in
+  which the `cava` level stays at or below `quietLevel`, sox counts with
+  `silenceThreshold`. `cava` turned quiet 0.25 to 0.55 s after sox in the
+  recordings of `bench/audio`, so the bar subtracts 0.4 s.
+- The mode, `pauseSeconds` and the pid in the names of the segment files come
+  from the command line of `rec`. So the pause is set only in the module, and
+  files of an earlier dictation are not mistaken for a split.
+- **Choosing `quietLevel`.** It does not follow `silenceThreshold`. A host that
+  changes one of the two, the microphone or `micSensitivity` has to check the
+  other. Steady noise of 0.1 % gives a level of about 2, 0.2 % about 5 and 0.3 %
+  about 7. Set it just above the level of the silent room: with a value that is
+  too low the bar never appears or keeps starting again, with one that is too
+  high it appears during soft speech.
+- `jabasoft-tx` still has the default, and its `cava` level is not measured yet.
+  With a background of 0.18 % on average and 0.87 % at peak, 5 is probably too
+  low there.
+
+Limitations:
+
+- sox hears hum below 120 Hz, `cava` hardly does. The bar can run empty without
+  a split then.
+- Typing or a click in a pause can restart the bar and not the count of sox, or
+  the other way round. The card can also take it for speech and show a bar that
+  ends without a split.
+- The message does not say that text was inserted: a split can follow mere
+  noise, and the text waits while another window has the focus.
 
 ### Speech card
 
