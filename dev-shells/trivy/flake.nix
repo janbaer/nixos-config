@@ -8,9 +8,9 @@
       systems = [ "x86_64-linux" "aarch64-darwin" "x86_64-darwin" ];
       forAllSystems = nixpkgs.lib.genAttrs systems;
 
-      version = "0.76.2";
-      hash = "sha256-yG7YCGPxSBjtPwvqOZURqPChzcHKG7q63XAgdA8QfQA=";
-      vendorHash = "sha256-qF280cc4PfdcVW37ddC6AmQp/FZfYrQFau8w3D2IAb0=";
+      version = "0.77.0";
+      hash = "sha256-ukyrvDvjTu9SZeP9dAX0EVPy/xwpcwg5mf5Os0Jzyi0=";
+      vendorHash = "sha256-khUhBngLiZwt1/BAe/55hodjbkRzvdued6FHdB6+uF8=";
       # hash = nixpkgs.lib.fakeHash;
       # vendorHash = nixpkgs.lib.fakeHash;
     in
