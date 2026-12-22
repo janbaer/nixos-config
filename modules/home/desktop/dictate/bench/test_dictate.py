@@ -51,8 +51,8 @@ if [ -e "$STUB/press" ]; then mv "$STUB/press" "$STUB/modifier"; fi""",
       cat "$STUB/stt-$block" 2>/dev/null || echo "{\\"text\\":\\"raw $block\\"}"
       ;;
     '{'*)
-      jq -c .messages <<<"$arg" >>"$STUB/cleanups"
-      raw="$(jq -r '.messages[1].content' <<<"$arg")"
+      gojq -c .messages <<<"$arg" >>"$STUB/cleanups"
+      raw="$(gojq -r '.messages[1].content' <<<"$arg")"
       while [ -e "$STUB/${raw// /-}.wait" ]; do sleep 0.02; done
       cat "$STUB/${raw// /-}" 2>/dev/null || echo "{\\"choices\\":[{\\"message\\":{\\"content\\":\\"Text ${raw#raw }\\"}}]}"
       ;;
@@ -121,6 +121,7 @@ class DictateTest(unittest.TestCase):
         self.env |= {
             "XDG_RUNTIME_DIR": str(self.dir),
             "XDG_CONFIG_HOME": str(self.dir),
+            "XDG_STATE_HOME": str(self.dir),
             "PATH": f"{self.dir}:{os.environ['PATH']}",
             "STUB": str(self.dir),
             "DICTATE_DEBUG": "0",

@@ -44,10 +44,26 @@ debug() {
 
 now() { date +%s%3N; }
 
+# One line per recorded segment in the state directory, which survives reboots.
+record() {
+  local dir="${XDG_STATE_HOME:-$HOME/.local/state}/dictate"
+  mkdir -p "$dir" 2>/dev/null || return 0
+  # shellcheck disable=SC2016
+  gojq -nc --arg ts "$(date -Iseconds)" --arg outcome "$1" --arg stt "$DICTATE_SPEECH_MODEL" \
+    --arg configured "$DICTATE_CLEANUP_MODEL" --arg answered "$2" --arg error "$3" \
+    --argjson stt_ms "$((t_cleanup - t_stt))" --argjson cleanup_ms "$(($(now) - t_cleanup))" \
+    '{ts:$ts, outcome:$outcome, stt_model:$stt, cleanup_model:$configured,
+      answered_by:$answered, fallback:($answered != "" and $answered != $configured),
+      stt_ms:$stt_ms,
+      cleanup_ms:(if $outcome == "stt_error" or $outcome == "empty" then null else $cleanup_ms end),
+      error:(if $error == "" then null else $error end)}' \
+    >>"$dir/outcomes.jsonl" 2>/dev/null || true
+}
+
 # Prints the API error of an OpenRouter response, or nothing if it has none.
 api_error() {
   [ -n "$1" ] || { echo "<no response>"; return; }
-  jq -r '.error // empty | "\(.code) \(.metadata.raw // .message)"' <<<"$1" 2>/dev/null || printf '%s' "$1"
+  gojq -r '.error // empty | "\(.code) \(.metadata.raw // .message)"' <<<"$1" 2>/dev/null || printf '%s' "$1"
 }
 
 # Sets text and response.
@@ -67,7 +83,7 @@ transcribe() {
     -F "file=@$1" \
     -F "model=$DICTATE_SPEECH_MODEL" \
     "${keyterms[@]}" 2>&1)" || true
-  text="$(jq -r '.text // empty' <<<"$response" 2>/dev/null)" || text=""
+  text="$(gojq -r '.text // empty' <<<"$response" 2>/dev/null)" || text=""
 }
 
 # Sets cleaned, response, ratio and rejected, and text when the cleanup is accepted.
@@ -79,7 +95,7 @@ clean_up() {
   # An order, not `only`: OpenRouter applies it to every model in `models`, and
   # `only` would make the fallback models unreachable.
   # shellcheck disable=SC2016
-  body="$(jq -n --arg m "$DICTATE_CLEANUP_MODEL" --arg fb "$DICTATE_CLEANUP_FALLBACK_MODELS" \
+  body="$(gojq -n --arg m "$DICTATE_CLEANUP_MODEL" --arg fb "$DICTATE_CLEANUP_FALLBACK_MODELS" \
     --arg p "$DICTATE_CLEANUP_PROVIDERS" --arg sys "$system" --arg u "$text" \
     'def lines: split("\n") | map(select(length > 0));
      {models:([$m] + ($fb | lines)),
@@ -89,7 +105,7 @@ clean_up() {
   response="$(curl -sS --max-time 30 https://openrouter.ai/api/v1/chat/completions \
     -H "Authorization: Bearer $key" -H "Content-Type: application/json" \
     -d "$body" 2>&1)" || true
-  cleaned="$(jq -r '.choices[0].message.content // empty' <<<"$response" 2>/dev/null)" || cleaned=""
+  cleaned="$(gojq -r '.choices[0].message.content // empty' <<<"$response" 2>/dev/null)" || cleaned=""
   rejected=0
   # A cleanup far off the raw length is the model answering the dictation
   # instead of cleaning it. The raw transcript is pasted then.
@@ -158,28 +174,34 @@ case "$mode" in
       echo "dictate: could not read API key" >&2
       exit 1
     }
+    t_stt="$(now)"
     transcribe "$2"
+    t_cleanup="$(now)"
     raw="$text"
-    stt_model="$(jq -r '.model // empty' <<<"$response" 2>/dev/null)" || stt_model=""
+    stt_model="$(gojq -r '.model // empty' <<<"$response" 2>/dev/null)" || stt_model=""
     cleaned=""
     rejected=0
     model=""
     error=""
+    t_end="$t_cleanup"
     if [ -z "$raw" ]; then
       error="$(api_error "$response")"
     else
       clean_up
-      model="$(jq -r '.model // empty' <<<"$response" 2>/dev/null)" || model=""
+      t_end="$(now)"
+      model="$(gojq -r '.model // empty' <<<"$response" 2>/dev/null)" || model=""
       if [ -z "$cleaned" ]; then
         error="$(api_error "$response")"
       fi
     fi
     # shellcheck disable=SC2016
-    jq -n --arg raw "$raw" --arg cleaned "$cleaned" --arg final "$text" --arg model "$model" \
+    gojq -n --arg raw "$raw" --arg cleaned "$cleaned" --arg final "$text" --arg model "$model" \
       --arg stt_model "$stt_model" --arg rejected "$rejected" --arg error "$error" \
+      --argjson stt_ms "$((t_cleanup - t_stt))" --argjson cleanup_ms "$((t_end - t_cleanup))" \
       '{raw:$raw, cleaned:$cleaned, final:$final, model:$model,
         stt_model:(if $stt_model == "" then null else $stt_model end),
-        rejected:($rejected == "1"), error:(if $error == "" then null else $error end)}'
+        rejected:($rejected == "1"), error:(if $error == "" then null else $error end),
+        stt_ms:$stt_ms, cleanup_ms:$cleanup_ms}'
     exit 0
     ;;
 esac
@@ -244,7 +266,7 @@ follows_earlier() {
 }
 
 focused() {
-  [ -n "$address" ] && [ "$(hyprctl activewindow -j 2>/dev/null | jq -r '.address // empty')" = "$address" ]
+  [ -n "$address" ] && [ "$(hyprctl activewindow -j 2>/dev/null | gojq -r '.address // empty')" = "$address" ]
 }
 
 # Hyprland merges the modifiers of all keyboards, so a SUPER still held from
@@ -282,16 +304,27 @@ process_segment() {
   if [[ "$text" != *[![:space:]]* ]]; then
     error="$(api_error "$response")"
     if [ -n "$error" ]; then
+      record stt_error "" "$error"
       debug "error   : $error"
       reported=1
       notify "Dictate: transcription failed" 5000
+    else
+      record empty "" ""
     fi
     return
   fi
 
   clean_up
+  answered="$(gojq -r '.model // empty' <<<"$response" 2>/dev/null)" || answered=""
+  if [ -z "$cleaned" ]; then
+    record cleanup_error "$answered" "$(api_error "$response")"
+  elif [ "$rejected" = 1 ]; then
+    record rejected "$answered" ""
+  else
+    record ok "$answered" ""
+  fi
   if [ "$DICTATE_DEBUG" = 1 ]; then
-    debug "model   : $(jq -r '.model // "?"' <<<"$response" 2>/dev/null || echo '?')"
+    debug "model   : $(gojq -r '.model // "?"' <<<"$response" 2>/dev/null || echo '?')"
   fi
   debug "cleaned : $cleaned"
   if [ -z "$cleaned" ]; then
@@ -393,8 +426,8 @@ flock -u 9
 { timeout "$DICTATE_MAX_SECONDS" tail --pid="$rec_pid" -f /dev/null || kill -INT "$rec_pid"; } 2>/dev/null &
 
 window="$(hyprctl activewindow -j 2>/dev/null)" || window=""
-address="$(jq -r '.address // empty' <<<"$window" 2>/dev/null)" || address=""
-class="$(jq -r '.class // empty' <<<"$window" 2>/dev/null)" || class=""
+address="$(gojq -r '.address // empty' <<<"$window" 2>/dev/null)" || address=""
+class="$(gojq -r '.class // empty' <<<"$window" 2>/dev/null)" || class=""
 
 key=""
 pending=""
@@ -405,7 +438,7 @@ reported=0
 capturing=0
 for _ in $(seq 1 100); do
   # A stop press during the wait removes the pidfile.
-  if ! own_pidfile || pw-dump 2>/dev/null | jq -e '.[] | select(.info.props."node.name" == "alsa_capture.sox" and .info.state == "running")' >/dev/null 2>&1; then
+  if ! own_pidfile || pw-dump 2>/dev/null | gojq -e '.[] | select(.info.props."node.name" == "alsa_capture.sox" and .info.state == "running")' >/dev/null 2>&1; then
     capturing=1
     break
   fi

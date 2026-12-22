@@ -7,6 +7,7 @@ See ../README.md, section Benchmark.
 import argparse
 import hashlib
 import json
+import math
 import os
 import signal
 import socket
@@ -68,6 +69,18 @@ def summarize(values):
         "spread": max(values) - min(values),
         "min": min(values),
         "max": max(values),
+    }
+
+
+def latency(runs):
+    runs = [r for r in runs if not r["error"] and r["raw"] and r["cleaned"]]
+    totals = sorted(r["stt_ms"] + r["cleanup_ms"] for r in runs)
+    if not totals:
+        return None
+    return {
+        "total_ms": {"median": statistics.median(totals), "p90": totals[math.ceil(0.9 * len(totals)) - 1]},
+        "stt_ms": statistics.median(r["stt_ms"] for r in runs),
+        "cleanup_ms": statistics.median(r["cleanup_ms"] for r in runs),
     }
 
 
@@ -297,6 +310,7 @@ def cmd_run(args):
             runs.append(dictate_file(config, audio))
         result["texts"][text_id] = {"runs": runs, "score": score(text, runs)}
 
+    result["latency"] = latency([run for entry in result["texts"].values() for run in entry["runs"]])
     RESULTS.mkdir(exist_ok=True)
     path = RESULTS / f"{datetime.now():%Y%m%d-%H%M%S}.json"
     dump(path, result)
@@ -304,6 +318,10 @@ def cmd_run(args):
     baseline = json.loads(BASELINE.read_text(encoding="utf-8")) if BASELINE.exists() else None
     text, _ = report(result, baseline)
     print(text)
+    lat = result["latency"]
+    if lat:
+        print(f"Latency ms: total median {lat['total_ms']['median']:.0f}, p90 {lat['total_ms']['p90']:.0f} "
+              f"(stt median {lat['stt_ms']:.0f}, cleanup median {lat['cleanup_ms']:.0f})")
     print(f"Result: {path.relative_to(REPO)}")
     if args.update_baseline:
         if len(result["texts"]) < len(ids):

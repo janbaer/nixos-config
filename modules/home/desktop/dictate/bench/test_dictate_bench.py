@@ -76,6 +76,18 @@ class Noise(unittest.TestCase):
         self.assertTrue(b.changed(s(1.0), s(4 / 7, 5 / 7)))
 
 
+class Latency(unittest.TestCase):
+    def test_runs_without_transcript_or_cleanup_are_left_out(self):
+        done = {"error": None, "raw": "a", "cleaned": "a", "stt_ms": 800, "cleanup_ms": 300}
+        empty_raw = {"error": None, "raw": "", "cleaned": "", "stt_ms": 800, "cleanup_ms": 0}
+        empty_cleanup = {"error": None, "raw": "a", "cleaned": "", "stt_ms": 800, "cleanup_ms": 0}
+        failed = {"error": "429", "raw": "a", "cleaned": "", "stt_ms": 1, "cleanup_ms": 0}
+        lat = b.latency([done, empty_raw, empty_cleanup, failed])
+        self.assertEqual(lat["stt_ms"], 800)
+        self.assertEqual(lat["total_ms"]["median"], 1100)
+        self.assertIsNone(b.latency([empty_raw, failed]))
+
+
 class Report(unittest.TestCase):
     def test_same_result_twice_marks_nothing(self):
         run = result({"01": (s(1.0), s(0.05, 0.07)), "02": (s(0.5, 0.75), s(0.1))})
