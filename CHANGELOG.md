@@ -2,6 +2,11 @@
 
 This file describes all changes in the project.
 
+## 2026-12-22
+---
+
+- Each dictation appends one line to `~/.local/state/dictate/outcomes.jsonl` with the outcome, the configured and the answering cleanup model, whether a fallback answered, and the speech-to-text and cleanup durations, because a model switch could not be judged on speed or on how often the fallback is needed. `dictate-bench run` prints the median and p90 latency (#87)
+
 ## 2026-12-20
 ---
 
