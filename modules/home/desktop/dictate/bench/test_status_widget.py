@@ -9,18 +9,18 @@ from luau_script import DICTATE, lua, run
 SHIM = """
 local files = {%s}
 local names = {%s}
-local bar = {overlay = "hidden", speech = "hidden"}
+local bar = {overlay = "hidden", window = "none"}
 local noctalia = {
   getenv = function() return "/run" end,
   readFile = function(path) return files[path] end,
   listDir = function() return names end,
+  pluginDir = function() return "" end,
+  focusedOutputName = function() return "DP-1" end,
   setUpdateInterval = function() end,
+  runAsync = function(argv) bar.window = table.concat(argv, " ") end,
   state = { set = function(_, value) bar.published = value end },
   layer = {
-    show = function(id)
-      bar[id] = "shown"
-      bar.both = bar.both or bar.overlay == bar.speech
-    end,
+    show = function(id) bar[id] = "shown" end,
     hide = function(id) bar[id] = "hidden" end,
   },
 }
@@ -102,46 +102,31 @@ class StatusWidget(unittest.TestCase):
 
     speaking = {"claude-speak.pid": "30\n"}
     speak = {"30/cmdline": "bash\0/mods/speak/hooks/speak.sh\0de\0"}
-    cards = 'bar.overlay .. "|" .. bar.speech .. "|" .. bar.published'
+    cards = 'bar.overlay .. "|" .. bar.window .. "|" .. bar.published'
 
-    def test_speech_shows_its_card_and_leaves_the_bar_idle(self):
+    def test_speech_opens_its_window_and_leaves_the_bar_idle(self):
         state = widget(self.speaking, self.speak, result=self.cards)
-        self.assertEqual(state, ("Dictation idle", "", "hidden", "shown", "speech:30"))
+        self.assertEqual(state, ("Dictation idle", "", "hidden", "/speech-window 30 DP-1", "speech"))
 
     def test_stale_speech_pidfile_is_idle(self):
         for proc in ({}, {"30/cmdline": "bash\0other.sh\0"}):
             state = widget(self.speaking, proc, result=self.cards)
-            self.assertEqual(state, ("Dictation idle", "", "hidden", "hidden", "idle"))
+            self.assertEqual(state, ("Dictation idle", "", "hidden", "none", "idle"))
 
     def test_dictation_wins_over_speech(self):
         state = widget(self.recording | self.speaking, self.rec | self.speak, result=self.cards)
-        self.assertEqual(state, ("Dictation recording", "12s", "shown", "hidden", "10"))
+        self.assertEqual(state, ("Dictation recording", "12s", "shown", "none", "10"))
 
     def test_processing_wins_over_speech(self):
         state = widget(
             {"dictate.20.busy": "7000\n"} | self.speaking, {"20/stat": stat(20, 7000)} | self.speak, result=self.cards
         )
-        self.assertEqual(state, ("Dictation processing", "", "shown", "hidden", "processing"))
+        self.assertEqual(state, ("Dictation processing", "", "shown", "none", "processing"))
 
-    def test_speech_card_returns_after_the_dictation(self):
+    def test_speech_window_opens_after_the_dictation(self):
         ended = 'files["/run/dictate.pid"] = nil update()'
         state = widget(self.recording | self.speaking, self.rec | self.speak, ended, self.cards)
-        self.assertEqual(state, ("Dictation idle", "", "hidden", "shown", "speech:30"))
-
-    def test_cards_never_overlap_when_a_dictation_takes_over(self):
-        takeover = """
-        local pidfile = files["/run/dictate.pid"]
-        files["/run/dictate.pid"] = nil update()
-        files["/run/dictate.pid"] = pidfile update()
-        files["/run/dictate.pid"] = nil update()
-        """
-        state = widget(self.recording | self.speaking, self.rec | self.speak, takeover, "tostring(bar.both)")
-        self.assertEqual(state, ("Dictation idle", "", "false"))
-
-    def test_speech_card_closes_at_the_end(self):
-        ended = 'files["/run/claude-speak.pid"] = nil update()'
-        state = widget(self.speaking, self.speak, ended, self.cards)
-        self.assertEqual(state, ("Dictation idle", "", "hidden", "hidden", "idle"))
+        self.assertEqual(state, ("Dictation idle", "", "hidden", "/speech-window 30 DP-1", "speech"))
 
 
 if __name__ == "__main__":

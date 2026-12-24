@@ -6,12 +6,11 @@ end
 -- The red is fixed, because "error" is a pale pink in dark wallpaper themes.
 local looks = {
   idle = { glyph = "microphone", color = "on_surface_variant", tooltip = "Dictation idle" },
-  recording = { glyph = "microphone", color = "#f44336", tooltip = "Dictation recording", card = "overlay" },
-  processing = { glyph = "loader-2", color = "primary", tooltip = "Dictation processing", card = "overlay" },
+  recording = { glyph = "microphone", color = "#f44336", tooltip = "Dictation recording", card = true },
+  processing = { glyph = "loader-2", color = "primary", tooltip = "Dictation processing", card = true },
 }
 -- The bar shows only the dictation.
-looks.speech = table.clone(looks.idle)
-looks.speech.card = "speech"
+looks.speech = looks.idle
 local shown = nil
 
 local function read(path)
@@ -67,32 +66,33 @@ local function speechPid()
 end
 
 function update()
-  -- The pidfile first: dictate.sh writes the marker before it removes it.
-  local seconds, pid = recordingSeconds()
+  -- The speech first: dictate.sh writes its marker before it looks for one to
+  -- end. The other way round, a speech it has just missed could get a window.
   local speech = speechPid()
+  -- Then the pidfile: dictate.sh writes the marker before it removes it.
+  local seconds, pid = recordingSeconds()
   local state = if seconds then "recording" elseif isProcessing() then "processing" elseif speech then "speech" else "idle"
   barWidget.setText(if seconds then seconds .. "s" else "")
-  -- The pid, because a quick restart between two polls is a new recording. The
-  -- prefix, because a bare pid makes the overlay open the microphone.
-  local published = pid or (if state == "speech" then "speech:" .. speech else state)
-  if published ~= shown then
-    shown = published
+  -- The pid, because a quick restart between two polls is a new recording or a
+  -- new speech.
+  local current = pid or (if state == "speech" then speech else state)
+  if current ~= shown then
+    shown = current
     barWidget.setGlyph(looks[state].glyph)
     barWidget.setGlyphColor(looks[state].color)
     barWidget.setTooltip(looks[state].tooltip)
-    noctalia.state.set("state", published)
-    -- Hiding a card ends its level capture, so that comes before the next one.
-    local card = looks[state].card
-    for _, id in { "overlay", "speech" } do
-      if id ~= card then
-        noctalia.layer.hide(id)
-      end
+    noctalia.state.set("state", pid or state)
+    if looks[state].card then
+      noctalia.layer.show("overlay")
+    else
+      noctalia.layer.hide("overlay")
     end
-    if card then
-      noctalia.layer.show(card)
+    -- The window closes with the speech, and a dictation ends the speech.
+    if state == "speech" then
+      noctalia.runAsync({ noctalia.pluginDir() .. "/speech-window", speech, noctalia.focusedOutputName() or "" })
     end
   end
 end
 
 update()
-noctalia.setUpdateInterval(500)
+noctalia.setUpdateInterval(250)

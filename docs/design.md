@@ -102,6 +102,16 @@ A toggle recording that reaches `maxSeconds` ends as after a stop press and its 
 
 Satisfies: R5 · Origin: #83 · Date: 2026-12-20
 
+## Dictation: the talking portrait is a Quickshell window, not a Noctalia card
+
+While Claude reads aloud, `status.luau` starts a separate Quickshell window (`modules/home/desktop/dictate/speech/`) that lives only as long as the speech.
+
+- **Why not Noctalia.** Moving the mouth and the eyes with Noctalia images was tried and looked jittery, and its plugin API has no custom shader. A permanent second shell would be too much for this one window.
+- **One window with several bars.** The bars run `status.luau` on parallel threads, so a check in `noctalia.state` can race. The launcher takes a `flock` on `claude-speak.pid`, which is a new file for each speech. `qs --no-duplicate` would swallow a speech that starts while the last window still closes. A Noctalia `[[service]]` runs only once and would need no lock, but the widget would have to be split for it.
+- **No close command.** The window ends with the pid of the speech. This relies on `dictate.sh` ending the speech whenever a dictation starts.
+
+Satisfies: R4 · Origin: #88 · Date: 2026-12-24
+
 ## WebDAV mounts in one module (`modules/nixos/webdav-mounts.nix`)
 
 Every WebDAV mount is an entry in the `mounts` list of one module, switched per host with `modules.webdav-mounts.<name>.enable`. The module owns autofs, davfs2, the `davfs2` group and the `davfs2-secrets` secret, and renders one map file from the enabled entries.

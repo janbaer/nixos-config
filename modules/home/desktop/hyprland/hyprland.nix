@@ -234,7 +234,7 @@ in
       layer_rule = [
         {
           name = "dictation-overlay-rule";
-          match.namespace = "^noctalia-plugin:jan/dictation-status:.*$";
+          match.namespace = "^(noctalia-plugin:jan/dictation-status:.*|speech-portrait)$";
           blur = true;
           ignore_alpha = 0.3;
         }

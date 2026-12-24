@@ -2,6 +2,11 @@
 
 This file describes all changes in the project.
 
+## 2026-12-24
+---
+
+- While Claude reads an answer aloud, a talking portrait replaces the speech card: the eyes open with the first sound, the mouth follows the output and closes in pauses. It is a Quickshell window that runs only during the speech (#88)
+
 ## 2026-12-22
 ---
 

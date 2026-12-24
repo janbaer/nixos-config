@@ -12,6 +12,7 @@ Declarative configuration for Jan's private NixOS machines, all for the user `ja
 - Home Manager is a NixOS module, not a standalone installation.
 - agenix for secrets.
 - Desktop: Hyprland with Noctalia, started by UWSM. UWSM owns `graphical-session.target`; Home Manager's Hyprland systemd integration stays off, because since 26.11 its `hyprland-session.target` stops that target and ends the session. User services for the desktop hang on `graphical-session.target`. The `noctalia` flake tag must stay in step with `pkgs.noctalia`; an assertion fails the evaluation when they differ.
+- Quickshell only for the talking portrait while Claude reads aloud. It is started per speech and is not a second shell, see `docs/design.md`.
 - Container runtime: Podman with `dockerCompat`, not Docker.
 
 ## Architecture

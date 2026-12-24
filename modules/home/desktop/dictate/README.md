@@ -24,9 +24,10 @@ With `End` the text is pasted once, after the release.
 | `status.luau` | The bar widget. See [Status widget](#status-widget). |
 | `overlay.luau` | The overlay with the voice waveform. See [Overlay](#overlay). |
 | `pause.luau` | When the overlay shows the pause bar or the message after a split. See [Pause bar](#pause-bar). |
-| `speech.luau`, `speech/` | The card shown while Claude reads an answer aloud, and its images. See [Speech card](#speech-card). |
-| `levels.luau` | What both cards share: reading the levels and drawing the waveform. |
-| `noctalia-plugin.nix` | The Noctalia plugin with all three, the `cava` setup for the levels of the microphone and the output, and the generated `settings.luau` with `quietLevel`. |
+| `levels.luau` | Reading the levels and drawing the waveform of the overlay. |
+| `speech/` | The Quickshell window with the talking portrait shown while Claude reads an answer aloud: `shell.qml`, the shader and the images. See [Speech window](#speech-window). |
+| `speech-window.sh` | Starts that window, once per speech. |
+| `noctalia-plugin.nix` | The Noctalia plugin with the widget and the overlay, the speech window with its compiled shader, the `cava` setup for the levels of the microphone and the output, and the generated `settings.luau` with `quietLevel`. |
 | `hosts/common/variables.nix` | The `dictation` block: models, speech keyterms, providers and hold delay. |
 | `~/.config/dictate/vocabulary.txt` | Short-lived proper nouns for the cleanup prompt. Read at runtime. |
 | `bench/` | Benchmark: reference texts, recordings, baseline. See [Benchmark](#benchmark). |
@@ -193,7 +194,9 @@ dictate-bench run --update-baseline    # also write the result as the new baseli
 
 Tests: `python -m unittest` in `bench/`, from the dev shell. They cover the
 overlay and the status widget too, with the marker line taken from `dictate.sh`
-and the command line and segment files of `rec` from a real run of it.
+and the command line and segment files of `rec` from a real run of it. The
+speech window is tested with two bars, the real `speech-window.sh` and a stub
+for Quickshell.
 The dictation itself runs with real sox on synthetic audio. sox must not be
 started under the name `rec` there: it then opens the microphone, whatever its
 input is.
@@ -287,7 +290,7 @@ Limitations:
 ### Status widget
 
 `status.luau` is the widget of the plugin `jan/dictation-status`, which
-`../hyprland/noctalia.nix` enables. It reads the state every 500 ms. The
+`../hyprland/noctalia.nix` enables. It reads the state every 250 ms. The
 script never calls `noctalia`, so no exit path has to report idle, and a
 Noctalia restart shows the right state at once. Recording wins over processing,
 whichever dictation it belongs to.
@@ -318,7 +321,7 @@ it and it never takes the focus, so the text still lands in the right window.
   `bench/audio`.
 - The animation during the processing is decoration, the microphone is closed.
 - The blur behind the card is a Hyprland layer rule in
-  `../hyprland/hyprland.nix`. It covers both cards.
+  `../hyprland/hyprland.nix`. It covers the speech window too.
 
 ### Pause bar
 
@@ -358,42 +361,51 @@ Limitations:
 - The message does not say that text was inserted: a split can follow mere
   noise, and the text waits while another window has the focus.
 
-### Speech card
+### Speech window
 
-While the Claude Code mod `speak` reads an answer aloud, the widget shows a card
-in the same place. The mod does not know about it: the widget reads
-`claude-speak.pid`, which `speak.sh` writes at the start and removes at the end.
-A pid whose command line does not contain `speak.sh` is stale and ignored.
+While the Claude Code mod `speak` reads an answer aloud, a talking portrait
+appears in the same place. It is a Quickshell window of its own (420x560), which
+runs only during the speech. The mod does not know about it: the widget reads
+`claude-speak.pid`, which `speak.sh` writes at the start and removes at the end,
+and starts the window on the focused output. A pid whose command line does not
+contain `speak.sh` is stale and ignored.
 
 | State | Condition | Display |
 | --- | --- | --- |
-| preparing | No sound yet, the speech is still fetched. | Dark arcs, gentle waveform as decoration |
-| speaking | From the first sound to the end of this speech, pauses included. | Waveform of the output, arcs light up with the volume |
+| preparing | No sound yet, the speech is still fetched. | Eyes closed, dark arcs, gentle waveform as decoration |
+| speaking | From the first sound to the end of this speech, pauses included. | Eyes open, the mouth, the arcs and the waveform follow the output. The mouth closes in pauses |
 
-- A dictation that records or is processed shows its own card instead. The bar
-  widget does not react to the speech.
+- One window per speech, although `status.luau` runs once per bar, and it ends
+  with the speech. How and why: "Dictation: the talking portrait" in
+  `docs/design.md`.
 - Starting a dictation ends the speech for good, so the microphone does not
-  record it. `dictate.sh` sends SIGTERM to the process group in
-  `claude-speak.pid`.
-- The waveform measures the default output, so music moves it too and ends
-  "preparing" at once. The volume and mute of the output do not change it.
-- If the waveform and the arcs move too much or too little, change `sensitivity`
-  of `output-levels` in `noctalia-plugin.nix`. The value was set with the
-  recordings in `bench/audio`, normalised to -1 dBFS.
-- It is a layer of its own, because a size set at runtime would stay for the
-  dictation card.
+  record it, and with the speech its window. `dictate.sh` sends SIGTERM to the
+  process group in `claude-speak.pid`. A speech that starts during a dictation
+  gets its window afterwards. The bar widget does not react to the speech.
+- The levels are those of the default output, so music moves the mouth too and
+  ends "preparing" at once. The volume and mute of the output do not change them.
+- If the portrait moves too much or too little, change `sensitivity` of
+  `outputLevels` in `noctalia-plugin.nix`. It belongs together with
+  `noise_reduction` there and the mouth formula in `step()` in `shell.qml`: all
+  three were set with the recordings in `bench/audio`, normalised to -1 dBFS.
+- The mouth follows the volume and the frequencies, not the words. It opens and
+  closes with the syllables, about 0.1 s behind the voice, but the shapes are a
+  guess and not lip-synchronous.
+- The shader `speech/portrait.frag` moves the mouth, the eyes and the head of a
+  still image. The build compiles it.
 
 `speak.sh` also writes `claude-speak.voice`: one line with the gender and the name
 of the voice, such as `male Charon`. It exists before the pidfile, is replaced
-atomically and is removed with it. `speech.luau` reads it on every frame and
-shows the matching figure and "Charon spricht …".
+atomically and is removed with it. The window reads it every 200 ms and shows the
+matching figure and "Charon spricht …".
 
 - A change within one speech, as in council mode, changes only the figure and the
-  name. The card stays "speaking" and starts no second level capture.
+  name.
 - Without a valid line the last voice of this speech stays. A speech that never
   had one shows the female figure and "Ich spreche …".
-- `figure-male.png` has the size of `figure.png`. Keep the two equal, or the
-  figure changes its size with the voice.
+- `figure-male.png` has the size of `figure.png`, and the shader expects it. The
+  positions of the mouth and the eyes are in `faces` in `shell.qml`. A new image
+  needs its own.
 
 ### Recording
 
