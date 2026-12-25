@@ -31,6 +31,9 @@
     zram.enable = true;
   };
 
+  # Temporary: Lumen prototype dev server, reached through Caddy
+  networking.firewall.allowedTCPPorts = [ 3010 ];
+
   services.flatpak.enable = true;
 
   system.stateVersion = "25.05";
