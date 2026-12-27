@@ -56,7 +56,7 @@ Speech-to-text uses `mistralai/voxtral-mini-transcribe-3-0` and sends `sttKeyter
 - The same recording sent twice to Transcribe 3: without keyterms Forgejo, HowCanI, Bun and n8n were all wrong, with keyterms all four were right (2026-11-29).
 - `~/.config/dictate/vocabulary.txt` stays with the cleanup prompt. Its ordinary-sounding words (byte, Buzz, Caddy) would bias the transcript.
 - Transcribe 3 costs $0.0035/min instead of $0.003/min.
-- The mishearing line in `cleanupPrompt` stays until some days of use show whether it is still needed.
+- The mishearing line in `cleanupPrompt` is gone: the keyterms made it unnecessary, and it made the cleanup rewrite a correct HowCanI to n8n (2026-12-27).
 - HowCanI stays in `sttKeyterms` although the speech model then also writes a spoken "how can I" as HowCanI (2026-11-29).
 
 Origin: #56 · Date: 2026-11-29

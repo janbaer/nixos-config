@@ -2,6 +2,11 @@
 
 This file describes all changes in the project.
 
+## 2026-12-27
+---
+
+- Dictation no longer turns HowCanI into n8n. The list of misheard names in the cleanup prompt made the model rewrite names the speech model had already got right, and the keyterms had made it unnecessary
+
 ## 2026-12-24
 ---
 

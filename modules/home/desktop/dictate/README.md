@@ -104,10 +104,10 @@ Rules for the list:
   `sttKeyterms` gets only names the speech model mishears on every dictation.
   With them, Forgejo, HowCanI, Bun and n8n come out right in the raw
   transcript. The cleanup still covers every name that is not in that list.
-- `cleanupPrompt` lists the observed wrong spellings of Forgejo and HowCanI,
-  because some of them ("for JU") do not resemble the name at all. Keep
-  ordinary phrases out of that list: with "for Geo" or "How Can I" in it, the
-  model turned "for you" into Forgejo and "how can I help" into "HowCanI help".
+- Do not list wrong spellings of names in `cleanupPrompt`. With such a list for
+  Forgejo, HowCanI, Bun and n8n, the model rewrote a correct HowCanI to n8n.
+  A name the speech model mishears on every dictation
+  goes into `sttKeyterms`.
 
 ## Debugging
 
