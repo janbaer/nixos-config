@@ -53,7 +53,7 @@
   sshMatchBlocks = { };
 
   dictation = {
-    sttModel = "mistralai/voxtral-mini-transcribe-3-0";
+    sttModel = "mistralai/voxtral-mini-transcribe-3-1";
     sttKeyterms = [ "Forgejo" "HowCanI" "Bun" "n8n" ];
     cleanupModel = "mistralai/mistral-small-2603";
 

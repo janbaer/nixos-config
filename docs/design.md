@@ -51,7 +51,7 @@ Tried in #36: Groq models for speech-to-text and cleanup through OpenRouter. Rev
 
 ## Dictation: Voxtral Mini Transcribe 3 with keyterms
 
-Speech-to-text uses `mistralai/voxtral-mini-transcribe-3-0` and sends `sttKeyterms` as `keyterms[]` (#56). Transcribe 3 was pinned once before in `dd64c45` (2026-10-28) and reverted in `1372b4a` (2026-10-30), because Mistral was overloaded at the time.
+Speech-to-text uses `mistralai/voxtral-mini-transcribe-3-1` and sends `sttKeyterms` as `keyterms[]` (#56). Transcribe 3 was pinned once before in `dd64c45` (2026-10-28) and reverted in `1372b4a` (2026-10-30), because Mistral was overloaded at the time.
 
 - The same recording sent twice to Transcribe 3: without keyterms Forgejo, HowCanI, Bun and n8n were all wrong, with keyterms all four were right (2026-11-29).
 - `~/.config/dictate/vocabulary.txt` stays with the cleanup prompt. Its ordinary-sounding words (byte, Buzz, Caddy) would bias the transcript.
@@ -91,6 +91,15 @@ Four candidates were run against the baseline (`mistralai/voxtral-mini-transcrib
 - A run is only comparable when the prompt hash matches. Whether every model received `keyterms[]` is not verified, and the responses name no STT model (`stt: ?`).
 
 Date: 2026-12-02
+
+## Dictation: Voxtral Mini 3.1, Cohere Transcribe 2 rejected
+
+Voxtral Mini 3.1 replaced 3.0. It takes the same keyterms at the same price, scored about the same on hits and slightly better on final WER (0.035 against 0.042).
+
+- `cohere/transcribe-2` and `cohere/transcribe-2-nano` answer `keyterms[]` with HTTP 400, and Cohere supports no custom vocabulary. Without keyterms they were level with Voxtral 3.0 without keyterms after the cleanup.
+- Cohere's `transcript_mode=clean` (filler removal) was not tried. The cleanup model already does that.
+
+Date: 2026-12-28
 
 ## Dictation: a toggle recording at `maxSeconds` is delivered, not dropped
 

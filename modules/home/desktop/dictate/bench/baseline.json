@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-27T14:01:09+01:00",
+  "date": "2026-12-28T14:20:28+01:00",
   "runs": 3,
   "identity": {
-    "stt_model": "mistralai/voxtral-mini-transcribe-3-0",
+    "stt_model": "mistralai/voxtral-mini-transcribe-3-1",
     "stt_keyterms": [
       "Forgejo",
       "HowCanI",
@@ -22,41 +22,55 @@
     "01-forgejo-review": {
       "runs": [
         {
-          "cleaned": "Ich habe heute Vormittag den Pull Request für den Diktat-Benchmark auf Forgejo geöffnet. Der Reviewer hat drei Punkte angemerkt, weil die Fehlerbehandlung im Skript noch nicht vollständig ist. Zwei davon habe ich direkt behoben, den dritten lasse ich bewusst so, da er nur einen Sonderfall betrifft, der in der Praxis kaum auftritt. Sobald die nächste Runde durch ist, merge ich den Branch und lösche ihn anschließend. Danach schaue ich mir noch an, warum gitleaks beim Push wieder grundlos angeschlagen hat.",
-          "cleanup_ms": 6339,
+          "cleaned": "Ich habe heute Vormittag den Pull-Request für den Diktat-Benchmark auf Forgejo geöffnet. Der Reviewer hat drei Punkte angemerkt, weil die Fehlerbehandlung im Skript noch nicht vollständig ist. Zwei davon habe ich direkt behoben, den dritten lasse ich bewusst so. Da er nur einen Sonderfall betrifft, der in der Praxis kaum auftritt. Sobald die nächste Runde durch ist, merge ich den Branch und lösche ihn anschließend. Danach schaue ich mir noch an, warum gitleaks beim Push wieder grundlos angeschlagen hat.",
+          "cleanup_ms": 3270,
           "error": null,
-          "final": "Ich habe heute Vormittag den Pull Request für den Diktat-Benchmark auf Forgejo geöffnet. Der Reviewer hat drei Punkte angemerkt, weil die Fehlerbehandlung im Skript noch nicht vollständig ist. Zwei davon habe ich direkt behoben, den dritten lasse ich bewusst so, da er nur einen Sonderfall betrifft, der in der Praxis kaum auftritt. Sobald die nächste Runde durch ist, merge ich den Branch und lösche ihn anschließend. Danach schaue ich mir noch an, warum gitleaks beim Push wieder grundlos angeschlagen hat.",
+          "final": "Ich habe heute Vormittag den Pull-Request für den Diktat-Benchmark auf Forgejo geöffnet. Der Reviewer hat drei Punkte angemerkt, weil die Fehlerbehandlung im Skript noch nicht vollständig ist. Zwei davon habe ich direkt behoben, den dritten lasse ich bewusst so. Da er nur einen Sonderfall betrifft, der in der Praxis kaum auftritt. Sobald die nächste Runde durch ist, merge ich den Branch und lösche ihn anschließend. Danach schaue ich mir noch an, warum gitleaks beim Push wieder grundlos angeschlagen hat.",
           "model": "mistralai/mistral-small-2603",
-          "raw": "Ich habe heute Vormittag den Pull Request für den Diktat Benchmark auf Forgejo geöffnet. Der Reviewer hat drei Punkte angemerkt, weil die Fehlerbehandlung im Skript noch nicht vollständig ist. Zwei davon habe ich direkt behoben, den dritten lasse ich bewusst so, da er nur einen Sonderfall betrifft, der in der Praxis kaum auftritt. Sobald die nächste Runde durch ist, merge ich den Branch und lösche ihn anschließend. Danach schaue ich mir noch an, warum GitLeaks beim Push wieder grundlos angeschlagen hat.",
+          "raw": "Ich habe heute Vormittag den Pull-Request für den Diktat-Benchmark auf Forgejo geöffnet. Der Reviewer hat drei Punkte angemerkt, weil die Fehlerbehandlung im Skript noch nicht vollständig ist. Zwei davon habe ich direkt behoben, den dritten lasse ich bewusst so. Da er nur einen Sonderfall betrifft, der in der Praxis kaum auftritt. Sobald die nächste Runde durch ist, merge ich den Branch und lösche ihn anschließend. Danach schaue ich mir noch an, warum GitLeaks beim Push wieder grundlos angeschlagen hat.",
           "rejected": false,
           "stt_model": null,
-          "stt_ms": 1234
+          "stt_ms": 1472
         },
         {
-          "cleaned": "Ich habe heute Vormittag den Pull Request für den Diktat-Benchmark auf Forgejo geöffnet. Der Reviewer hat drei Punkte angemerkt, weil die Fehlerbehandlung im Skript noch nicht vollständig ist. Zwei davon habe ich direkt behoben, den dritten lasse ich bewusst so, da er nur einen Sonderfall betrifft, der in der Praxis kaum auftritt. Sobald die nächste Runde durch ist, merche ich den Branch und lösche ihn anschließend. Danach schaue ich mir noch an, warum gitleaks beim Push wieder grundlos angeschlagen hat.",
-          "cleanup_ms": 1614,
+          "cleaned": "Ich habe heute Vormittag den Pull-Request für den Diktat-Benchmark auf Forgejo geöffnet. Der Reviewer hat drei Punkte angemerkt, weil die Fehlerbehandlung im Skript noch nicht vollständig ist. Zwei davon habe ich direkt behoben, den dritten lasse ich bewusst so. Da er nur einen Sonderfall betrifft, der in der Praxis kaum auftritt. Sobald die nächste Runde durch ist, merge ich den Branch und lösche ihn anschließend. Danach schaue ich mir noch an, warum gitleaks beim Push wieder grundlos angeschlagen hat.",
+          "cleanup_ms": 1722,
           "error": null,
-          "final": "Ich habe heute Vormittag den Pull Request für den Diktat-Benchmark auf Forgejo geöffnet. Der Reviewer hat drei Punkte angemerkt, weil die Fehlerbehandlung im Skript noch nicht vollständig ist. Zwei davon habe ich direkt behoben, den dritten lasse ich bewusst so, da er nur einen Sonderfall betrifft, der in der Praxis kaum auftritt. Sobald die nächste Runde durch ist, merche ich den Branch und lösche ihn anschließend. Danach schaue ich mir noch an, warum gitleaks beim Push wieder grundlos angeschlagen hat.",
+          "final": "Ich habe heute Vormittag den Pull-Request für den Diktat-Benchmark auf Forgejo geöffnet. Der Reviewer hat drei Punkte angemerkt, weil die Fehlerbehandlung im Skript noch nicht vollständig ist. Zwei davon habe ich direkt behoben, den dritten lasse ich bewusst so. Da er nur einen Sonderfall betrifft, der in der Praxis kaum auftritt. Sobald die nächste Runde durch ist, merge ich den Branch und lösche ihn anschließend. Danach schaue ich mir noch an, warum gitleaks beim Push wieder grundlos angeschlagen hat.",
           "model": "mistralai/mistral-small-2603",
-          "raw": "Ich habe heute Vormittag den Pull Request für den Diktat Benchmark auf Forgejo geöffnet. Der Reviewer hat drei Punkte angemerkt, weil die Fehlerbehandlung im Skript noch nicht vollständig ist. Zwei davon habe ich direkt behoben, den dritten lasse ich bewusst so, da er nur einen Sonderfall betrifft, der in der Praxis kaum auftritt. Sobald die nächste Runde durch ist, merge ich den Branch und lösche ihn anschließend. Danach schaue ich mir noch an, warum GitLeaks beim Push wieder grundlos angeschlagen hat.",
+          "raw": "Ich habe heute Vormittag den Pull-Request für den Diktat-Benchmark auf Forgejo geöffnet. Der Reviewer hat drei Punkte angemerkt, weil die Fehlerbehandlung im Skript noch nicht vollständig ist. Zwei davon habe ich direkt behoben, den dritten lasse ich bewusst so. Da er nur einen Sonderfall betrifft, der in der Praxis kaum auftritt. Sobald die nächste Runde durch ist, merge ich den Branch und lösche ihn anschließend. Danach schaue ich mir noch an, warum GitLeaks beim Push wieder grundlos angeschlagen hat.",
           "rejected": false,
           "stt_model": null,
-          "stt_ms": 1268
+          "stt_ms": 1183
         },
         {
-          "cleaned": "Ich habe heute Vormittag den Pull Request für den Diktat-Benchmark auf Forgejo geöffnet. Der Reviewer hat drei Punkte angemerkt, weil die Fehlerbehandlung im Skript noch nicht vollständig ist. Zwei davon habe ich direkt behoben, den dritten lasse ich bewusst so, da er nur einen Sonderfall betrifft, der in der Praxis kaum auftritt. Sobald die nächste Runde durch ist, merche ich den Branch und lösche ihn anschließend. Danach schaue ich mir noch an, warum gitleaks beim Push wieder grundlos angeschlagen hat.",
-          "cleanup_ms": 2315,
+          "cleaned": "Ich habe heute Vormittag den Pull-Request für den Diktat-Benchmark auf Forgejo geöffnet. Der Reviewer hat drei Punkte angemerkt, weil die Fehlerbehandlung im Skript noch nicht vollständig ist. Zwei davon habe ich direkt behoben, den dritten lasse ich bewusst so. Da er nur einen Sonderfall betrifft, der in der Praxis kaum auftritt. Sobald die nächste Runde durch ist, merge ich den Branch und lösche ihn anschließend. Danach schaue ich mir noch an, warum gitleaks beim Push wieder grundlos angeschlagen hat.",
+          "cleanup_ms": 1800,
           "error": null,
-          "final": "Ich habe heute Vormittag den Pull Request für den Diktat-Benchmark auf Forgejo geöffnet. Der Reviewer hat drei Punkte angemerkt, weil die Fehlerbehandlung im Skript noch nicht vollständig ist. Zwei davon habe ich direkt behoben, den dritten lasse ich bewusst so, da er nur einen Sonderfall betrifft, der in der Praxis kaum auftritt. Sobald die nächste Runde durch ist, merche ich den Branch und lösche ihn anschließend. Danach schaue ich mir noch an, warum gitleaks beim Push wieder grundlos angeschlagen hat.",
+          "final": "Ich habe heute Vormittag den Pull-Request für den Diktat-Benchmark auf Forgejo geöffnet. Der Reviewer hat drei Punkte angemerkt, weil die Fehlerbehandlung im Skript noch nicht vollständig ist. Zwei davon habe ich direkt behoben, den dritten lasse ich bewusst so. Da er nur einen Sonderfall betrifft, der in der Praxis kaum auftritt. Sobald die nächste Runde durch ist, merge ich den Branch und lösche ihn anschließend. Danach schaue ich mir noch an, warum gitleaks beim Push wieder grundlos angeschlagen hat.",
           "model": "mistralai/mistral-small-2603",
-          "raw": "Ich habe heute Vormittag den Pull Request für den Diktat Benchmark auf Forgejo geöffnet. Der Reviewer hat drei Punkte angemerkt, weil die Fehlerbehandlung im Skript noch nicht vollständig ist. Zwei davon habe ich direkt behoben, den dritten lasse ich bewusst so, da er nur einen Sonderfall betrifft, der in der Praxis kaum auftritt. Sobald die nächste Runde durch ist, merge ich den Branch und lösche ihn anschließend. Danach schaue ich mir noch an, warum GitLeaks beim Push wieder grundlos angeschlagen hat.",
+          "raw": "Ich habe heute Vormittag den Pull-Request für den Diktat-Benchmark auf Forgejo geöffnet. Der Reviewer hat drei Punkte angemerkt, weil die Fehlerbehandlung im Skript noch nicht vollständig ist. Zwei davon habe ich direkt behoben, den dritten lasse ich bewusst so. Da er nur einen Sonderfall betrifft, der in der Praxis kaum auftritt. Sobald die nächste Runde durch ist, merge ich den Branch und lösche ihn anschließend. Danach schaue ich mir noch an, warum GitLeaks beim Push wieder grundlos angeschlagen hat.",
           "rejected": false,
           "stt_model": null,
-          "stt_ms": 1337
+          "stt_ms": 1085
         }
       ],
       "score": {
         "raw": {
+          "hits": {
+            "mean": 0.7142857142857143,
+            "spread": 0.0,
+            "min": 0.7142857142857143,
+            "max": 0.7142857142857143
+          },
+          "wer": {
+            "mean": 0.0,
+            "spread": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          }
+        },
+        "final": {
           "hits": {
             "mean": 0.8571428571428571,
             "spread": 0.0,
@@ -69,57 +83,43 @@
             "min": 0.0,
             "max": 0.0
           }
-        },
-        "final": {
-          "hits": {
-            "mean": 1.0,
-            "spread": 0.0,
-            "min": 1.0,
-            "max": 1.0
-          },
-          "wer": {
-            "mean": 0.008230452674897118,
-            "spread": 0.012345679012345678,
-            "min": 0.0,
-            "max": 0.012345679012345678
-          }
         }
       }
     },
     "02-nixos-update": {
       "runs": [
         {
-          "cleaned": "Das Update auf NixOS 26.05 ist auf dem Laptop durch, auf dem Desktop-PC steht es noch aus. Diesmal baue ich die neue Generation mit „nixos-rebuild boot“ und starte danach neu, weil ein Switch beim letzten Mal die ganze Sitzung eingefroren hat. Hyprland und Noctalia laufen ohne Probleme, nur der Home Manager meldet eine veraltete Option, die ich noch umbenennen muss. Die Garbage Collection löscht übrigens jeden Tag die Generationen, die älter als eine Woche sind.",
-          "cleanup_ms": 2644,
+          "cleaned": "Das Update auf NixOS 26.05 ist auf dem Laptop durch, auf dem Desktop-PC steht es noch aus. Diesmal baue ich die neue Generation mit „nixos-rebuild boot“ und starte danach neu, weil ein Switch beim letzten Mal die ganze Sitzung eingefroren hat. Hyprland und Noctalia laufen ohne Probleme. Nur der Home Manager meldet eine veraltete Option, die ich noch umbenennen muss. Die Garbage Collection löscht übrigens jeden Tag die Generationen, die älter als eine Woche sind.",
+          "cleanup_ms": 1903,
           "error": null,
-          "final": "Das Update auf NixOS 26.05 ist auf dem Laptop durch, auf dem Desktop-PC steht es noch aus. Diesmal baue ich die neue Generation mit „nixos-rebuild boot“ und starte danach neu, weil ein Switch beim letzten Mal die ganze Sitzung eingefroren hat. Hyprland und Noctalia laufen ohne Probleme, nur der Home Manager meldet eine veraltete Option, die ich noch umbenennen muss. Die Garbage Collection löscht übrigens jeden Tag die Generationen, die älter als eine Woche sind.",
+          "final": "Das Update auf NixOS 26.05 ist auf dem Laptop durch, auf dem Desktop-PC steht es noch aus. Diesmal baue ich die neue Generation mit „nixos-rebuild boot“ und starte danach neu, weil ein Switch beim letzten Mal die ganze Sitzung eingefroren hat. Hyprland und Noctalia laufen ohne Probleme. Nur der Home Manager meldet eine veraltete Option, die ich noch umbenennen muss. Die Garbage Collection löscht übrigens jeden Tag die Generationen, die älter als eine Woche sind.",
           "model": "mistralai/mistral-small-2603",
-          "raw": "Das Update auf NixOS 26.05 ist auf dem Laptop durch, auf dem Desktop-PC steht es noch aus. Diesmal baue ich die neue Generation mit NixOS Rebuild Boot und starte danach neu, weil ein Switch beim letzten Mal die ganze Sitzung eingefroren hat. Hyperland und Noctalia laufen ohne Probleme, nur der Home Manager meldet eine veraltete Option, die ich noch umbenennen muss. Die Garbage Collection löscht übrigens jeden Tag die Generationen, die älter als eine Woche sind.",
+          "raw": "Das Update auf NixOS 26.05 ist auf dem Laptop durch, auf dem Desktop-PC steht es noch aus. Diesmal baue ich die neue Generation mit NixOS Rebuild Boot. Und starte danach neu, weil ein Switch beim letzten Mal die ganze Sitzung eingefroren hat. Hyperland und Noctalia laufen ohne Probleme. Nur der Home Manager meldet eine veraltete Option, die ich noch umbenennen muss. Die Garbage Collection löscht übrigens jeden Tag die Generationen, die älter als eine Woche sind.",
           "rejected": false,
           "stt_model": null,
-          "stt_ms": 1289
+          "stt_ms": 1191
         },
         {
-          "cleaned": "Das Update auf NixOS 26.05 ist auf dem Laptop durch, auf dem Desktop-PC steht es noch aus. Diesmal baue ich die neue Generation mit `nixos-rebuild boot` und starte danach neu, weil ein Switch beim letzten Mal die ganze Sitzung eingefroren hat. Hyprland und Noctalia laufen ohne Probleme, nur der Home Manager meldet eine veraltete Option, die ich noch umbenennen muss. Die Garbage Collection löscht übrigens jeden Tag die Generationen, die älter als eine Woche sind.",
-          "cleanup_ms": 2301,
+          "cleaned": "Das Update auf NixOS 26.05 ist auf dem Laptop durch, auf dem Desktop-PC steht es noch aus. Diesmal baue ich die neue Generation mit `nixos-rebuild boot` und starte danach neu, weil ein Switch beim letzten Mal die ganze Sitzung eingefroren hat. Hyprland und Noctalia laufen ohne Probleme. Nur der Home Manager meldet eine veraltete Option, die ich noch umbenennen muss. Die Garbage Collection löscht übrigens jeden Tag die Generationen, die älter als eine Woche sind.",
+          "cleanup_ms": 1643,
           "error": null,
-          "final": "Das Update auf NixOS 26.05 ist auf dem Laptop durch, auf dem Desktop-PC steht es noch aus. Diesmal baue ich die neue Generation mit `nixos-rebuild boot` und starte danach neu, weil ein Switch beim letzten Mal die ganze Sitzung eingefroren hat. Hyprland und Noctalia laufen ohne Probleme, nur der Home Manager meldet eine veraltete Option, die ich noch umbenennen muss. Die Garbage Collection löscht übrigens jeden Tag die Generationen, die älter als eine Woche sind.",
+          "final": "Das Update auf NixOS 26.05 ist auf dem Laptop durch, auf dem Desktop-PC steht es noch aus. Diesmal baue ich die neue Generation mit `nixos-rebuild boot` und starte danach neu, weil ein Switch beim letzten Mal die ganze Sitzung eingefroren hat. Hyprland und Noctalia laufen ohne Probleme. Nur der Home Manager meldet eine veraltete Option, die ich noch umbenennen muss. Die Garbage Collection löscht übrigens jeden Tag die Generationen, die älter als eine Woche sind.",
           "model": "mistralai/mistral-small-2603",
-          "raw": "Das Update auf NixOS 26.05 ist auf dem Laptop durch, auf dem Desktop-PC steht es noch aus. Diesmal baue ich die neue Generation mit NixOS Rebuild Boot und starte danach neu, weil ein Switch beim letzten Mal die ganze Sitzung eingefroren hat. Hyperland und Noctalia laufen ohne Probleme, nur der Home Manager meldet eine veraltete Option, die ich noch umbenennen muss. Die Garbage Collection löscht übrigens jeden Tag die Generationen, die älter als eine Woche sind.",
+          "raw": "Das Update auf NixOS 26.05 ist auf dem Laptop durch, auf dem Desktop-PC steht es noch aus. Diesmal baue ich die neue Generation mit NixOS Rebuild Boot. Und starte danach neu, weil ein Switch beim letzten Mal die ganze Sitzung eingefroren hat. Hyperland und Noctalia laufen ohne Probleme. Nur der Home Manager meldet eine veraltete Option, die ich noch umbenennen muss. Die Garbage Collection löscht übrigens jeden Tag die Generationen, die älter als eine Woche sind.",
           "rejected": false,
           "stt_model": null,
-          "stt_ms": 1298
+          "stt_ms": 1248
         },
         {
-          "cleaned": "Das Update auf NixOS 26.05 ist auf dem Laptop durch, auf dem Desktop-PC steht es noch aus. Diesmal baue ich die neue Generation mit `nixos-rebuild boot` und starte danach neu, weil ein Switch beim letzten Mal die ganze Sitzung eingefroren hat. Hyprland und Noctalia laufen ohne Probleme, nur der Home Manager meldet eine veraltete Option, die ich noch umbenennen muss. Die Garbage Collection löscht übrigens jeden Tag die Generationen, die älter als eine Woche sind.",
-          "cleanup_ms": 1568,
+          "cleaned": "Das Update auf NixOS 26.05 ist auf dem Laptop durch, auf dem Desktop-PC steht es noch aus. Diesmal baue ich die neue Generation mit `nixos-rebuild boot` und starte danach neu, weil ein Switch beim letzten Mal die ganze Sitzung eingefroren hat. Hyprland und Noctalia laufen ohne Probleme. Nur der Home Manager meldet eine veraltete Option, die ich noch umbenennen muss. Die Garbage Collection löscht übrigens jeden Tag die Generationen, die älter als eine Woche sind.",
+          "cleanup_ms": 2526,
           "error": null,
-          "final": "Das Update auf NixOS 26.05 ist auf dem Laptop durch, auf dem Desktop-PC steht es noch aus. Diesmal baue ich die neue Generation mit `nixos-rebuild boot` und starte danach neu, weil ein Switch beim letzten Mal die ganze Sitzung eingefroren hat. Hyprland und Noctalia laufen ohne Probleme, nur der Home Manager meldet eine veraltete Option, die ich noch umbenennen muss. Die Garbage Collection löscht übrigens jeden Tag die Generationen, die älter als eine Woche sind.",
+          "final": "Das Update auf NixOS 26.05 ist auf dem Laptop durch, auf dem Desktop-PC steht es noch aus. Diesmal baue ich die neue Generation mit `nixos-rebuild boot` und starte danach neu, weil ein Switch beim letzten Mal die ganze Sitzung eingefroren hat. Hyprland und Noctalia laufen ohne Probleme. Nur der Home Manager meldet eine veraltete Option, die ich noch umbenennen muss. Die Garbage Collection löscht übrigens jeden Tag die Generationen, die älter als eine Woche sind.",
           "model": "mistralai/mistral-small-2603",
-          "raw": "Das Update auf NixOS 26.05 ist auf dem Laptop durch, auf dem Desktop-PC steht es noch aus. Diesmal baue ich die neue Generation mit NixOS Rebuild Boot und starte danach neu, weil ein Switch beim letzten Mal die ganze Sitzung eingefroren hat. Hyperland und Noctalia laufen ohne Probleme, nur der Home Manager meldet eine veraltete Option, die ich noch umbenennen muss. Die Garbage Collection löscht übrigens jeden Tag die Generationen, die älter als eine Woche sind.",
+          "raw": "Das Update auf NixOS 26.05 ist auf dem Laptop durch, auf dem Desktop-PC steht es noch aus. Diesmal baue ich die neue Generation mit NixOS Rebuild Boot. Und starte danach neu, weil ein Switch beim letzten Mal die ganze Sitzung eingefroren hat. Hyperland und Noctalia laufen ohne Probleme. Nur der Home Manager meldet eine veraltete Option, die ich noch umbenennen muss. Die Garbage Collection löscht übrigens jeden Tag die Generationen, die älter als eine Woche sind.",
           "rejected": false,
           "stt_model": null,
-          "stt_ms": 1304
+          "stt_ms": 1196
         }
       ],
       "score": {
@@ -156,37 +156,37 @@
     "03-homelab-proxmox": {
       "runs": [
         {
-          "cleaned": "Auf dem Proxmox-Host laufen inzwischen 14 LXC-Container, und in dreien davon läuft zusätzlich Docker. Für neue Dienste nehme ich lieber Podman, weil es ohne Daemon auskommt und sich sauberer in die Konfiguration einfügt. Vor dem Umbau sichere ich alle Container auf das NAS, damit ich im Notfall schnell zurückkann. Der Reverse-Proxy läuft seit letzter Woche über Caddy statt über HAProxy, und die Zertifikate erneuern sich jetzt automatisch.",
-          "cleanup_ms": 1878,
-          "error": null,
-          "final": "Auf dem Proxmox-Host laufen inzwischen 14 LXC-Container, und in dreien davon läuft zusätzlich Docker. Für neue Dienste nehme ich lieber Podman, weil es ohne Daemon auskommt und sich sauberer in die Konfiguration einfügt. Vor dem Umbau sichere ich alle Container auf das NAS, damit ich im Notfall schnell zurückkann. Der Reverse-Proxy läuft seit letzter Woche über Caddy statt über HAProxy, und die Zertifikate erneuern sich jetzt automatisch.",
-          "model": "mistralai/mistral-small-2603",
-          "raw": "Auf dem Proxmox-Host laufen inzwischen 14 LXC-Container, und in drei davon steckt zusätzlich Docker. Für neue Dienste nehme ich lieber Podman, weil es ohne Daemon auskommt und sich sauberer in die Konfiguration einfügt. Vor dem Umbau sichere ich alle Container auf das NAS, damit ich im Notfall schnell zurück kann. Der Reverse Proxy läuft seit letzter Woche über Caddy statt über HaProxy, und die Zertifikate erneuern sich jetzt automatisch.",
-          "rejected": false,
-          "stt_model": null,
-          "stt_ms": 1311
-        },
-        {
           "cleaned": "Auf dem Proxmox-Host laufen inzwischen 14 LXC-Container, und in dreien davon steckt zusätzlich Docker. Für neue Dienste nehme ich lieber Podman, weil es ohne Daemon auskommt und sich sauberer in die Konfiguration einfügt. Vor dem Umbau sichere ich alle Container auf das NAS, damit ich im Notfall schnell zurückkann. Der Reverse-Proxy läuft seit letzter Woche über Caddy statt über HAProxy, und die Zertifikate erneuern sich jetzt automatisch.",
-          "cleanup_ms": 3865,
+          "cleanup_ms": 1554,
           "error": null,
           "final": "Auf dem Proxmox-Host laufen inzwischen 14 LXC-Container, und in dreien davon steckt zusätzlich Docker. Für neue Dienste nehme ich lieber Podman, weil es ohne Daemon auskommt und sich sauberer in die Konfiguration einfügt. Vor dem Umbau sichere ich alle Container auf das NAS, damit ich im Notfall schnell zurückkann. Der Reverse-Proxy läuft seit letzter Woche über Caddy statt über HAProxy, und die Zertifikate erneuern sich jetzt automatisch.",
           "model": "mistralai/mistral-small-2603",
-          "raw": "Auf dem Proxmox-Host laufen inzwischen 14 LXC-Container, und in drei davon steckt zusätzlich Docker. Für neue Dienste nehme ich lieber Podman, weil es ohne Daemon auskommt und sich sauberer in die Konfiguration einfügt. Vor dem Umbau sichere ich alle Container auf das NAS, damit ich im Notfall schnell zurück kann. Der Reverse Proxy läuft seit letzter Woche über Caddy statt über HaProxy, und die Zertifikate erneuern sich jetzt automatisch.",
+          "raw": "Auf dem Proxmox-Host laufen inzwischen 14 LXC-Container, und in drei davon steckt zusätzlich Docker. Für neue Dienste nehme ich lieber Podman, weil es ohne Daemon auskommt und sich sauberer in die Konfiguration einfügt. Vor dem Umbau sichere ich alle Container auf das NAS, damit ich im Notfall schnell zurück kann. Der Reverse-Proxy läuft seit letzter Woche über Caddy statt über H-Proxy, und die Zertifikate erneuern sich jetzt automatisch.",
           "rejected": false,
           "stt_model": null,
-          "stt_ms": 1899
+          "stt_ms": 1206
         },
         {
           "cleaned": "Auf dem Proxmox-Host laufen inzwischen 14 LXC-Container, und in dreien davon steckt zusätzlich Docker. Für neue Dienste nehme ich lieber Podman, weil es ohne Daemon auskommt und sich sauberer in die Konfiguration einfügt. Vor dem Umbau sichere ich alle Container auf das NAS, damit ich im Notfall schnell zurückkann. Der Reverse-Proxy läuft seit letzter Woche über Caddy statt über HAProxy, und die Zertifikate erneuern sich jetzt automatisch.",
-          "cleanup_ms": 2520,
+          "cleanup_ms": 6883,
           "error": null,
           "final": "Auf dem Proxmox-Host laufen inzwischen 14 LXC-Container, und in dreien davon steckt zusätzlich Docker. Für neue Dienste nehme ich lieber Podman, weil es ohne Daemon auskommt und sich sauberer in die Konfiguration einfügt. Vor dem Umbau sichere ich alle Container auf das NAS, damit ich im Notfall schnell zurückkann. Der Reverse-Proxy läuft seit letzter Woche über Caddy statt über HAProxy, und die Zertifikate erneuern sich jetzt automatisch.",
           "model": "mistralai/mistral-small-2603",
-          "raw": "Auf dem Proxmox-Host laufen inzwischen 14 LXC-Container, und in drei davon steckt zusätzlich Docker. Für neue Dienste nehme ich lieber Podman, weil es ohne Daemon auskommt und sich sauberer in die Konfiguration einfügt. Vor dem Umbau sichere ich alle Container auf das NAS, damit ich im Notfall schnell zurück kann. Der Reverse Proxy läuft seit letzter Woche über Caddy statt über HaProxy, und die Zertifikate erneuern sich jetzt automatisch.",
+          "raw": "Auf dem Proxmox-Host laufen inzwischen 14 LXC-Container, und in drei davon steckt zusätzlich Docker. Für neue Dienste nehme ich lieber Podman, weil es ohne Daemon auskommt und sich sauberer in die Konfiguration einfügt. Vor dem Umbau sichere ich alle Container auf das NAS, damit ich im Notfall schnell zurück kann. Der Reverse-Proxy läuft seit letzter Woche über Caddy statt über H-Proxy, und die Zertifikate erneuern sich jetzt automatisch.",
           "rejected": false,
           "stt_model": null,
-          "stt_ms": 1239
+          "stt_ms": 941
+        },
+        {
+          "cleaned": "Auf dem Proxmox-Host laufen inzwischen 14 LXC-Container, und in dreien davon steckt zusätzlich Docker. Für neue Dienste nehme ich lieber Podman, weil es ohne Daemon auskommt und sich sauberer in die Konfiguration einfügt. Vor dem Umbau sichere ich alle Container auf das NAS, damit ich im Notfall schnell zurückkann. Der Reverse-Proxy läuft seit letzter Woche über Caddy statt über HAProxy, und die Zertifikate erneuern sich jetzt automatisch.",
+          "cleanup_ms": 1585,
+          "error": null,
+          "final": "Auf dem Proxmox-Host laufen inzwischen 14 LXC-Container, und in dreien davon steckt zusätzlich Docker. Für neue Dienste nehme ich lieber Podman, weil es ohne Daemon auskommt und sich sauberer in die Konfiguration einfügt. Vor dem Umbau sichere ich alle Container auf das NAS, damit ich im Notfall schnell zurückkann. Der Reverse-Proxy läuft seit letzter Woche über Caddy statt über HAProxy, und die Zertifikate erneuern sich jetzt automatisch.",
+          "model": "mistralai/mistral-small-2603",
+          "raw": "Auf dem Proxmox-Host laufen inzwischen 14 LXC-Container, und in drei davon steckt zusätzlich Docker. Für neue Dienste nehme ich lieber Podman, weil es ohne Daemon auskommt und sich sauberer in die Konfiguration einfügt. Vor dem Umbau sichere ich alle Container auf das NAS, damit ich im Notfall schnell zurück kann. Der Reverse-Proxy läuft seit letzter Woche über Caddy statt über H-Proxy, und die Zertifikate erneuern sich jetzt automatisch.",
+          "rejected": false,
+          "stt_model": null,
+          "stt_ms": 994
         }
       ],
       "score": {
@@ -198,10 +198,10 @@
             "max": 0.8571428571428571
           },
           "wer": {
-            "mean": 0.0,
+            "mean": 0.028169014084507043,
             "spread": 0.0,
-            "min": 0.0,
-            "max": 0.0
+            "min": 0.028169014084507043,
+            "max": 0.028169014084507043
           }
         },
         "final": {
@@ -212,10 +212,10 @@
             "max": 1.0
           },
           "wer": {
-            "mean": 0.04694835680751174,
-            "spread": 0.014084507042253523,
+            "mean": 0.04225352112676056,
+            "spread": 0.0,
             "min": 0.04225352112676056,
-            "max": 0.056338028169014086
+            "max": 0.04225352112676056
           }
         }
       }
@@ -223,37 +223,37 @@
     "04-k3s-rancher": {
       "runs": [
         {
-          "cleaned": "In der Firma betreuen wir zwei Kubernetes-Cluster mit K3s, die über Rancher verwaltet werden. Die Server selbst richten wir mit Ansible ein, und die virtuellen Maschinen legt Terraform an. Gestern ist ein Knoten ausgefallen, weil die Festplatte vollgelaufen war, und das Monitoring hat erst nach zwanzig Minuten Alarm geschlagen. Ich möchte deshalb prüfen, ob wir die Schwellenwerte für den Speicherplatz niedriger setzen können, bevor so etwas noch einmal passiert.",
-          "cleanup_ms": 1656,
+          "cleaned": "In der Firma betreuen wir zwei Kubernetes-Cluster mit K3s, die über Rancher verwaltet werden. Die Server selbst richten wir mit Ansible ein und die virtuellen Maschinen legen wir mit Terraform an. Gestern ist ein Knoten ausgefallen, weil die Festplatte vollgelaufen war. Und das Monitoring hat erst nach 20 Minuten Alarm geschlagen. Ich möchte deshalb prüfen, ob wir die Schwellenwerte für den Speicherplatz niedriger setzen können, bevor so etwas noch einmal passiert.",
+          "cleanup_ms": 1633,
           "error": null,
-          "final": "In der Firma betreuen wir zwei Kubernetes-Cluster mit K3s, die über Rancher verwaltet werden. Die Server selbst richten wir mit Ansible ein, und die virtuellen Maschinen legt Terraform an. Gestern ist ein Knoten ausgefallen, weil die Festplatte vollgelaufen war, und das Monitoring hat erst nach zwanzig Minuten Alarm geschlagen. Ich möchte deshalb prüfen, ob wir die Schwellenwerte für den Speicherplatz niedriger setzen können, bevor so etwas noch einmal passiert.",
+          "final": "In der Firma betreuen wir zwei Kubernetes-Cluster mit K3s, die über Rancher verwaltet werden. Die Server selbst richten wir mit Ansible ein und die virtuellen Maschinen legen wir mit Terraform an. Gestern ist ein Knoten ausgefallen, weil die Festplatte vollgelaufen war. Und das Monitoring hat erst nach 20 Minuten Alarm geschlagen. Ich möchte deshalb prüfen, ob wir die Schwellenwerte für den Speicherplatz niedriger setzen können, bevor so etwas noch einmal passiert.",
           "model": "mistralai/mistral-small-2603",
-          "raw": "In der Firma betreuen wir zwei Kubernetes-Cluster mit K3S, die über Ranger verwaltet werden. Die Server selbst richten wir mit Ansible ein, und die virtuellen Maschinen legt Terraform an. Gestern ist ein Knoten ausgefallen, weil die Festplatte vollgelaufen war, und das Monitoring hat erst nach zwanzig Minuten Alarm geschlagen. Ich möchte deshalb prüfen, ob wir die Schwellenwerte für den Speicherplatz niedriger setzen können, bevor so etwas noch einmal passiert.",
+          "raw": "In der Firma betreuen wir zwei Kubernetes-Cluster mit K3S, die über Ranger verwaltet werden. Die Server selbst richten wir mit Ansible ein und die virtuellen Maschinen legt Terraform an. Gestern ist ein Knoten ausgefallen, weil die Festplatte vollgelaufen war. Und das Monitoring hat erst nach 20 Minuten Alarm geschlagen. Ich möchte deshalb prüfen, ob wir die Schwellenwerte für den Speicherplatz niedriger setzen können, bevor so etwas noch einmal passiert.",
           "rejected": false,
           "stt_model": null,
-          "stt_ms": 1228
+          "stt_ms": 981
         },
         {
-          "cleaned": "In der Firma betreuen wir zwei Kubernetes-Cluster mit K3s, die über Rancher verwaltet werden. Die Server selbst richten wir mit Ansible ein, und die virtuellen Maschinen legt Terraform an. Gestern ist ein Knoten ausgefallen, weil die Festplatte vollgelaufen war, und das Monitoring hat erst nach zwanzig Minuten Alarm geschlagen. Ich möchte deshalb prüfen, ob wir die Schwellenwerte für den Speicherplatz niedriger setzen können, bevor so etwas noch einmal passiert.",
-          "cleanup_ms": 1568,
+          "cleaned": "In der Firma betreuen wir zwei Kubernetes-Cluster mit K3s, die über Rancher verwaltet werden. Die Server selbst richten wir mit Ansible ein und die virtuellen Maschinen legt Terraform an. Gestern ist ein Knoten ausgefallen, weil die Festplatte vollgelaufen war. Und das Monitoring hat erst nach 20 Minuten Alarm geschlagen. Ich möchte deshalb prüfen, ob wir die Schwellenwerte für den Speicherplatz niedriger setzen können, bevor so etwas noch einmal passiert.",
+          "cleanup_ms": 1132,
           "error": null,
-          "final": "In der Firma betreuen wir zwei Kubernetes-Cluster mit K3s, die über Rancher verwaltet werden. Die Server selbst richten wir mit Ansible ein, und die virtuellen Maschinen legt Terraform an. Gestern ist ein Knoten ausgefallen, weil die Festplatte vollgelaufen war, und das Monitoring hat erst nach zwanzig Minuten Alarm geschlagen. Ich möchte deshalb prüfen, ob wir die Schwellenwerte für den Speicherplatz niedriger setzen können, bevor so etwas noch einmal passiert.",
+          "final": "In der Firma betreuen wir zwei Kubernetes-Cluster mit K3s, die über Rancher verwaltet werden. Die Server selbst richten wir mit Ansible ein und die virtuellen Maschinen legt Terraform an. Gestern ist ein Knoten ausgefallen, weil die Festplatte vollgelaufen war. Und das Monitoring hat erst nach 20 Minuten Alarm geschlagen. Ich möchte deshalb prüfen, ob wir die Schwellenwerte für den Speicherplatz niedriger setzen können, bevor so etwas noch einmal passiert.",
           "model": "mistralai/mistral-small-2603",
-          "raw": "In der Firma betreuen wir zwei Kubernetes-Cluster mit K3S, die über Ranger verwaltet werden. Die Server selbst richten wir mit Ansible ein, und die virtuellen Maschinen legt Terraform an. Gestern ist ein Knoten ausgefallen, weil die Festplatte vollgelaufen war, und das Monitoring hat erst nach zwanzig Minuten Alarm geschlagen. Ich möchte deshalb prüfen, ob wir die Schwellenwerte für den Speicherplatz niedriger setzen können, bevor so etwas noch einmal passiert.",
+          "raw": "In der Firma betreuen wir zwei Kubernetes-Cluster mit K3S, die über Ranger verwaltet werden. Die Server selbst richten wir mit Ansible ein und die virtuellen Maschinen legt Terraform an. Gestern ist ein Knoten ausgefallen, weil die Festplatte vollgelaufen war. Und das Monitoring hat erst nach 20 Minuten Alarm geschlagen. Ich möchte deshalb prüfen, ob wir die Schwellenwerte für den Speicherplatz niedriger setzen können, bevor so etwas noch einmal passiert.",
           "rejected": false,
           "stt_model": null,
-          "stt_ms": 1140
+          "stt_ms": 1073
         },
         {
-          "cleaned": "In der Firma betreuen wir zwei Kubernetes-Cluster mit K3s, die über Rancher verwaltet werden. Die Server selbst richten wir mit Ansible ein, und die virtuellen Maschinen legt Terraform an. Gestern ist ein Knoten ausgefallen, weil die Festplatte vollgelaufen war, und das Monitoring hat erst nach zwanzig Minuten Alarm geschlagen. Ich möchte deshalb prüfen, ob wir die Schwellenwerte für den Speicherplatz niedriger setzen können, bevor so etwas noch einmal passiert.",
-          "cleanup_ms": 1606,
+          "cleaned": "In der Firma betreuen wir zwei Kubernetes-Cluster mit K3s, die über Rancher verwaltet werden. Die Server selbst richten wir mit Ansible ein und die virtuellen Maschinen legt Terraform an. Gestern ist ein Knoten ausgefallen, weil die Festplatte vollgelaufen war. Und das Monitoring hat erst nach 20 Minuten Alarm geschlagen. Ich möchte deshalb prüfen, ob wir die Schwellenwerte für den Speicherplatz niedriger setzen können, bevor so etwas noch einmal passiert.",
+          "cleanup_ms": 2034,
           "error": null,
-          "final": "In der Firma betreuen wir zwei Kubernetes-Cluster mit K3s, die über Rancher verwaltet werden. Die Server selbst richten wir mit Ansible ein, und die virtuellen Maschinen legt Terraform an. Gestern ist ein Knoten ausgefallen, weil die Festplatte vollgelaufen war, und das Monitoring hat erst nach zwanzig Minuten Alarm geschlagen. Ich möchte deshalb prüfen, ob wir die Schwellenwerte für den Speicherplatz niedriger setzen können, bevor so etwas noch einmal passiert.",
+          "final": "In der Firma betreuen wir zwei Kubernetes-Cluster mit K3s, die über Rancher verwaltet werden. Die Server selbst richten wir mit Ansible ein und die virtuellen Maschinen legt Terraform an. Gestern ist ein Knoten ausgefallen, weil die Festplatte vollgelaufen war. Und das Monitoring hat erst nach 20 Minuten Alarm geschlagen. Ich möchte deshalb prüfen, ob wir die Schwellenwerte für den Speicherplatz niedriger setzen können, bevor so etwas noch einmal passiert.",
           "model": "mistralai/mistral-small-2603",
-          "raw": "In der Firma betreuen wir zwei Kubernetes-Cluster mit K3S, die über Ranger verwaltet werden. Die Server selbst richten wir mit Ansible ein, und die virtuellen Maschinen legt Terraform an. Gestern ist ein Knoten ausgefallen, weil die Festplatte vollgelaufen war, und das Monitoring hat erst nach zwanzig Minuten Alarm geschlagen. Ich möchte deshalb prüfen, ob wir die Schwellenwerte für den Speicherplatz niedriger setzen können, bevor so etwas noch einmal passiert.",
+          "raw": "In der Firma betreuen wir zwei Kubernetes-Cluster mit K3S, die über Ranger verwaltet werden. Die Server selbst richten wir mit Ansible ein und die virtuellen Maschinen legt Terraform an. Gestern ist ein Knoten ausgefallen, weil die Festplatte vollgelaufen war. Und das Monitoring hat erst nach 20 Minuten Alarm geschlagen. Ich möchte deshalb prüfen, ob wir die Schwellenwerte für den Speicherplatz niedriger setzen können, bevor so etwas noch einmal passiert.",
           "rejected": false,
           "stt_model": null,
-          "stt_ms": 1147
+          "stt_ms": 986
         }
       ],
       "score": {
@@ -265,10 +265,10 @@
             "max": 0.7142857142857143
           },
           "wer": {
-            "mean": 0.02857142857142857,
+            "mean": 0.014285714285714285,
             "spread": 0.0,
-            "min": 0.02857142857142857,
-            "max": 0.02857142857142857
+            "min": 0.014285714285714285,
+            "max": 0.014285714285714285
           }
         },
         "final": {
@@ -280,9 +280,9 @@
           },
           "wer": {
             "mean": 0.014285714285714285,
-            "spread": 0.0,
-            "min": 0.014285714285714285,
-            "max": 0.014285714285714285
+            "spread": 0.04285714285714286,
+            "min": 0.0,
+            "max": 0.04285714285714286
           }
         }
       }
@@ -290,37 +290,37 @@
     "05-howcani-bun": {
       "runs": [
         {
-          "cleaned": "Ich habe für HowCanI die Abhängigkeiten aktualisiert und dabei Bun auf Version 1.3.4 gehoben. Renovate hat schon einen Pull-Request vorbereitet, aber die Tests sind mit der neuen Version zuerst fehlgeschlagen. Der Grund war, dass sich das Verhalten von Bun Test bei asynchronen Fehlern geändert hat. Nachdem ich zwei Tests angepasst hatte, lief wieder alles grün durch. Das neue Image baue ich heute Abend und spiele es dann auf dem Server im Homelab.",
-          "cleanup_ms": 11460,
+          "cleaned": "Für HowCanI habe ich die Abhängigkeiten aktualisiert und dabei Bun auf Version 1.3.4 gehoben. Renovate hat schon einen Pull-Request vorbereitet, aber die Tests sind mit der neuen Version zuerst fehlgeschlagen. Der Grund war, dass sich das Verhalten von Bun-Test bei asynchronen Fehlern geändert hat. Nachdem ich zwei Tests angepasst hatte, lief wieder alles grün durch. Das neue Image baue ich heute Abend und spiele es dann auf dem Server im Homelab.",
+          "cleanup_ms": 2128,
           "error": null,
-          "final": "Ich habe für HowCanI die Abhängigkeiten aktualisiert und dabei Bun auf Version 1.3.4 gehoben. Renovate hat schon einen Pull-Request vorbereitet, aber die Tests sind mit der neuen Version zuerst fehlgeschlagen. Der Grund war, dass sich das Verhalten von Bun Test bei asynchronen Fehlern geändert hat. Nachdem ich zwei Tests angepasst hatte, lief wieder alles grün durch. Das neue Image baue ich heute Abend und spiele es dann auf dem Server im Homelab.",
-          "model": "google/gemini-2.5-flash-lite",
-          "raw": "Für HowCanI habe ich die Abhängigkeiten aktualisiert und dabei Bun auf Version 1.3.4 gehoben. Renovate hat schon einen Pull-Request vorbereitet, aber die Tests sind mit der neuen Version zuerst fehlgeschlagen. Der Grund war, dass sich das Verhalten von Bun Test bei asynchronen Fehlern geändert hat. Nachdem ich zwei Tests angepasst hatte, lief wieder alles grün durch. Das neue Image baue ich heute Abend und spiele es dann auf dem Server im Homelab.",
+          "final": "Für HowCanI habe ich die Abhängigkeiten aktualisiert und dabei Bun auf Version 1.3.4 gehoben. Renovate hat schon einen Pull-Request vorbereitet, aber die Tests sind mit der neuen Version zuerst fehlgeschlagen. Der Grund war, dass sich das Verhalten von Bun-Test bei asynchronen Fehlern geändert hat. Nachdem ich zwei Tests angepasst hatte, lief wieder alles grün durch. Das neue Image baue ich heute Abend und spiele es dann auf dem Server im Homelab.",
+          "model": "mistralai/mistral-small-2603",
+          "raw": "Für HowCanI habe ich die Abhängigkeiten aktualisiert und dabei Bun auf Version 1.3.4 gehoben. Renovate hat schon einen Pull-Request vorbereitet, aber die Tests sind mit der neuen Version zuerst fehlgeschlagen. Der Grund war, dass sich das Verhalten von Bun-Test bei asynchronen Fehlern geändert hat. Nachdem ich zwei Tests angepasst hatte, lief wieder alles grün durch. Das neue Image baue ich heute Abend und spiele es dann auf dem Server im Homelab.",
           "rejected": false,
           "stt_model": null,
-          "stt_ms": 1931
+          "stt_ms": 1069
         },
         {
-          "cleaned": "Für HowCanI habe ich die Abhängigkeiten aktualisiert und dabei Bun auf Version 1.3.4 gehoben. Renovate hat schon einen Pull-Request vorbereitet, aber die Tests sind mit der neuen Version zuerst fehlgeschlagen. Der Grund war, dass sich das Verhalten von Bun test bei asynchronen Fehlern geändert hat. Nachdem ich zwei Tests angepasst hatte, lief wieder alles grün durch. Das neue Image baue ich heute Abend und spiele es dann auf dem Server im Homelab.",
-          "cleanup_ms": 2566,
+          "cleaned": "Für HowCanI habe ich die Abhängigkeiten aktualisiert und dabei Bun auf Version 1.3.4 gehoben. Renovate hat schon einen Pull-Request vorbereitet, aber die Tests sind mit der neuen Version zuerst fehlgeschlagen. Der Grund war, dass sich das Verhalten von Bun-Test bei asynchronen Fehlern geändert hat. Nachdem ich zwei Tests angepasst hatte, lief wieder alles grün durch. Das neue Image baue ich heute Abend und spiele es dann auf dem Server im Homelab.",
+          "cleanup_ms": 2115,
           "error": null,
-          "final": "Für HowCanI habe ich die Abhängigkeiten aktualisiert und dabei Bun auf Version 1.3.4 gehoben. Renovate hat schon einen Pull-Request vorbereitet, aber die Tests sind mit der neuen Version zuerst fehlgeschlagen. Der Grund war, dass sich das Verhalten von Bun test bei asynchronen Fehlern geändert hat. Nachdem ich zwei Tests angepasst hatte, lief wieder alles grün durch. Das neue Image baue ich heute Abend und spiele es dann auf dem Server im Homelab.",
+          "final": "Für HowCanI habe ich die Abhängigkeiten aktualisiert und dabei Bun auf Version 1.3.4 gehoben. Renovate hat schon einen Pull-Request vorbereitet, aber die Tests sind mit der neuen Version zuerst fehlgeschlagen. Der Grund war, dass sich das Verhalten von Bun-Test bei asynchronen Fehlern geändert hat. Nachdem ich zwei Tests angepasst hatte, lief wieder alles grün durch. Das neue Image baue ich heute Abend und spiele es dann auf dem Server im Homelab.",
           "model": "mistralai/mistral-small-2603",
-          "raw": "Für HowCanI habe ich die Abhängigkeiten aktualisiert und dabei Bun auf Version 1.3.4 gehoben. Renovate hat schon einen Pull-Request vorbereitet, aber die Tests sind mit der neuen Version zuerst fehlgeschlagen. Der Grund war, dass sich das Verhalten von Bun Test bei asynchronen Fehlern geändert hat. Nachdem ich zwei Tests angepasst hatte, lief wieder alles grün durch. Das neue Image baue ich heute Abend und spiele es dann auf dem Server im Homelab.",
+          "raw": "Für HowCanI habe ich die Abhängigkeiten aktualisiert und dabei Bun auf Version 1.3.4 gehoben. Renovate hat schon einen Pull-Request vorbereitet, aber die Tests sind mit der neuen Version zuerst fehlgeschlagen. Der Grund war, dass sich das Verhalten von Bun-Test bei asynchronen Fehlern geändert hat. Nachdem ich zwei Tests angepasst hatte, lief wieder alles grün durch. Das neue Image baue ich heute Abend und spiele es dann auf dem Server im Homelab.",
           "rejected": false,
           "stt_model": null,
-          "stt_ms": 1181
+          "stt_ms": 1172
         },
         {
-          "cleaned": "Für HowCanI habe ich die Abhängigkeiten aktualisiert und dabei Bun auf Version 1.3.4 gehoben. Renovate hat schon einen Pull-Request vorbereitet, aber die Tests sind mit der neuen Version zuerst fehlgeschlagen. Der Grund war, dass sich das Verhalten von Bun test bei asynchronen Fehlern geändert hat. Nachdem ich zwei Tests angepasst hatte, lief wieder alles grün durch. Das neue Image baue ich heute Abend und spiele es dann auf dem Server im Homelab.",
-          "cleanup_ms": 2811,
+          "cleaned": "Für HowCanI habe ich die Abhängigkeiten aktualisiert und dabei Bun auf Version 1.3.4 gehoben. Renovate hat schon einen Pull-Request vorbereitet, aber die Tests sind mit der neuen Version zuerst fehlgeschlagen. Der Grund war, dass sich das Verhalten von Bun-Test bei asynchronen Fehlern geändert hat. Nachdem ich zwei Tests angepasst hatte, lief wieder alles grün durch. Das neue Image baue ich heute Abend und spiele es dann auf dem Server im Homelab.",
+          "cleanup_ms": 1989,
           "error": null,
-          "final": "Für HowCanI habe ich die Abhängigkeiten aktualisiert und dabei Bun auf Version 1.3.4 gehoben. Renovate hat schon einen Pull-Request vorbereitet, aber die Tests sind mit der neuen Version zuerst fehlgeschlagen. Der Grund war, dass sich das Verhalten von Bun test bei asynchronen Fehlern geändert hat. Nachdem ich zwei Tests angepasst hatte, lief wieder alles grün durch. Das neue Image baue ich heute Abend und spiele es dann auf dem Server im Homelab.",
+          "final": "Für HowCanI habe ich die Abhängigkeiten aktualisiert und dabei Bun auf Version 1.3.4 gehoben. Renovate hat schon einen Pull-Request vorbereitet, aber die Tests sind mit der neuen Version zuerst fehlgeschlagen. Der Grund war, dass sich das Verhalten von Bun-Test bei asynchronen Fehlern geändert hat. Nachdem ich zwei Tests angepasst hatte, lief wieder alles grün durch. Das neue Image baue ich heute Abend und spiele es dann auf dem Server im Homelab.",
           "model": "mistralai/mistral-small-2603",
-          "raw": "Für HowCanI habe ich die Abhängigkeiten aktualisiert und dabei Bun auf Version 1.3.4 gehoben. Renovate hat schon einen Pull-Request vorbereitet, aber die Tests sind mit der neuen Version zuerst fehlgeschlagen. Der Grund war, dass sich das Verhalten von Bun Test bei asynchronen Fehlern geändert hat. Nachdem ich zwei Tests angepasst hatte, lief wieder alles grün durch. Das neue Image baue ich heute Abend und spiele es dann auf dem Server im Homelab.",
+          "raw": "Für HowCanI habe ich die Abhängigkeiten aktualisiert und dabei Bun auf Version 1.3.4 gehoben. Renovate hat schon einen Pull-Request vorbereitet, aber die Tests sind mit der neuen Version zuerst fehlgeschlagen. Der Grund war, dass sich das Verhalten von Bun-Test bei asynchronen Fehlern geändert hat. Nachdem ich zwei Tests angepasst hatte, lief wieder alles grün durch. Das neue Image baue ich heute Abend und spiele es dann auf dem Server im Homelab.",
           "rejected": false,
           "stt_model": null,
-          "stt_ms": 1242
+          "stt_ms": 1105
         }
       ],
       "score": {
@@ -346,10 +346,10 @@
             "max": 0.8571428571428571
           },
           "wer": {
-            "mean": 0.044444444444444446,
-            "spread": 0.05333333333333333,
+            "mean": 0.02666666666666667,
+            "spread": 0.0,
             "min": 0.02666666666666667,
-            "max": 0.08
+            "max": 0.02666666666666667
           }
         }
       }
@@ -358,36 +358,36 @@
       "runs": [
         {
           "cleaned": "Der n8n-Workflow für die Code-Reviews hängt seit gestern Abend, weil der Webhook von Forgejo keine Antwort mehr bekommt. Im Log steht ein Timeout nach 30 Minuten, was darauf hindeutet, dass das Modell bei OpenRouter überlastet war. Ich baue jetzt eine Wiederholung mit kurzer Wartezeit ein. Außerdem soll der Workflow eine Benachrichtigung schicken, wenn ein Review länger als fünf Minuten dauert, damit ich nicht erst am nächsten Morgen merke, dass etwas klemmt.",
-          "cleanup_ms": 2288,
+          "cleanup_ms": 1714,
           "error": null,
           "final": "Der n8n-Workflow für die Code-Reviews hängt seit gestern Abend, weil der Webhook von Forgejo keine Antwort mehr bekommt. Im Log steht ein Timeout nach 30 Minuten, was darauf hindeutet, dass das Modell bei OpenRouter überlastet war. Ich baue jetzt eine Wiederholung mit kurzer Wartezeit ein. Außerdem soll der Workflow eine Benachrichtigung schicken, wenn ein Review länger als fünf Minuten dauert, damit ich nicht erst am nächsten Morgen merke, dass etwas klemmt.",
           "model": "mistralai/mistral-small-2603",
-          "raw": "Der n8n Workflow für die Code Reviews hängt seit gestern Abend, weil der Webhook von Forgejo keine Antwort mehr bekommt. Im Log steht ein Timeout nach 30 Minuten, was darauf hindeutet, dass das Model bei OpenRouter überlastet war. Ich baue jetzt eine Wiederholung mit kurzer Wartezeit ein. Außerdem soll der Workflow eine Benachrichtigung schicken, wenn ein Review länger als fünf Minuten dauert, damit ich nicht erst am nächsten Morgen merke, dass etwas klemmt.",
+          "raw": "Der n8n-Workflow für die Code-Reviews hängt seit gestern Abend, weil der Webhook von Forgejo keine Antwort mehr bekommt. Im Log steht ein Timeout nach 30 Minuten, was darauf hindeutet, dass das Model bei OpenRouter überlastet war. Ich baue jetzt eine Wiederholung mit kurzer Wartezeit ein. Außerdem soll der Workflow eine Benachrichtigung schicken, wenn ein Review länger als 5 Minuten dauert, damit ich nicht erst am nächsten Morgen merke, dass etwas klemmt.",
           "rejected": false,
           "stt_model": null,
-          "stt_ms": 1338
+          "stt_ms": 1151
         },
         {
           "cleaned": "Der n8n-Workflow für die Code-Reviews hängt seit gestern Abend, weil der Webhook von Forgejo keine Antwort mehr bekommt. Im Log steht ein Timeout nach 30 Minuten, was darauf hindeutet, dass das Modell bei OpenRouter überlastet war. Ich baue jetzt eine Wiederholung mit kurzer Wartezeit ein. Außerdem soll der Workflow eine Benachrichtigung schicken, wenn ein Review länger als fünf Minuten dauert, damit ich nicht erst am nächsten Morgen merke, dass etwas klemmt.",
-          "cleanup_ms": 1290,
+          "cleanup_ms": 1360,
           "error": null,
           "final": "Der n8n-Workflow für die Code-Reviews hängt seit gestern Abend, weil der Webhook von Forgejo keine Antwort mehr bekommt. Im Log steht ein Timeout nach 30 Minuten, was darauf hindeutet, dass das Modell bei OpenRouter überlastet war. Ich baue jetzt eine Wiederholung mit kurzer Wartezeit ein. Außerdem soll der Workflow eine Benachrichtigung schicken, wenn ein Review länger als fünf Minuten dauert, damit ich nicht erst am nächsten Morgen merke, dass etwas klemmt.",
           "model": "mistralai/mistral-small-2603",
-          "raw": "Der n8n Workflow für die Code Reviews hängt seit gestern Abend, weil der Webhook von Forgejo keine Antwort mehr bekommt. Im Log steht ein Timeout nach 30 Minuten, was darauf hindeutet, dass das Model bei OpenRouter überlastet war. Ich baue jetzt eine Wiederholung mit kurzer Wartezeit ein. Außerdem soll der Workflow eine Benachrichtigung schicken, wenn ein Review länger als fünf Minuten dauert, damit ich nicht erst am nächsten Morgen merke, dass etwas klemmt.",
+          "raw": "Der n8n-Workflow für die Code-Reviews hängt seit gestern Abend, weil der Webhook von Forgejo keine Antwort mehr bekommt. Im Log steht ein Timeout nach 30 Minuten, was darauf hindeutet, dass das Model bei OpenRouter überlastet war. Ich baue jetzt eine Wiederholung mit kurzer Wartezeit ein. Außerdem soll der Workflow eine Benachrichtigung schicken, wenn ein Review länger als 5 Minuten dauert, damit ich nicht erst am nächsten Morgen merke, dass etwas klemmt.",
           "rejected": false,
           "stt_model": null,
-          "stt_ms": 1361
+          "stt_ms": 1008
         },
         {
           "cleaned": "Der n8n-Workflow für die Code-Reviews hängt seit gestern Abend, weil der Webhook von Forgejo keine Antwort mehr bekommt. Im Log steht ein Timeout nach 30 Minuten, was darauf hindeutet, dass das Modell bei OpenRouter überlastet war. Ich baue jetzt eine Wiederholung mit kurzer Wartezeit ein. Außerdem soll der Workflow eine Benachrichtigung schicken, wenn ein Review länger als fünf Minuten dauert, damit ich nicht erst am nächsten Morgen merke, dass etwas klemmt.",
-          "cleanup_ms": 1825,
+          "cleanup_ms": 1635,
           "error": null,
           "final": "Der n8n-Workflow für die Code-Reviews hängt seit gestern Abend, weil der Webhook von Forgejo keine Antwort mehr bekommt. Im Log steht ein Timeout nach 30 Minuten, was darauf hindeutet, dass das Modell bei OpenRouter überlastet war. Ich baue jetzt eine Wiederholung mit kurzer Wartezeit ein. Außerdem soll der Workflow eine Benachrichtigung schicken, wenn ein Review länger als fünf Minuten dauert, damit ich nicht erst am nächsten Morgen merke, dass etwas klemmt.",
           "model": "mistralai/mistral-small-2603",
-          "raw": "Der n8n Workflow für die Code Reviews hängt seit gestern Abend, weil der Webhook von Forgejo keine Antwort mehr bekommt. Im Log steht ein Timeout nach 30 Minuten, was darauf hindeutet, dass das Model bei OpenRouter überlastet war. Ich baue jetzt eine Wiederholung mit kurzer Wartezeit ein. Außerdem soll der Workflow eine Benachrichtigung schicken, wenn ein Review länger als fünf Minuten dauert, damit ich nicht erst am nächsten Morgen merke, dass etwas klemmt.",
+          "raw": "Der n8n-Workflow für die Code-Reviews hängt seit gestern Abend, weil der Webhook von Forgejo keine Antwort mehr bekommt. Im Log steht ein Timeout nach 30 Minuten, was darauf hindeutet, dass das Model bei OpenRouter überlastet war. Ich baue jetzt eine Wiederholung mit kurzer Wartezeit ein. Außerdem soll der Workflow eine Benachrichtigung schicken, wenn ein Review länger als 5 Minuten dauert, damit ich nicht erst am nächsten Morgen merke, dass etwas klemmt.",
           "rejected": false,
           "stt_model": null,
-          "stt_ms": 1089
+          "stt_ms": 966
         }
       ],
       "score": {
@@ -399,10 +399,10 @@
             "max": 1.0
           },
           "wer": {
-            "mean": 0.0273972602739726,
+            "mean": 0.0410958904109589,
             "spread": 0.0,
-            "min": 0.0273972602739726,
-            "max": 0.0273972602739726
+            "min": 0.0410958904109589,
+            "max": 0.0410958904109589
           }
         },
         "final": {
@@ -425,36 +425,36 @@
       "runs": [
         {
           "cleaned": "Für die Spracherkennung nutze ich Voxtral von Mistral. Die Bereinigung übernimmt ein kleineres Mistral-Modell über OpenRouter. Wenn Mistral überlastet ist, springt Gemini als Fallback ein. Ein typisches Diktat kostet weniger als ein Zehntel Cent. Im Monat komme ich auf ungefähr 1,20 Euro. Ärgerlich ist nur, dass die Eigennamen wie Noctalia oder Obsidian manchmal falsch ankommen, obwohl sie im Prompt stehen. Genau dafür soll der Benchmark zeigen, ob eine Änderung am Prompt wirklich etwas verbessert.",
-          "cleanup_ms": 1621,
+          "cleanup_ms": 1900,
           "error": null,
           "final": "Für die Spracherkennung nutze ich Voxtral von Mistral. Die Bereinigung übernimmt ein kleineres Mistral-Modell über OpenRouter. Wenn Mistral überlastet ist, springt Gemini als Fallback ein. Ein typisches Diktat kostet weniger als ein Zehntel Cent. Im Monat komme ich auf ungefähr 1,20 Euro. Ärgerlich ist nur, dass die Eigennamen wie Noctalia oder Obsidian manchmal falsch ankommen, obwohl sie im Prompt stehen. Genau dafür soll der Benchmark zeigen, ob eine Änderung am Prompt wirklich etwas verbessert.",
           "model": "mistralai/mistral-small-2603",
           "raw": "Für die Spracherkennung nutze ich Voxtral von Mistral. Die Bereinigung übernimmt ein kleineres Mistral-Model über OpenRouter. Wenn Mistral überlastet ist, springt Gemini als Fallback ein. Ein typisches Diktat kostet weniger als ein Zehntel Cent. Im Monat komme ich auf ungefähr 1,20 Euro. Ärgerlich ist nur, dass die Eigennamen wie Vicuña oder Obsidian manchmal falsch ankommen. Obwohl sie im Prompt stehen. Genau dafür soll der Benchmark zeigen, ob eine Änderung am Prompt wirklich etwas verbessert.",
           "rejected": false,
           "stt_model": null,
-          "stt_ms": 1235
+          "stt_ms": 1112
         },
         {
           "cleaned": "Für die Spracherkennung nutze ich Voxtral von Mistral. Die Bereinigung übernimmt ein kleineres Mistral-Modell über OpenRouter. Wenn Mistral überlastet ist, springt Gemini als Fallback ein. Ein typisches Diktat kostet weniger als ein Zehntel Cent. Im Monat komme ich auf ungefähr 1,20 Euro. Ärgerlich ist nur, dass die Eigennamen wie Noctalia oder Obsidian manchmal falsch ankommen, obwohl sie im Prompt stehen. Genau dafür soll der Benchmark zeigen, ob eine Änderung am Prompt wirklich etwas verbessert.",
-          "cleanup_ms": 1475,
+          "cleanup_ms": 3001,
           "error": null,
           "final": "Für die Spracherkennung nutze ich Voxtral von Mistral. Die Bereinigung übernimmt ein kleineres Mistral-Modell über OpenRouter. Wenn Mistral überlastet ist, springt Gemini als Fallback ein. Ein typisches Diktat kostet weniger als ein Zehntel Cent. Im Monat komme ich auf ungefähr 1,20 Euro. Ärgerlich ist nur, dass die Eigennamen wie Noctalia oder Obsidian manchmal falsch ankommen, obwohl sie im Prompt stehen. Genau dafür soll der Benchmark zeigen, ob eine Änderung am Prompt wirklich etwas verbessert.",
           "model": "mistralai/mistral-small-2603",
           "raw": "Für die Spracherkennung nutze ich Voxtral von Mistral. Die Bereinigung übernimmt ein kleineres Mistral-Model über OpenRouter. Wenn Mistral überlastet ist, springt Gemini als Fallback ein. Ein typisches Diktat kostet weniger als ein Zehntel Cent. Im Monat komme ich auf ungefähr 1,20 Euro. Ärgerlich ist nur, dass die Eigennamen wie Vicuña oder Obsidian manchmal falsch ankommen. Obwohl sie im Prompt stehen. Genau dafür soll der Benchmark zeigen, ob eine Änderung am Prompt wirklich etwas verbessert.",
           "rejected": false,
           "stt_model": null,
-          "stt_ms": 1495
+          "stt_ms": 1050
         },
         {
           "cleaned": "Für die Spracherkennung nutze ich Voxtral von Mistral. Die Bereinigung übernimmt ein kleineres Mistral-Modell über OpenRouter. Wenn Mistral überlastet ist, springt Gemini als Fallback ein. Ein typisches Diktat kostet weniger als ein Zehntel Cent. Im Monat komme ich auf ungefähr 1,20 Euro. Ärgerlich ist nur, dass die Eigennamen wie Noctalia oder Obsidian manchmal falsch ankommen, obwohl sie im Prompt stehen. Genau dafür soll der Benchmark zeigen, ob eine Änderung am Prompt wirklich etwas verbessert.",
-          "cleanup_ms": 3938,
+          "cleanup_ms": 1518,
           "error": null,
           "final": "Für die Spracherkennung nutze ich Voxtral von Mistral. Die Bereinigung übernimmt ein kleineres Mistral-Modell über OpenRouter. Wenn Mistral überlastet ist, springt Gemini als Fallback ein. Ein typisches Diktat kostet weniger als ein Zehntel Cent. Im Monat komme ich auf ungefähr 1,20 Euro. Ärgerlich ist nur, dass die Eigennamen wie Noctalia oder Obsidian manchmal falsch ankommen, obwohl sie im Prompt stehen. Genau dafür soll der Benchmark zeigen, ob eine Änderung am Prompt wirklich etwas verbessert.",
           "model": "mistralai/mistral-small-2603",
           "raw": "Für die Spracherkennung nutze ich Voxtral von Mistral. Die Bereinigung übernimmt ein kleineres Mistral-Model über OpenRouter. Wenn Mistral überlastet ist, springt Gemini als Fallback ein. Ein typisches Diktat kostet weniger als ein Zehntel Cent. Im Monat komme ich auf ungefähr 1,20 Euro. Ärgerlich ist nur, dass die Eigennamen wie Vicuña oder Obsidian manchmal falsch ankommen. Obwohl sie im Prompt stehen. Genau dafür soll der Benchmark zeigen, ob eine Änderung am Prompt wirklich etwas verbessert.",
           "rejected": false,
           "stt_model": null,
-          "stt_ms": 1380
+          "stt_ms": 1052
         }
       ],
       "score": {
@@ -491,66 +491,66 @@
     "08-zertifikat-rechnung": {
       "runs": [
         {
-          "cleaned": "Am 15. Januar 2027 läuft das Zertifikat für die externe Domain ab. Das muss ich vorher erneuern. Außerdem ist die Rechnung für den Speicher beim Hoster angekommen. 47,80 € für das ganze Jahr, also deutlich günstiger als gedacht. Die Zugangsdaten für die nächtliche Sicherung liegen jetzt als agenix-secret im Repository. Und die Wiederherstellung habe ich letzte Woche einmal komplett durchgespielt. Ob die Sicherung nach einem Stromausfall sauber weiterläuft, muss ich noch prüfen.",
-          "cleanup_ms": 4555,
+          "cleaned": "Am 15. Januar 2027 läuft das Zertifikat für die externe Domain ab. Das muss ich vorher erneuern. Außerdem ist die Rechnung für den Speicher beim Hoster angekommen. 47,80 Euro für das ganze Jahr, also deutlich günstiger als gedacht. Die Zugangsdaten für die nächtliche Sicherung liegen jetzt als agenix-secret im Repository. Und die Wiederherstellung habe ich letzte Woche einmal komplett durchgespielt. Ob die Sicherung nach einem Stromausfall sauber weiterläuft, muss ich noch prüfen.",
+          "cleanup_ms": 1572,
           "error": null,
-          "final": "Am 15. Januar 2027 läuft das Zertifikat für die externe Domain ab. Das muss ich vorher erneuern. Außerdem ist die Rechnung für den Speicher beim Hoster angekommen. 47,80 € für das ganze Jahr, also deutlich günstiger als gedacht. Die Zugangsdaten für die nächtliche Sicherung liegen jetzt als agenix-secret im Repository. Und die Wiederherstellung habe ich letzte Woche einmal komplett durchgespielt. Ob die Sicherung nach einem Stromausfall sauber weiterläuft, muss ich noch prüfen.",
+          "final": "Am 15. Januar 2027 läuft das Zertifikat für die externe Domain ab. Das muss ich vorher erneuern. Außerdem ist die Rechnung für den Speicher beim Hoster angekommen. 47,80 Euro für das ganze Jahr, also deutlich günstiger als gedacht. Die Zugangsdaten für die nächtliche Sicherung liegen jetzt als agenix-secret im Repository. Und die Wiederherstellung habe ich letzte Woche einmal komplett durchgespielt. Ob die Sicherung nach einem Stromausfall sauber weiterläuft, muss ich noch prüfen.",
           "model": "mistralai/mistral-small-2603",
-          "raw": "Am 15. Januar 2027 läuft das Zertifikat für die externe Domain ab. Das muss ich vorher erneuern. Außerdem ist die Rechnung für den Speicher beim Hoster angekommen. 47,80 € für das ganze Jahr, also deutlich günstiger als gedacht. Die Zugangsdaten für die nächtliche Sicherung liegen jetzt als hnyx-secret im Repository. Und die Wiederherstellung habe ich letzte Woche einmal komplett durchgespielt. Ob die Sicherung nach einem Stromausfall sauber weiterläuft, muss ich noch prüfen.",
+          "raw": "Am 15. Januar 2027 läuft das Zertifikat für die externe Domain ab. Das muss ich vorher erneuern. Außerdem ist die Rechnung für den Speicher beim Hoster angekommen. 47,80 Euro für das ganze Jahr, also deutlich günstiger als gedacht. Die Zugangsdaten für die nächtliche Sicherung liegen jetzt als hnix-secret im Repository. Und die Wiederherstellung habe ich letzte Woche einmal komplett durchgespielt. Ob die Sicherung nach einem Stromausfall sauber weiterläuft, muss ich noch prüfen.",
           "rejected": false,
           "stt_model": null,
-          "stt_ms": 1374
+          "stt_ms": 1240
         },
         {
-          "cleaned": "Am 15. Januar 2027 läuft das Zertifikat für die externe Domain ab. Das muss ich vorher erneuern. Außerdem ist die Rechnung für den Speicher beim Hoster angekommen. 47,80 € für das ganze Jahr, also deutlich günstiger als gedacht. Die Zugangsdaten für die nächtliche Sicherung liegen jetzt als agenix-secret im Repository. Und die Wiederherstellung habe ich letzte Woche einmal komplett durchgespielt. Ob die Sicherung nach einem Stromausfall sauber weiterläuft, muss ich noch prüfen.",
-          "cleanup_ms": 1701,
+          "cleaned": "Am 15. Januar 2027 läuft das Zertifikat für die externe Domain ab. Das muss ich vorher erneuern. Außerdem ist die Rechnung für den Speicher beim Hoster angekommen. 47,80 Euro für das ganze Jahr, also deutlich günstiger als gedacht. Die Zugangsdaten für die nächtliche Sicherung liegen jetzt als hnix-secret im Repository. Und die Wiederherstellung habe ich letzte Woche einmal komplett durchgespielt. Ob die Sicherung nach einem Stromausfall sauber weiterläuft, muss ich noch prüfen.",
+          "cleanup_ms": 2963,
           "error": null,
-          "final": "Am 15. Januar 2027 läuft das Zertifikat für die externe Domain ab. Das muss ich vorher erneuern. Außerdem ist die Rechnung für den Speicher beim Hoster angekommen. 47,80 € für das ganze Jahr, also deutlich günstiger als gedacht. Die Zugangsdaten für die nächtliche Sicherung liegen jetzt als agenix-secret im Repository. Und die Wiederherstellung habe ich letzte Woche einmal komplett durchgespielt. Ob die Sicherung nach einem Stromausfall sauber weiterläuft, muss ich noch prüfen.",
+          "final": "Am 15. Januar 2027 läuft das Zertifikat für die externe Domain ab. Das muss ich vorher erneuern. Außerdem ist die Rechnung für den Speicher beim Hoster angekommen. 47,80 Euro für das ganze Jahr, also deutlich günstiger als gedacht. Die Zugangsdaten für die nächtliche Sicherung liegen jetzt als hnix-secret im Repository. Und die Wiederherstellung habe ich letzte Woche einmal komplett durchgespielt. Ob die Sicherung nach einem Stromausfall sauber weiterläuft, muss ich noch prüfen.",
           "model": "mistralai/mistral-small-2603",
-          "raw": "Am 15. Januar 2027 läuft das Zertifikat für die externe Domain ab. Das muss ich vorher erneuern. Außerdem ist die Rechnung für den Speicher beim Hoster angekommen. 47,80 € für das ganze Jahr, also deutlich günstiger als gedacht. Die Zugangsdaten für die nächtliche Sicherung liegen jetzt als hnyx-secret im Repository. Und die Wiederherstellung habe ich letzte Woche einmal komplett durchgespielt. Ob die Sicherung nach einem Stromausfall sauber weiterläuft, muss ich noch prüfen.",
+          "raw": "Am 15. Januar 2027 läuft das Zertifikat für die externe Domain ab. Das muss ich vorher erneuern. Außerdem ist die Rechnung für den Speicher beim Hoster angekommen. 47,80 Euro für das ganze Jahr, also deutlich günstiger als gedacht. Die Zugangsdaten für die nächtliche Sicherung liegen jetzt als hnix-secret im Repository. Und die Wiederherstellung habe ich letzte Woche einmal komplett durchgespielt. Ob die Sicherung nach einem Stromausfall sauber weiterläuft, muss ich noch prüfen.",
           "rejected": false,
           "stt_model": null,
-          "stt_ms": 1532
+          "stt_ms": 924
         },
         {
-          "cleaned": "Am 15. Januar 2027 läuft das Zertifikat für die externe Domain ab. Das muss ich vorher erneuern. Außerdem ist die Rechnung für den Speicher beim Hoster angekommen. 47,80 € für das ganze Jahr, also deutlich günstiger als gedacht. Die Zugangsdaten für die nächtliche Sicherung liegen jetzt als hnyx-secret im Repository. Und die Wiederherstellung habe ich letzte Woche einmal komplett durchgespielt. Ob die Sicherung nach einem Stromausfall sauber weiterläuft, muss ich noch prüfen.",
-          "cleanup_ms": 1580,
+          "cleaned": "Am 15. Januar 2027 läuft das Zertifikat für die externe Domain ab. Das muss ich vorher erneuern. Außerdem ist die Rechnung für den Speicher beim Hoster angekommen. 47,80 Euro für das ganze Jahr, also deutlich günstiger als gedacht. Die Zugangsdaten für die nächtliche Sicherung liegen jetzt als nix-secret im Repository. Und die Wiederherstellung habe ich letzte Woche einmal komplett durchgespielt. Ob die Sicherung nach einem Stromausfall sauber weiterläuft, muss ich noch prüfen.",
+          "cleanup_ms": 3214,
           "error": null,
-          "final": "Am 15. Januar 2027 läuft das Zertifikat für die externe Domain ab. Das muss ich vorher erneuern. Außerdem ist die Rechnung für den Speicher beim Hoster angekommen. 47,80 € für das ganze Jahr, also deutlich günstiger als gedacht. Die Zugangsdaten für die nächtliche Sicherung liegen jetzt als hnyx-secret im Repository. Und die Wiederherstellung habe ich letzte Woche einmal komplett durchgespielt. Ob die Sicherung nach einem Stromausfall sauber weiterläuft, muss ich noch prüfen.",
+          "final": "Am 15. Januar 2027 läuft das Zertifikat für die externe Domain ab. Das muss ich vorher erneuern. Außerdem ist die Rechnung für den Speicher beim Hoster angekommen. 47,80 Euro für das ganze Jahr, also deutlich günstiger als gedacht. Die Zugangsdaten für die nächtliche Sicherung liegen jetzt als nix-secret im Repository. Und die Wiederherstellung habe ich letzte Woche einmal komplett durchgespielt. Ob die Sicherung nach einem Stromausfall sauber weiterläuft, muss ich noch prüfen.",
           "model": "mistralai/mistral-small-2603",
-          "raw": "Am 15. Januar 2027 läuft das Zertifikat für die externe Domain ab. Das muss ich vorher erneuern. Außerdem ist die Rechnung für den Speicher beim Hoster angekommen. 47,80 € für das ganze Jahr, also deutlich günstiger als gedacht. Die Zugangsdaten für die nächtliche Sicherung liegen jetzt als hnyx-secret im Repository. Und die Wiederherstellung habe ich letzte Woche einmal komplett durchgespielt. Ob die Sicherung nach einem Stromausfall sauber weiterläuft, muss ich noch prüfen.",
+          "raw": "Am 15. Januar 2027 läuft das Zertifikat für die externe Domain ab. Das muss ich vorher erneuern. Außerdem ist die Rechnung für den Speicher beim Hoster angekommen. 47,80 Euro für das ganze Jahr, also deutlich günstiger als gedacht. Die Zugangsdaten für die nächtliche Sicherung liegen jetzt als hnix-secret im Repository. Und die Wiederherstellung habe ich letzte Woche einmal komplett durchgespielt. Ob die Sicherung nach einem Stromausfall sauber weiterläuft, muss ich noch prüfen.",
           "rejected": false,
           "stt_model": null,
-          "stt_ms": 1290
+          "stt_ms": 1079
         }
       ],
       "score": {
         "raw": {
           "hits": {
-            "mean": 0.6666666666666666,
+            "mean": 0.8333333333333334,
             "spread": 0.0,
-            "min": 0.6666666666666666,
-            "max": 0.6666666666666666
+            "min": 0.8333333333333334,
+            "max": 0.8333333333333334
           },
           "wer": {
-            "mean": 0.04054054054054054,
+            "mean": 0.02702702702702703,
             "spread": 0.0,
-            "min": 0.04054054054054054,
-            "max": 0.04054054054054054
+            "min": 0.02702702702702703,
+            "max": 0.02702702702702703
           }
         },
         "final": {
           "hits": {
-            "mean": 0.7777777777777778,
-            "spread": 0.16666666666666674,
-            "min": 0.6666666666666666,
-            "max": 0.8333333333333334
+            "mean": 0.888888888888889,
+            "spread": 0.16666666666666663,
+            "min": 0.8333333333333334,
+            "max": 1.0
           },
           "wer": {
-            "mean": 0.031531531531531536,
+            "mean": 0.022522522522522525,
             "spread": 0.013513513513513514,
-            "min": 0.02702702702702703,
-            "max": 0.04054054054054054
+            "min": 0.013513513513513514,
+            "max": 0.02702702702702703
           }
         }
       }
@@ -558,52 +558,52 @@
     "09-frei-wochenplan": {
       "runs": [
         {
-          "cleaned": "Lassen Sie uns über meinen Wochenplan für die Auszeit reden. Am Montag mache ich Weiterbildung, am Mittwoch mache ich Home Lab. Die Aufgaben aus den Obsidian-Notizen sollten bitte als Vikunja Tasks angelegt werden. Am Freitag habe ich einen Termin am 11. Dezember um 14:30. Und warum das Ganze? Aufgaben gehen sonst unter, wenn sie nur in einer Notiz stehen. Deswegen sollen die so angelegt werden. Bitte legen Sie eine Aufgabe an. Was ich noch besorgen muss, ist ein Straßenbahn-Ticket, weil ich morgen in die Stadt fahren will. Und Kaffeebohnen muss ich auch kaufen, weil mein Kaffeevorrat zu Ende geht. Und ohne Kaffee geht gar nichts.",
-          "cleanup_ms": 1917,
+          "cleaned": "Lassen Sie uns über meinen Wochenplan für die Auszeit reden. Am Montag mache ich Weiterbildung, am Mittwoch mache ich HomeLab. Die Aufgaben aus den Obsidian-Notizen sollten bitte als Vikunja-Task angelegt werden. Am Freitag habe ich einen Termin am 11. Dezember um 14:30 Uhr. Und warum das Ganze? Aufgaben gehen sonst unter, wenn sie nur in einer Notiz stehen. Deshalb sollen die so angelegt werden. Bitte stellen Sie eine Aufgabe. Was ich noch besorgen muss, ist ein Straßenbahn-Ticket, weil ich morgen in die Stadt fahren will. Kaffeebohnen muss ich auch kaufen, weil mein Kaffeevorrat zu Ende geht und ohne Kaffee geht gar nichts.",
+          "cleanup_ms": 1806,
           "error": null,
-          "final": "Lassen Sie uns über meinen Wochenplan für die Auszeit reden. Am Montag mache ich Weiterbildung, am Mittwoch mache ich Home Lab. Die Aufgaben aus den Obsidian-Notizen sollten bitte als Vikunja Tasks angelegt werden. Am Freitag habe ich einen Termin am 11. Dezember um 14:30. Und warum das Ganze? Aufgaben gehen sonst unter, wenn sie nur in einer Notiz stehen. Deswegen sollen die so angelegt werden. Bitte legen Sie eine Aufgabe an. Was ich noch besorgen muss, ist ein Straßenbahn-Ticket, weil ich morgen in die Stadt fahren will. Und Kaffeebohnen muss ich auch kaufen, weil mein Kaffeevorrat zu Ende geht. Und ohne Kaffee geht gar nichts.",
+          "final": "Lassen Sie uns über meinen Wochenplan für die Auszeit reden. Am Montag mache ich Weiterbildung, am Mittwoch mache ich HomeLab. Die Aufgaben aus den Obsidian-Notizen sollten bitte als Vikunja-Task angelegt werden. Am Freitag habe ich einen Termin am 11. Dezember um 14:30 Uhr. Und warum das Ganze? Aufgaben gehen sonst unter, wenn sie nur in einer Notiz stehen. Deshalb sollen die so angelegt werden. Bitte stellen Sie eine Aufgabe. Was ich noch besorgen muss, ist ein Straßenbahn-Ticket, weil ich morgen in die Stadt fahren will. Kaffeebohnen muss ich auch kaufen, weil mein Kaffeevorrat zu Ende geht und ohne Kaffee geht gar nichts.",
           "model": "mistralai/mistral-small-2603",
-          "raw": "Lassen Sie über meinen Wochenplan für die Auszeit reden. Am Montag mache ich Weiterbildung, am Mittwoch mache ich Home Lab. Die Aufgaben aus den Obsidian-Notizen sollten bitte als Vicunia Tasks angelegt werden. Am Freitag habe ich einen Termin am 11. Dezember um 14:30. Und warum das Ganze? Ja, Aufgaben gehen sonst unter, wenn sie nur in einer Notiz stehen. Deswegen sollen die so angelegt werden. Ach ja, bitte eine Aufgabe stellen. Was ich noch besorgen muss, ist ein Straßenbahn-Ticket, weil ich ja morgen in die Stadt fahren will. Und Kaffeebohnen muss ich auch kaufen, weil mein Kaffeevorrat geht zu Ende. Und ohne Kaffee geht gar nichts.",
+          "raw": "Lassen Sie über meinen Wochenplan für die Auszeit reden. Am Montag mache ich Weiterbildung, am Mittwoch mache ich HomeLab. Die Aufgaben aus den Obsidian-Notizen sollten bitte als Vicunia-Task angelegt werden. Am Freitag habe ich einen Termin am 11. Dezember um 14.30 Uhr. Und warum das Ganze? Ja, Aufgaben gehen sonst unter, wenn sie nur in einer Notiz stehen. Deswegen sollen die so angelegt werden. Ach ja, bitte eine Aufgabe stellen. Was ich noch besorgen muss, ist ein Straßenbahn-Ticket, weil ich ja morgen in die Stadt fahren will. Kaffeebohnen muss ich auch kaufen, weil mein Kaffeevorrat geht zu Ende und ohne Kaffee geht gar nichts.",
           "rejected": false,
           "stt_model": null,
-          "stt_ms": 1328
+          "stt_ms": 1596
         },
         {
-          "cleaned": "Lassen Sie uns über meinen Wochenplan für die Auszeit reden. Am Montag mache ich Weiterbildung, am Mittwoch Home Lab. Die Aufgaben aus den Obsidian-Notizen sollten bitte als Vikunja Tasks angelegt werden. Am Freitag habe ich einen Termin am 11. Dezember um 14:30. Und warum das Ganze? Aufgaben gehen sonst unter, wenn sie nur in einer Notiz stehen. Deswegen sollen die so angelegt werden. Bitte stellen Sie eine Aufgabe. Was ich noch besorgen muss, ist ein Straßenbahn-Ticket, weil ich morgen in die Stadt fahren will. Und Kaffeebohnen muss ich auch kaufen, weil mein Kaffeevorrat zu Ende geht. Und ohne Kaffee geht gar nichts.",
-          "cleanup_ms": 1699,
+          "cleaned": "Lassen Sie uns über meinen Wochenplan für die Auszeit reden. Am Montag mache ich Weiterbildung, am Mittwoch mache ich HomeLab. Die Aufgaben aus den Obsidian-Notizen sollten bitte als Vikunja-Task angelegt werden. Am Freitag habe ich einen Termin am 11. Dezember um 14:30 Uhr. Und warum das Ganze? Aufgaben gehen sonst unter, wenn sie nur in einer Notiz stehen. Deshalb sollen die so angelegt werden. Bitte stellen Sie eine Aufgabe. Was ich noch besorgen muss, ist ein Straßenbahn-Ticket, weil ich morgen in die Stadt fahren will. Kaffeebohnen muss ich auch kaufen, weil mein Kaffeevorrat zu Ende geht und ohne Kaffee geht gar nichts.",
+          "cleanup_ms": 3509,
           "error": null,
-          "final": "Lassen Sie uns über meinen Wochenplan für die Auszeit reden. Am Montag mache ich Weiterbildung, am Mittwoch Home Lab. Die Aufgaben aus den Obsidian-Notizen sollten bitte als Vikunja Tasks angelegt werden. Am Freitag habe ich einen Termin am 11. Dezember um 14:30. Und warum das Ganze? Aufgaben gehen sonst unter, wenn sie nur in einer Notiz stehen. Deswegen sollen die so angelegt werden. Bitte stellen Sie eine Aufgabe. Was ich noch besorgen muss, ist ein Straßenbahn-Ticket, weil ich morgen in die Stadt fahren will. Und Kaffeebohnen muss ich auch kaufen, weil mein Kaffeevorrat zu Ende geht. Und ohne Kaffee geht gar nichts.",
+          "final": "Lassen Sie uns über meinen Wochenplan für die Auszeit reden. Am Montag mache ich Weiterbildung, am Mittwoch mache ich HomeLab. Die Aufgaben aus den Obsidian-Notizen sollten bitte als Vikunja-Task angelegt werden. Am Freitag habe ich einen Termin am 11. Dezember um 14:30 Uhr. Und warum das Ganze? Aufgaben gehen sonst unter, wenn sie nur in einer Notiz stehen. Deshalb sollen die so angelegt werden. Bitte stellen Sie eine Aufgabe. Was ich noch besorgen muss, ist ein Straßenbahn-Ticket, weil ich morgen in die Stadt fahren will. Kaffeebohnen muss ich auch kaufen, weil mein Kaffeevorrat zu Ende geht und ohne Kaffee geht gar nichts.",
           "model": "mistralai/mistral-small-2603",
-          "raw": "Lassen Sie über meinen Wochenplan für die Auszeit reden. Am Montag mache ich Weiterbildung, am Mittwoch mache ich Home Lab. Die Aufgaben aus den Obsidian-Notizen sollten bitte als Vicunia Tasks angelegt werden. Am Freitag habe ich einen Termin am 11. Dezember um 14:30. Und warum das Ganze? Ja, Aufgaben gehen sonst unter, wenn sie nur in einer Notiz stehen. Deswegen sollen die so angelegt werden. Ach ja, bitte eine Aufgabe stellen. Was ich noch besorgen muss, ist ein Straßenbahn-Ticket, weil ich ja morgen in die Stadt fahren will. Und Kaffeebohnen muss ich auch kaufen, weil mein Kaffeevorrat geht zu Ende. Und ohne Kaffee geht gar nichts.",
+          "raw": "Lassen Sie über meinen Wochenplan für die Auszeit reden. Am Montag mache ich Weiterbildung, am Mittwoch mache ich HomeLab. Die Aufgaben aus den Obsidian-Notizen sollten bitte als Vicunia-Task angelegt werden. Am Freitag habe ich einen Termin am 11. Dezember um 14.30 Uhr. Und warum das Ganze? Ja, Aufgaben gehen sonst unter, wenn sie nur in einer Notiz stehen. Deswegen sollen die so angelegt werden. Ach ja, bitte eine Aufgabe stellen. Was ich noch besorgen muss, ist ein Straßenbahn-Ticket, weil ich ja morgen in die Stadt fahren will. Kaffeebohnen muss ich auch kaufen, weil mein Kaffeevorrat geht zu Ende und ohne Kaffee geht gar nichts.",
           "rejected": false,
           "stt_model": null,
-          "stt_ms": 1369
+          "stt_ms": 1218
         },
         {
-          "cleaned": "Lassen Sie uns über meinen Wochenplan für die Auszeit reden. Am Montag mache ich Weiterbildung, am Mittwoch mache ich Home Lab. Die Aufgaben aus den Obsidian-Notizen sollten bitte als Vikunja Tasks angelegt werden. Am Freitag habe ich einen Termin am 11. Dezember um 14:30. Und warum das Ganze? Aufgaben gehen sonst unter, wenn sie nur in einer Notiz stehen. Deswegen sollen die so angelegt werden. Bitte stellen Sie eine Aufgabe. Was ich noch besorgen muss, ist ein Straßenbahn-Ticket, weil ich morgen in die Stadt fahren will. Und Kaffeebohnen muss ich auch kaufen, weil mein Kaffeevorrat zu Ende geht. Und ohne Kaffee geht gar nichts.",
-          "cleanup_ms": 1578,
+          "cleaned": "Lassen Sie uns über meinen Wochenplan für die Auszeit reden. Am Montag mache ich Weiterbildung, am Mittwoch mache ich HomeLab. Die Aufgaben aus den Obsidian-Notizen sollten bitte als Vikunja-Task angelegt werden. Am Freitag habe ich einen Termin am 11. Dezember um 14:30 Uhr. Und warum das Ganze? Aufgaben gehen sonst unter, wenn sie nur in einer Notiz stehen. Deshalb sollen die so angelegt werden. Bitte stellen Sie eine Aufgabe. Was ich noch besorgen muss, ist ein Straßenbahn-Ticket, weil ich morgen in die Stadt fahren will. Kaffeebohnen muss ich auch kaufen, weil mein Kaffeevorrat zu Ende geht und ohne Kaffee geht gar nichts.",
+          "cleanup_ms": 3309,
           "error": null,
-          "final": "Lassen Sie uns über meinen Wochenplan für die Auszeit reden. Am Montag mache ich Weiterbildung, am Mittwoch mache ich Home Lab. Die Aufgaben aus den Obsidian-Notizen sollten bitte als Vikunja Tasks angelegt werden. Am Freitag habe ich einen Termin am 11. Dezember um 14:30. Und warum das Ganze? Aufgaben gehen sonst unter, wenn sie nur in einer Notiz stehen. Deswegen sollen die so angelegt werden. Bitte stellen Sie eine Aufgabe. Was ich noch besorgen muss, ist ein Straßenbahn-Ticket, weil ich morgen in die Stadt fahren will. Und Kaffeebohnen muss ich auch kaufen, weil mein Kaffeevorrat zu Ende geht. Und ohne Kaffee geht gar nichts.",
+          "final": "Lassen Sie uns über meinen Wochenplan für die Auszeit reden. Am Montag mache ich Weiterbildung, am Mittwoch mache ich HomeLab. Die Aufgaben aus den Obsidian-Notizen sollten bitte als Vikunja-Task angelegt werden. Am Freitag habe ich einen Termin am 11. Dezember um 14:30 Uhr. Und warum das Ganze? Aufgaben gehen sonst unter, wenn sie nur in einer Notiz stehen. Deshalb sollen die so angelegt werden. Bitte stellen Sie eine Aufgabe. Was ich noch besorgen muss, ist ein Straßenbahn-Ticket, weil ich morgen in die Stadt fahren will. Kaffeebohnen muss ich auch kaufen, weil mein Kaffeevorrat zu Ende geht und ohne Kaffee geht gar nichts.",
           "model": "mistralai/mistral-small-2603",
-          "raw": "Lassen Sie über meinen Wochenplan für die Auszeit reden. Am Montag mache ich Weiterbildung, am Mittwoch mache ich Home Lab. Die Aufgaben aus den Obsidian-Notizen sollten bitte als Vicunia Tasks angelegt werden. Am Freitag habe ich einen Termin am 11. Dezember um 14:30. Und warum das Ganze? Ja, Aufgaben gehen sonst unter, wenn sie nur in einer Notiz stehen. Deswegen sollen die so angelegt werden. Ach ja, bitte eine Aufgabe stellen. Was ich noch besorgen muss, ist ein Straßenbahn-Ticket, weil ich ja morgen in die Stadt fahren will. Und Kaffeebohnen muss ich auch kaufen, weil mein Kaffeevorrat geht zu Ende. Und ohne Kaffee geht gar nichts.",
+          "raw": "Lassen Sie über meinen Wochenplan für die Auszeit reden. Am Montag mache ich Weiterbildung, am Mittwoch mache ich HomeLab. Die Aufgaben aus den Obsidian-Notizen sollten bitte als Vicunia-Task angelegt werden. Am Freitag habe ich einen Termin am 11. Dezember um 14.30 Uhr. Und warum das Ganze? Ja, Aufgaben gehen sonst unter, wenn sie nur in einer Notiz stehen. Deswegen sollen die so angelegt werden. Ach ja, bitte eine Aufgabe stellen. Was ich noch besorgen muss, ist ein Straßenbahn-Ticket, weil ich ja morgen in die Stadt fahren will. Kaffeebohnen muss ich auch kaufen, weil mein Kaffeevorrat geht zu Ende und ohne Kaffee geht gar nichts.",
           "rejected": false,
           "stt_model": null,
-          "stt_ms": 1106
+          "stt_ms": 1314
         }
       ],
       "score": {
         "raw": {
           "hits": {
-            "mean": 0.7142857142857143,
+            "mean": 0.5714285714285714,
             "spread": 0.0,
-            "min": 0.7142857142857143,
-            "max": 0.7142857142857143
+            "min": 0.5714285714285714,
+            "max": 0.5714285714285714
           },
           "wer": {
-            "mean": 0.0462962962962963,
+            "mean": 0.05555555555555555,
             "spread": 0.0,
-            "min": 0.046296296296296294,
-            "max": 0.046296296296296294
+            "min": 0.05555555555555555,
+            "max": 0.05555555555555555
           }
         },
         "final": {
@@ -614,10 +614,10 @@
             "max": 0.8571428571428571
           },
           "wer": {
-            "mean": 0.11419753086419752,
-            "spread": 0.009259259259259259,
-            "min": 0.1111111111111111,
-            "max": 0.12037037037037036
+            "mean": 0.12962962962962962,
+            "spread": 0.0,
+            "min": 0.12962962962962962,
+            "max": 0.12962962962962962
           }
         }
       }
@@ -625,52 +625,52 @@
     "10-frei-claude-code": {
       "runs": [
         {
-          "cleaned": "So verwende ich Claude Code im Alltag mit seinen Skills, Hooks und Sub-Agents. Forgejo Issues lege ich per Skill an und lasse sie dann mit einem weiteren Skill umsetzen. Was gut läuft, würde ich mal sagen, Claude wird immer besser, Claude kennt mich immer besser und ich kann ihm immer mehr Sachen anvertrauen. Die Code Reviews funktionieren inzwischen richtig gut. Ich muss nur noch prüfen, ob ich eigentlich darauf vertrauen kann, dass es richtig gemerged wird. Das läuft richtig gut.\n\nWas nervt, sind so Kleinigkeiten wie Berechtigungen, die abgefragt werden, die eigentlich gar nicht sein müssten. Und seit Neuestem sagt Claude „Sieh zu mir“, obwohl wir uns eigentlich schon lange auf Du geeinigt haben. Außerdem hat der gitleaks-Hook einen Commit blockiert. Ich frage mich, warum, weil da war kein Secret – jedenfalls nicht, dass ich wüsste.\n\nUnd was ich als Nächstes machen will: Ich will einen Diktat-Benchmark mit Voxtral und Mistral erstellen, um bei zukünftigen Änderungen diesen Benchmark ausführen zu können, um zu sehen, ob es in die richtige Richtung geht oder nicht. Das spart mir wahrscheinlich viel Zeit, weil ich nicht jedes Mal neue Texte einsprechen muss.",
-          "cleanup_ms": 2826,
+          "cleaned": "So verwende ich Claude Code im Alltag mit seinen Skills, Hooks und Sub-Agents. Forgejo-Issues lege ich per Skill an und lasse sie dann mit einem weiteren Skill umsetzen. Was gut läuft, würde ich mal sagen, Claude wird immer besser, kennt mich immer besser und ich kann ihm immer mehr Sachen anvertrauen. Die Code Reviews funktionieren inzwischen richtig gut. Ich muss nur noch abrufen, und dann kann ich eigentlich darauf vertrauen, dass es richtig gemerged wird. Das läuft richtig gut.\n\nWas nervt, sind so Kleinigkeiten wie Berechtigungen, die abgefragt werden, die eigentlich gar nicht sein müssten. Und seit Neuestem sagt Claude „Sieh zu mir“, obwohl wir uns eigentlich schon lange auf „du“ geeinigt haben. Außerdem hat der gitleaks-Hook einen Commit blockiert. Ich frage mich warum, weil da war kein Secret – jedenfalls nicht, dass ich wüsste.\n\nUnd was ich als Nächstes machen will: Ich will ein Diktat-Benchmark mit Voxtral und Mistral erstellen, um bei zukünftigen Änderungen diesen Benchmark ausführen zu können, um zu sehen, ob es in die richtige Richtung geht oder nicht. Das spart mir wahrscheinlich viel Zeit, weil ich nicht jedes Mal neue Texte einsprechen muss.",
+          "cleanup_ms": 2977,
           "error": null,
-          "final": "So verwende ich Claude Code im Alltag mit seinen Skills, Hooks und Sub-Agents. Forgejo Issues lege ich per Skill an und lasse sie dann mit einem weiteren Skill umsetzen. Was gut läuft, würde ich mal sagen, Claude wird immer besser, Claude kennt mich immer besser und ich kann ihm immer mehr Sachen anvertrauen. Die Code Reviews funktionieren inzwischen richtig gut. Ich muss nur noch prüfen, ob ich eigentlich darauf vertrauen kann, dass es richtig gemerged wird. Das läuft richtig gut.\n\nWas nervt, sind so Kleinigkeiten wie Berechtigungen, die abgefragt werden, die eigentlich gar nicht sein müssten. Und seit Neuestem sagt Claude „Sieh zu mir“, obwohl wir uns eigentlich schon lange auf Du geeinigt haben. Außerdem hat der gitleaks-Hook einen Commit blockiert. Ich frage mich, warum, weil da war kein Secret – jedenfalls nicht, dass ich wüsste.\n\nUnd was ich als Nächstes machen will: Ich will einen Diktat-Benchmark mit Voxtral und Mistral erstellen, um bei zukünftigen Änderungen diesen Benchmark ausführen zu können, um zu sehen, ob es in die richtige Richtung geht oder nicht. Das spart mir wahrscheinlich viel Zeit, weil ich nicht jedes Mal neue Texte einsprechen muss.",
+          "final": "So verwende ich Claude Code im Alltag mit seinen Skills, Hooks und Sub-Agents. Forgejo-Issues lege ich per Skill an und lasse sie dann mit einem weiteren Skill umsetzen. Was gut läuft, würde ich mal sagen, Claude wird immer besser, kennt mich immer besser und ich kann ihm immer mehr Sachen anvertrauen. Die Code Reviews funktionieren inzwischen richtig gut. Ich muss nur noch abrufen, und dann kann ich eigentlich darauf vertrauen, dass es richtig gemerged wird. Das läuft richtig gut.\n\nWas nervt, sind so Kleinigkeiten wie Berechtigungen, die abgefragt werden, die eigentlich gar nicht sein müssten. Und seit Neuestem sagt Claude „Sieh zu mir“, obwohl wir uns eigentlich schon lange auf „du“ geeinigt haben. Außerdem hat der gitleaks-Hook einen Commit blockiert. Ich frage mich warum, weil da war kein Secret – jedenfalls nicht, dass ich wüsste.\n\nUnd was ich als Nächstes machen will: Ich will ein Diktat-Benchmark mit Voxtral und Mistral erstellen, um bei zukünftigen Änderungen diesen Benchmark ausführen zu können, um zu sehen, ob es in die richtige Richtung geht oder nicht. Das spart mir wahrscheinlich viel Zeit, weil ich nicht jedes Mal neue Texte einsprechen muss.",
           "model": "mistralai/mistral-small-2603",
-          "raw": "So verwende ich Claude Code im Alltag mit seinen Skills, Hooks und Sub-Agents. Forgejo Issues lege ich per Skill an und lasse sie dann mit einem weiteren Skill umsetzen. Was gut läuft, würde ich mal sagen, Claude wird immer besser, Claude kennt mich immer besser und ich kann ihm immer mehr Sachen anvertrauen. Die Code Reviews funktionieren inzwischen richtig gut. Ich muss nur noch prüfen. Kann ich eigentlich darauf vertrauen, dass es richtig gemerged wird. Das läuft richtig gut. Was nervt, sind so Kleinigkeiten wie Berechtigungen, werden abgefragt, die eigentlich gar nicht sein müssten. Und seit neuestem sagt Claude, sieh zu mir. Obwohl wir uns eigentlich schon lange auf Du geeinigt haben. Außerdem hat der GitLeaks-Hook einen Commit blockiert. Ich frage mich warum, weil da war kein Secret. Jedenfalls nicht, dass ich wüsste. Und was ich als nächstes machen will, ich will einen Diktat-Benchmark mit Voxtrill und Mistral erstellen, um bei zukünftigen Änderungen diesen Benchmark ausführen zu können, um zu sehen, ob es in die richtige Richtung geht oder nicht. Das spart mir wahrscheinlich viel Zeit, weil ich nicht jedes Mal neue Texte einsprechen muss.",
+          "raw": "So verwende ich Claude Code im Alltag mit seinen Skills, Hooks und Sub-Agents. Forgejo-Issues lege ich per Skill an und lasse sie dann mit einem weiteren Skill umsetzen. Was gut läuft, würde ich mal sagen, Claude wird immer besser, Claude kennt mich immer besser und ich kann ihm immer mehr Sachen anvertrauen. Die Code Reviews funktionieren inzwischen richtig gut. Ich muss nur noch abrufen. Und dann kann ich eigentlich darauf vertrauen, dass es richtig gemerged wird. Das läuft richtig gut. Was nervt, sind so Kleinigkeiten wie Berechtigungen, werden abgefragt, die eigentlich gar nicht sein müssten. Und seit neuestem sagt Claude, sieh zu mir, obwohl wir uns eigentlich schon lange auf du geeinigt haben. Außerdem hat der GitLeaks-Hook einen Commit blockiert. Ich frage mich warum, weil da war kein Secret. Jedenfalls nicht, dass ich wüsste. Und was ich als nächstes machen will, ich will ein Diktat-Benchmark mit Voxtrill und Mistrill erstellen, um bei zukünftigen Änderungen diesen Benchmark ausführen zu können, um zu sehen, ob es in die richtige Richtung geht oder nicht. Das spart mir wahrscheinlich viel Zeit, weil ich nicht jedes Mal neue Texte einsprechen muss.",
           "rejected": false,
           "stt_model": null,
-          "stt_ms": 1713
+          "stt_ms": 1973
         },
         {
-          "cleaned": "So verwende ich Claude Code im Alltag mit seinen Skills, Hooks und Sub-Agents. Forgejo-Issues lege ich per Skill an und lasse sie dann mit einem weiteren Skill umsetzen. Was gut läuft, würde ich mal sagen, Claude wird immer besser, kennt mich immer besser und ich kann ihm immer mehr Sachen anvertrauen. Die Code-Reviews funktionieren inzwischen richtig gut. Ich muss nur noch prüfen, ob ich eigentlich darauf vertrauen kann, dass es richtig gemerged wird. Das läuft richtig gut.\n\nWas nervt, sind so Kleinigkeiten wie Berechtigungen, die abgefragt werden, die eigentlich gar nicht sein müssten. Und seit Neuestem sagt Claude „Sieh zu mir“, obwohl wir uns eigentlich schon lange duzen. Außerdem hat der gitleaks-Hook einen Commit blockiert. Ich frage mich, warum, denn da war kein Secret – jedenfalls nicht, dass ich wüsste.\n\nUnd was ich als Nächstes machen will: Ich möchte einen Diktat-Benchmark mit Voxtral und Mistral erstellen, um bei zukünftigen Änderungen diesen Benchmark ausführen zu können und zu sehen, ob es in die richtige Richtung geht oder nicht. Das spart mir wahrscheinlich viel Zeit, weil ich nicht jedes Mal neue Texte einsprechen muss.",
-          "cleanup_ms": 3654,
+          "cleaned": "So verwende ich Claude Code im Alltag mit seinen Skills, Hooks und Sub-Agents. Forgejo-Issues lege ich per Skill an und lasse sie dann mit einem weiteren Skill umsetzen. Was gut läuft, würde ich mal sagen, Claude wird immer besser, Claude kennt mich immer besser und ich kann ihm immer mehr Sachen anvertrauen. Die Code Reviews funktionieren inzwischen richtig gut. Ich muss nur noch abrufen, und dann kann ich eigentlich darauf vertrauen, dass es richtig gemerged wird. Das läuft richtig gut.\n\nWas nervt, sind so Kleinigkeiten wie Berechtigungen, die abgefragt werden, die eigentlich gar nicht sein müssten. Und seit Neuestem sagt Claude „Sieh zu mir“, obwohl wir uns eigentlich schon lange auf Du geeinigt haben. Außerdem hat der gitleaks-Hook einen Commit blockiert. Ich frage mich warum, weil da war kein Secret – jedenfalls nicht, dass ich wüsste.\n\nUnd was ich als Nächstes machen will: Ich will ein Diktat-Benchmark mit Voxtral und Mistral erstellen, um bei zukünftigen Änderungen diesen Benchmark ausführen zu können, um zu sehen, ob es in die richtige Richtung geht oder nicht. Das spart mir wahrscheinlich viel Zeit, weil ich nicht jedes Mal neue Texte einsprechen muss.",
+          "cleanup_ms": 3698,
           "error": null,
-          "final": "So verwende ich Claude Code im Alltag mit seinen Skills, Hooks und Sub-Agents. Forgejo-Issues lege ich per Skill an und lasse sie dann mit einem weiteren Skill umsetzen. Was gut läuft, würde ich mal sagen, Claude wird immer besser, kennt mich immer besser und ich kann ihm immer mehr Sachen anvertrauen. Die Code-Reviews funktionieren inzwischen richtig gut. Ich muss nur noch prüfen, ob ich eigentlich darauf vertrauen kann, dass es richtig gemerged wird. Das läuft richtig gut.\n\nWas nervt, sind so Kleinigkeiten wie Berechtigungen, die abgefragt werden, die eigentlich gar nicht sein müssten. Und seit Neuestem sagt Claude „Sieh zu mir“, obwohl wir uns eigentlich schon lange duzen. Außerdem hat der gitleaks-Hook einen Commit blockiert. Ich frage mich, warum, denn da war kein Secret – jedenfalls nicht, dass ich wüsste.\n\nUnd was ich als Nächstes machen will: Ich möchte einen Diktat-Benchmark mit Voxtral und Mistral erstellen, um bei zukünftigen Änderungen diesen Benchmark ausführen zu können und zu sehen, ob es in die richtige Richtung geht oder nicht. Das spart mir wahrscheinlich viel Zeit, weil ich nicht jedes Mal neue Texte einsprechen muss.",
+          "final": "So verwende ich Claude Code im Alltag mit seinen Skills, Hooks und Sub-Agents. Forgejo-Issues lege ich per Skill an und lasse sie dann mit einem weiteren Skill umsetzen. Was gut läuft, würde ich mal sagen, Claude wird immer besser, Claude kennt mich immer besser und ich kann ihm immer mehr Sachen anvertrauen. Die Code Reviews funktionieren inzwischen richtig gut. Ich muss nur noch abrufen, und dann kann ich eigentlich darauf vertrauen, dass es richtig gemerged wird. Das läuft richtig gut.\n\nWas nervt, sind so Kleinigkeiten wie Berechtigungen, die abgefragt werden, die eigentlich gar nicht sein müssten. Und seit Neuestem sagt Claude „Sieh zu mir“, obwohl wir uns eigentlich schon lange auf Du geeinigt haben. Außerdem hat der gitleaks-Hook einen Commit blockiert. Ich frage mich warum, weil da war kein Secret – jedenfalls nicht, dass ich wüsste.\n\nUnd was ich als Nächstes machen will: Ich will ein Diktat-Benchmark mit Voxtral und Mistral erstellen, um bei zukünftigen Änderungen diesen Benchmark ausführen zu können, um zu sehen, ob es in die richtige Richtung geht oder nicht. Das spart mir wahrscheinlich viel Zeit, weil ich nicht jedes Mal neue Texte einsprechen muss.",
           "model": "mistralai/mistral-small-2603",
-          "raw": "So verwende ich Claude Code im Alltag mit seinen Skills, Hooks und Sub-Agents. Forgejo Issues lege ich per Skill an und lasse sie dann mit einem weiteren Skill umsetzen. Was gut läuft, würde ich mal sagen, Claude wird immer besser, Claude kennt mich immer besser und ich kann ihm immer mehr Sachen anvertrauen. Die Code Reviews funktionieren inzwischen richtig gut. Ich muss nur noch prüfen. Kann ich eigentlich darauf vertrauen, dass es richtig gemerged wird. Das läuft richtig gut. Was nervt, sind so Kleinigkeiten wie Berechtigungen, werden abgefragt, die eigentlich gar nicht sein müssten. Und seit neuestem sagt Claude, sieh zu mir. Obwohl wir uns eigentlich schon lange auf Du geeinigt haben. Außerdem hat der GitLeaks-Hook einen Commit blockiert. Ich frage mich warum, weil da war kein Secret. Jedenfalls nicht, dass ich wüsste. Und was ich als nächstes machen will, ich will einen Diktat-Benchmark mit Voxtrill und Mistral erstellen, um bei zukünftigen Änderungen diesen Benchmark ausführen zu können, um zu sehen, ob es in die richtige Richtung geht oder nicht. Das spart mir wahrscheinlich viel Zeit, weil ich nicht jedes Mal neue Texte einsprechen muss.",
+          "raw": "So verwende ich Claude Code im Alltag mit seinen Skills, Hooks und Sub-Agents. Forgejo-Issues lege ich per Skill an und lasse sie dann mit einem weiteren Skill umsetzen. Was gut läuft, würde ich mal sagen, Claude wird immer besser, Claude kennt mich immer besser und ich kann ihm immer mehr Sachen anvertrauen. Die Code Reviews funktionieren inzwischen richtig gut. Ich muss nur noch abrufen. Und dann kann ich eigentlich darauf vertrauen, dass es richtig gemerged wird. Das läuft richtig gut. Was nervt, sind so Kleinigkeiten wie Berechtigungen, werden abgefragt, die eigentlich gar nicht sein müssten. Und seit neuestem sagt Claude, sieh zu mir, obwohl wir uns eigentlich schon lange auf du geeinigt haben. Außerdem hat der GitLeaks-Hook einen Commit blockiert. Ich frage mich warum, weil da war kein Secret. Jedenfalls nicht, dass ich wüsste. Und was ich als nächstes machen will, ich will ein Diktat-Benchmark mit Voxtrill und Mistrill erstellen, um bei zukünftigen Änderungen diesen Benchmark ausführen zu können, um zu sehen, ob es in die richtige Richtung geht oder nicht. Das spart mir wahrscheinlich viel Zeit, weil ich nicht jedes Mal neue Texte einsprechen muss.",
           "rejected": false,
           "stt_model": null,
-          "stt_ms": 1891
+          "stt_ms": 1808
         },
         {
-          "cleaned": "So verwende ich Claude Code im Alltag mit seinen Skills, Hooks und Sub-Agents. Forgejo-Issues lege ich per Skill an und lasse sie dann mit einem weiteren Skill umsetzen. Was gut läuft, würde ich sagen, Claude wird immer besser, kennt mich immer besser und ich kann ihm immer mehr Sachen anvertrauen. Die Code-Reviews funktionieren inzwischen richtig gut. Ich muss nur noch prüfen, ob ich darauf vertrauen kann, dass es richtig gemerged wird. Das läuft richtig gut.\n\nWas nervt, sind so Kleinigkeiten wie Berechtigungen, die abgefragt werden, die eigentlich gar nicht sein müssten. Und seit Neuestem sagt Claude „Sieh zu mir“, obwohl wir uns eigentlich schon lange duzen. Außerdem hat der gitleaks-Hook einen Commit blockiert. Ich frage mich, warum, denn da war kein Secret – jedenfalls nicht, dass ich wüsste.\n\nUnd was ich als Nächstes machen will: Ich will einen Diktat-Benchmark mit Voxtral und Mistral erstellen, um bei zukünftigen Änderungen diesen Benchmark ausführen zu können und zu sehen, ob es in die richtige Richtung geht oder nicht. Das spart mir wahrscheinlich viel Zeit, weil ich nicht jedes Mal neue Texte einsprechen muss.",
-          "cleanup_ms": 3055,
+          "cleaned": "So verwende ich Claude Code im Alltag mit seinen Skills, Hooks und Sub-Agents. Forgejo-Issues lege ich per Skill an und lasse sie dann mit einem weiteren Skill umsetzen. Was gut läuft, würde ich mal sagen, Claude wird immer besser, kennt mich immer besser und ich kann ihm immer mehr Sachen anvertrauen. Die Code-Reviews funktionieren inzwischen richtig gut. Ich muss nur noch abrufen, und dann kann ich eigentlich darauf vertrauen, dass es richtig gemerged wird. Das läuft richtig gut.\n\nWas nervt, sind so Kleinigkeiten wie Berechtigungen, die abgefragt werden, die eigentlich gar nicht sein müssten. Und seit Neuestem sagt Claude „Sieh zu mir“, obwohl wir uns eigentlich schon lange auf Du geeinigt haben. Außerdem hat der gitleaks-Hook einen Commit blockiert. Ich frage mich warum, weil da war kein Secret – jedenfalls nicht, dass ich wüsste.\n\nUnd was ich als Nächstes machen will: Ich will ein Diktat-Benchmark mit Voxtral und Mistral erstellen, um bei zukünftigen Änderungen diesen Benchmark ausführen zu können, um zu sehen, ob es in die richtige Richtung geht oder nicht. Das spart mir wahrscheinlich viel Zeit, weil ich nicht jedes Mal neue Texte einsprechen muss.",
+          "cleanup_ms": 3016,
           "error": null,
-          "final": "So verwende ich Claude Code im Alltag mit seinen Skills, Hooks und Sub-Agents. Forgejo-Issues lege ich per Skill an und lasse sie dann mit einem weiteren Skill umsetzen. Was gut läuft, würde ich sagen, Claude wird immer besser, kennt mich immer besser und ich kann ihm immer mehr Sachen anvertrauen. Die Code-Reviews funktionieren inzwischen richtig gut. Ich muss nur noch prüfen, ob ich darauf vertrauen kann, dass es richtig gemerged wird. Das läuft richtig gut.\n\nWas nervt, sind so Kleinigkeiten wie Berechtigungen, die abgefragt werden, die eigentlich gar nicht sein müssten. Und seit Neuestem sagt Claude „Sieh zu mir“, obwohl wir uns eigentlich schon lange duzen. Außerdem hat der gitleaks-Hook einen Commit blockiert. Ich frage mich, warum, denn da war kein Secret – jedenfalls nicht, dass ich wüsste.\n\nUnd was ich als Nächstes machen will: Ich will einen Diktat-Benchmark mit Voxtral und Mistral erstellen, um bei zukünftigen Änderungen diesen Benchmark ausführen zu können und zu sehen, ob es in die richtige Richtung geht oder nicht. Das spart mir wahrscheinlich viel Zeit, weil ich nicht jedes Mal neue Texte einsprechen muss.",
+          "final": "So verwende ich Claude Code im Alltag mit seinen Skills, Hooks und Sub-Agents. Forgejo-Issues lege ich per Skill an und lasse sie dann mit einem weiteren Skill umsetzen. Was gut läuft, würde ich mal sagen, Claude wird immer besser, kennt mich immer besser und ich kann ihm immer mehr Sachen anvertrauen. Die Code-Reviews funktionieren inzwischen richtig gut. Ich muss nur noch abrufen, und dann kann ich eigentlich darauf vertrauen, dass es richtig gemerged wird. Das läuft richtig gut.\n\nWas nervt, sind so Kleinigkeiten wie Berechtigungen, die abgefragt werden, die eigentlich gar nicht sein müssten. Und seit Neuestem sagt Claude „Sieh zu mir“, obwohl wir uns eigentlich schon lange auf Du geeinigt haben. Außerdem hat der gitleaks-Hook einen Commit blockiert. Ich frage mich warum, weil da war kein Secret – jedenfalls nicht, dass ich wüsste.\n\nUnd was ich als Nächstes machen will: Ich will ein Diktat-Benchmark mit Voxtral und Mistral erstellen, um bei zukünftigen Änderungen diesen Benchmark ausführen zu können, um zu sehen, ob es in die richtige Richtung geht oder nicht. Das spart mir wahrscheinlich viel Zeit, weil ich nicht jedes Mal neue Texte einsprechen muss.",
           "model": "mistralai/mistral-small-2603",
-          "raw": "So verwende ich Claude Code im Alltag mit seinen Skills, Hooks und Sub-Agents. Forgejo Issues lege ich per Skill an und lasse sie dann mit einem weiteren Skill umsetzen. Was gut läuft, würde ich mal sagen, Claude wird immer besser, Claude kennt mich immer besser und ich kann ihm immer mehr Sachen anvertrauen. Die Code Reviews funktionieren inzwischen richtig gut. Ich muss nur noch prüfen. Kann ich eigentlich darauf vertrauen, dass es richtig gemerged wird. Das läuft richtig gut. Was nervt, sind so Kleinigkeiten wie Berechtigungen, werden abgefragt, die eigentlich gar nicht sein müssten. Und seit neuestem sagt Claude, sieh zu mir. Obwohl wir uns eigentlich schon lange auf Du geeinigt haben. Außerdem hat der GitLeaks-Hook einen Commit blockiert. Ich frage mich warum, weil da war kein Secret. Jedenfalls nicht, dass ich wüsste. Und was ich als nächstes machen will, ich will einen Diktat-Benchmark mit Voxtrill und Mistral erstellen, um bei zukünftigen Änderungen diesen Benchmark ausführen zu können, um zu sehen, ob es in die richtige Richtung geht oder nicht. Das spart mir wahrscheinlich viel Zeit, weil ich nicht jedes Mal neue Texte einsprechen muss.",
+          "raw": "So verwende ich Claude Code im Alltag mit seinen Skills, Hooks und Sub-Agents. Forgejo-Issues lege ich per Skill an und lasse sie dann mit einem weiteren Skill umsetzen. Was gut läuft, würde ich mal sagen, Claude wird immer besser, Claude kennt mich immer besser und ich kann ihm immer mehr Sachen anvertrauen. Die Code Reviews funktionieren inzwischen richtig gut. Ich muss nur noch abrufen. Und dann kann ich eigentlich darauf vertrauen, dass es richtig gemerged wird. Das läuft richtig gut. Was nervt, sind so Kleinigkeiten wie Berechtigungen, werden abgefragt, die eigentlich gar nicht sein müssten. Und seit neuestem sagt Claude, sieh zu mir, obwohl wir uns eigentlich schon lange auf du geeinigt haben. Außerdem hat der GitLeaks-Hook einen Commit blockiert. Ich frage mich warum, weil da war kein Secret. Jedenfalls nicht, dass ich wüsste. Und was ich als nächstes machen will, ich will ein Diktat-Benchmark mit Voxtrill und Mistrill erstellen, um bei zukünftigen Änderungen diesen Benchmark ausführen zu können, um zu sehen, ob es in die richtige Richtung geht oder nicht. Das spart mir wahrscheinlich viel Zeit, weil ich nicht jedes Mal neue Texte einsprechen muss.",
           "rejected": false,
           "stt_model": null,
-          "stt_ms": 2771
+          "stt_ms": 1756
         }
       ],
       "score": {
         "raw": {
           "hits": {
-            "mean": 0.75,
+            "mean": 0.625,
             "spread": 0.0,
-            "min": 0.75,
-            "max": 0.75
+            "min": 0.625,
+            "max": 0.625
           },
           "wer": {
-            "mean": 0.03664921465968586,
+            "mean": 0.04188481675392671,
             "spread": 0.0,
-            "min": 0.03664921465968586,
-            "max": 0.03664921465968586
+            "min": 0.041884816753926704,
+            "max": 0.041884816753926704
           }
         },
         "final": {
@@ -681,10 +681,10 @@
             "max": 1.0
           },
           "wer": {
-            "mean": 0.08202443280977312,
-            "spread": 0.04712041884816753,
-            "min": 0.05235602094240838,
-            "max": 0.09947643979057591
+            "mean": 0.045375218150087264,
+            "spread": 0.005235602094240836,
+            "min": 0.041884816753926704,
+            "max": 0.04712041884816754
           }
         }
       }
@@ -692,10 +692,10 @@
   },
   "latency": {
     "total_ms": {
-      "median": 3422.0,
-      "p90": 5826
+      "median": 3094.0,
+      "p90": 4772
     },
-    "stt_ms": 1307.5,
-    "cleanup_ms": 2102.5
+    "stt_ms": 1131.5,
+    "cleanup_ms": 1946.0
   }
 }

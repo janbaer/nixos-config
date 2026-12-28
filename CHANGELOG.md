@@ -2,6 +2,11 @@
 
 This file describes all changes in the project.
 
+## 2026-12-28
+---
+
+- Dictation uses Voxtral Mini Transcribe 3.1, which made slightly fewer word errors than 3.0 on the benchmark at the same price
+
 ## 2026-12-27
 ---
 
