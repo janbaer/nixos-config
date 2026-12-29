@@ -1,8 +1,10 @@
+---
 directories:
-  - ~/Projects/dotfiles
-  - ~/Projects/nixos-config
-  - ~/Projects/howcani
   - ~/Projects/ansible-homelab
-  - ~/Projects/learnings
-  - ~/Projects/n8n
+  - ~/Projects/dotfiles
   - ~/Projects/hermes-scripts
+  - ~/Projects/howcani
+  - ~/Projects/learnings
+  - ~/Projects/lumen
+  - ~/Projects/n8n
+  - ~/Projects/nixos-config
