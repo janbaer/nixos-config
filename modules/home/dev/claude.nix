@@ -52,7 +52,14 @@ let
       source "$f"
     done
     set +a
-    claude --settings "${claudeSettings}" "$@"
+    name=(--name "''${PWD##*/}")
+    for arg in "$@"; do
+      case "$arg" in
+        # A resumed session keeps the name it already has
+        -c | --continue | -r | --resume | --resume=*) name=() ;;
+      esac
+    done
+    claude --settings "${claudeSettings}" "''${name[@]}" "$@"
   '';
   openRouterClaude = pkgs.writeShellScriptBin "openRouterClaude" ''
     #!/usr/bin/env zsh
