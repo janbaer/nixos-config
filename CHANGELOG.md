@@ -2,6 +2,12 @@
 
 This file describes all changes in the project.
 
+## 2026-12-30
+---
+
+- New Claude sessions started through `claudeRun` are named after the current directory, because the default names did not tell which project a session belongs to. A session resumed with `--continue` or `--resume` keeps its own name, and `c -n <name>` overrides the default (#90)
+- Claude runs Opus and Sonnet at medium effort by default to keep the token usage down; `/effort` raises it for a single session
+
 ## 2026-12-28
 ---
 
