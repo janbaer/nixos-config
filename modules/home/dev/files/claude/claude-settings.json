@@ -47,7 +47,8 @@
       "Bash(bun run scripts/bump-version.ts:*)"
     ],
     "deny": [
-      "Bash(gopass:*)"
+      "Bash(gopass:*)",
+      "Read(//**/.env)"
     ],
     "additionalDirectories": [
       "~/Projects/dotfiles"
