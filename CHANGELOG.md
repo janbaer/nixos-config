@@ -6,6 +6,7 @@ This file describes all changes in the project.
 ---
 
 - Claude Desktop is a Home Manager module (`modules.desktop.claude-desktop`, enabled on `jabasoft-pc2`) and the dev shell is gone. Without an installed desktop entry the launcher, the `claude://` login link and the registration of global shortcuts could not work. Local Cowork VMs are not supported, they need the FHS variant
+- The Trivy, Zed and Rust dev shells are gone. nixpkgs-unstable now has current Trivy releases prebuilt, so the `trivy` alias on `jabasoft-pc2` runs it from there and nobody has to maintain hashes; a new release arrives only once nixpkgs has it. Zed and Rust are installed by their modules anyway; `clippy` and `rust-analyzer` came only with the Rust shell, get them with `nix shell nixpkgs#clippy nixpkgs#rust-analyzer`
 
 ## 2026-12-30
 ---

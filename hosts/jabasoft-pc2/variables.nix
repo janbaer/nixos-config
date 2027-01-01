@@ -22,7 +22,7 @@ commonVars
   ];
 
   aliases = {
-    trivy = "nix develop path:$HOME/Projects/nixos-config/dev-shells/trivy --command trivy";
+    trivy = "nix run nixpkgs/nixpkgs-unstable#trivy --";
   };
 
   # Optional SSH host blocks, merged into programs.ssh.settings. Upstream
