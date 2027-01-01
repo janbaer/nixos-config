@@ -2,6 +2,11 @@
 
 This file describes all changes in the project.
 
+## 2027-01-01
+---
+
+- Claude Desktop is a Home Manager module (`modules.desktop.claude-desktop`, enabled on `jabasoft-pc2`) and the dev shell is gone. Without an installed desktop entry the launcher, the `claude://` login link and the registration of global shortcuts could not work. Local Cowork VMs are not supported, they need the FHS variant
+
 ## 2026-12-30
 ---
 

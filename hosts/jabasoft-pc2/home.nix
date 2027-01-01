@@ -29,6 +29,7 @@ in
     };
     desktop = {
       browsers.enable = true;
+      claude-desktop.enable = true;
       dictate.enable = true;
       hermes-desktop.enable = true;
       hyprland.enable = true;

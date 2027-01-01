@@ -6,7 +6,6 @@ Reusable development environments. Enter any of them from any project directory:
 nix develop path:$HOME/Projects/nixos-config/dev-shells/go
 nix develop path:$HOME/Projects/nixos-config/dev-shells/rust
 nix develop path:$HOME/Projects/nixos-config/dev-shells/devops
-nix develop path:$HOME/Projects/nixos-config/dev-shells/claude-desktop
 nix develop path:$HOME/Projects/nixos-config/dev-shells/zed-editor
 nix develop path:$HOME/Projects/nixos-config/dev-shells/trivy
 ```

@@ -1,6 +1,7 @@
 { pkgs, ...}: {
   imports = [
     ./browsers.nix
+    ./claude-desktop.nix
     ./dictate/dictate.nix
     ./hermes-desktop.nix
     ./obsidian.nix

@@ -23,6 +23,7 @@ Declarative configuration for Jan's private NixOS machines, all for the user `ja
 - `modules/nixos/` contains the system modules, in the flat namespace `modules.<name>`.
 - `modules/home/{shell,dev,desktop}/` contains the Home Manager modules, in the namespace `modules.<area>.<name>`.
 - Each module is disabled by default. A host turns it on in its `configuration.nix` or `home.nix`.
+- Claude Desktop comes from its own flake input, a third-party repackaging of the official `.deb`, because nixpkgs does not ship it. `modules.desktop.claude-desktop` installs it, only `jabasoft-pc2` enables it.
 - `dev-shells/` contains standalone flakes. They are not part of the host configurations.
 - `scripts/` contains the operational helper scripts. One-line helpers are dev shell commands in `flake.nix`.
 - Only the Claude configuration still lives outside this repo: `modules/home/dev/claude.nix` links `~/.claude/*` into `~/Projects/dotfiles/.claude`. Nothing clones that repo, so a new host needs it cloned by hand.

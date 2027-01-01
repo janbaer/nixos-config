@@ -27,6 +27,12 @@
     # Pinned to the v1.0.2 tag (750c82d8). Client and agent server run the same
     # version. `nix flake update` does not move this input. Bump the revision by hand.
     hermes-agent.url = "github:NousResearch/hermes-agent/750c82d8c6ea29fe0d431cd71d4baef86692eb64";
+    # Repackages Anthropic's official .deb. Drop this input when nixpkgs ships
+    # claude-desktop (NixOS/nixpkgs#587988).
+    claude-desktop = {
+      url = "github:aaddrick/claude-desktop-debian";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
